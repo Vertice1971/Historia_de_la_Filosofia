@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tabla aristotélica interactiva</title>
+<style>
+:root { color-scheme: light; --ink:#172a38; --muted:#465a6a; --line:#cbd5df; --paper:#fff; --bg:#f2f5f8; --accent:#24577d; --good:#17613b; --bad:#9d2c2c; --warn:#795300; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui,Arial,sans-serif; }
+main { max-width:1680px; margin:auto; padding:24px clamp(12px,3vw,36px) 48px; }
+h1 { margin:0 0 5px; font-size:clamp(1.55rem,3vw,2.1rem); line-height:1.2; }
+h2 { font-size:1.15rem; margin:0 0 10px; }
+p { margin:0 0 10px; }
+.muted { color:var(--muted); }
+.panel { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:16px; margin-top:16px; }
+.toolbar { display:flex; flex-wrap:wrap; gap:9px; align-items:center; }
+button,select { font:inherit; border:1px solid #91a3b2; border-radius:7px; color:var(--ink); background:#fff; padding:8px 12px; cursor:pointer; }
+button:hover:not(:disabled) { background:#e9f1f8; }
+button:focus-visible,select:focus-visible,summary:focus-visible { outline:3px solid #1877a8; outline-offset:3px; }
+button:disabled { opacity:.5; cursor:default; }
+.primary { background:var(--accent); color:white; border-color:var(--accent); font-weight:650; }
+.primary:hover:not(:disabled) { background:#174664; }
+.round-note { margin:12px 0 0; padding:10px 12px; background:#edf3f8; border-left:4px solid var(--accent); }
+.progress-track { height:9px; background:#e3e9ee; border-radius:8px; overflow:hidden; margin:7px 0 10px; }
+.progress-fill { height:100%; width:0; background:var(--accent); transition:width .15s; }
+.stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(125px,1fr)); gap:8px; margin:12px 0; }
+.stat { border:1px solid var(--line); border-radius:8px; padding:8px 10px; background:#f9fbfc; }
+.stat span { display:block; font-size:.8rem; color:var(--muted); }
+.stat strong { font-size:1.15rem; font-variant-numeric:tabular-nums; }
+.layout { display:grid; grid-template-columns:minmax(0,1fr); gap:16px; align-items:start; }
+.table-scroll { overflow-x:auto; padding:3px 3px 9px; }
+table { border-collapse:separate; border-spacing:0; width:100%; min-width:1140px; table-layout:fixed; font-size:.88rem; }
+th,td { border-bottom:1px solid var(--line); border-right:1px solid var(--line); padding:6px; vertical-align:top; }
+tr > :first-child { border-left:1px solid var(--line); }
+thead th { background:#e8eff5; border-top:1px solid var(--line); vertical-align:middle; line-height:1.25; }
+thead th:first-child { width:125px; }
+tbody th { position:sticky; left:0; background:#f0f4f8; z-index:1; text-align:left; vertical-align:middle; }
+td { background:#fff; }
+.slot { width:100%; min-height:86px; display:flex; align-items:center; justify-content:center; text-align:center; white-space:normal; overflow-wrap:anywhere; padding:8px 5px; font-size:.84rem; line-height:1.35; border:1px dashed #9aabba; color:var(--muted); background:#f8fafc; }
+.slot.filled { border-style:solid; color:var(--ink); background:#edf3f9; }
+.slot.correct { border:2px solid var(--good); background:#eaf6ed; color:var(--good); }
+.slot.wrong { border:2px solid var(--bad); background:#fff0ee; color:var(--bad); }
+.slot.blank { border:2px dashed #a57718; background:#fff8e6; color:var(--warn); }
+.slot.selected,.card.selected { outline:3px solid #176a9b; outline-offset:2px; }
+td.over,#word-bank.over { box-shadow:inset 0 0 0 3px #247ba6; }
+.feedback { font-size:.77rem; line-height:1.4; padding:6px 2px 0; overflow-wrap:anywhere; }
+.feedback.correct { color:var(--good); }.feedback.wrong { color:var(--bad); }.feedback.blank { color:var(--warn); }
+.solution { display:block; color:var(--ink); margin-top:5px; border-top:1px solid var(--line); padding-top:5px; }
+#word-bank { display:flex; flex-wrap:wrap; gap:7px; min-height:72px; border:1px dashed #98aabc; border-radius:8px; padding:10px; background:#f9fbfd; }
+.card { font-size:.86rem; padding:8px 10px; text-align:left; max-width:100%; background:#fff; cursor:grab; overflow-wrap:anywhere; }
+[draggable=true]:active { cursor:grabbing; }
+#message { min-height:1.5em; margin:10px 0 0; color:var(--muted); }
+.jump { color:var(--accent); font-size:.86rem; text-decoration:underline; }
+.selection { min-height:1.6em; margin:8px 0; font-size:.9rem; color:var(--accent); font-weight:600; }
+.guide-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:8px 18px; margin-top:12px; }
+.guide-grid p { font-size:.9rem; margin:0; }
+summary { cursor:pointer; font-weight:650; }
+@media (min-width:1450px) { .layout { grid-template-columns:minmax(0,1fr) 290px; } .bank-panel { position:sticky; top:10px; } #word-bank { max-height:calc(100vh - 180px); overflow:auto; } .card { font-size:.8rem; } }
+@media (max-width:650px) { main { padding:14px 10px 30px; } .panel { padding:12px; } .toolbar button { flex:1 1 auto; } .slot { min-height:78px; } }
+@media (prefers-reduced-motion:reduce) { * { transition:none !important; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Tabla aristotélica interactiva</h1>
+<p class="muted">Las cuatro causas, el acto y la potencia, y los tipos de cambio.</p>
+<section class="panel" aria-label="Instrucciones y actividad">
+  <h2>Cómo realizar el ejercicio</h2>
+  <p>Arrastra una tarjeta a su casilla o pulsa una tarjeta y después la casilla de destino. Puedes intercambiar tarjetas, devolverlas al banco y modificar cualquier respuesta antes o después de comprobarla. No se contabilizan errores mientras estás preparando tus respuestas.</p>
+  <div class="toolbar">
+    <label for="round"><strong>Ejercicio:</strong></label>
+    <select id="round"><option value="natural">1. Sustancias naturales</option><option value="artifact">2. Artefactos</option><option value="mixed">3. Repaso mixto</option></select>
+  </div>
+  <p id="round-note" class="round-note"></p>
+  <details style="margin-top:12px"><summary>Recordatorio de los conceptos</summary><div id="guide" class="guide-grid"></div></details>
+</section>
+<section class="panel" aria-label="Control y calificación">
+  <div id="progress-label"></div><div class="progress-track" role="progressbar" aria-label="Casillas completadas" aria-valuemin="0" aria-valuemax="32" aria-valuenow="0" id="progress"><div class="progress-fill" id="progress-fill"></div></div>
+  <div class="stats">
+    <div class="stat"><span>Aciertos</span><strong id="correct">—</strong></div>
+    <div class="stat"><span>Errores</span><strong id="wrong">—</strong></div>
+    <div class="stat"><span>Sin responder</span><strong id="blank">32</strong></div>
+    <div class="stat"><span>Primera comprobación</span><strong id="first-grade">—</strong></div>
+    <div class="stat"><span>Nota actual / 10</span><strong id="grade">—</strong></div>
+    <div class="stat"><span>Comprobaciones</span><strong id="checks">0</strong></div>
+  </div>
+  <div class="toolbar">
+    <button id="check" class="primary" type="button">Comprobar respuestas</button>
+    <button id="solutions" type="button" disabled>Mostrar soluciones</button>
+    <button id="shuffle" type="button">Barajar banco</button>
+    <button id="reset" type="button">Reiniciar ejercicio</button>
+  </div>
+  <p id="message" role="status" aria-live="polite"></p>
+  <p class="muted" style="font-size:.84rem;margin:5px 0 0">Cada casilla correcta vale lo mismo. Los errores y las omisiones no restan puntos. Se conserva la nota de la primera comprobación; la nota actual lleva un asterisco (*) si se han consultado soluciones. La calificación es orientativa y corresponde a una actividad de aprendizaje.</p>
+</section>
+<div class="layout">
+  <section class="panel" aria-label="Tabla de respuestas"><h2 id="table-title">Completa la tabla</h2><p class="muted" style="font-size:.85rem">En pantallas pequeñas, desplaza la tabla horizontalmente. <a class="jump" href="#bank-title">Ir al banco de tarjetas</a>.</p>
+    <div class="table-scroll"><table id="aristotle-table"><thead id="table-head"></thead><tbody id="table-body"></tbody></table></div>
+  </section>
+  <section class="panel bank-panel" aria-label="Banco de tarjetas">
+    <h2 id="bank-title">Banco de tarjetas (<span id="bank-count">0</span>)</h2>
+    <a class="jump" href="#table-title">Volver a la tabla</a>
+    <p id="selection" class="selection" aria-live="polite">Ninguna tarjeta seleccionada.</p>
+    <button id="return" type="button" disabled style="margin-bottom:10px">Devolver tarjeta seleccionada</button>
+    <div id="word-bank" aria-label="Tarjetas disponibles"></div>
+  </section>
+</div>
+</main>
+<script>
+'use strict';
+// Cada ficha contiene una respuesta y su justificación. El orden corresponde a CATEGORIES.
+const CATEGORIES = [
+ {name:'Causa material',hint:'¿De qué está hecho? Materia o sustrato del ente.'},
+ {name:'Causa formal',hint:'¿Qué es? Forma o principio que organiza la materia y determina qué es el ente.'},
+ {name:'Causa eficiente',hint:'¿De dónde procede el cambio o la producción? Agente o principio que los origina.'},
+ {name:'Causa final',hint:'¿Para qué? Fin al que se ordena el desarrollo o la actividad, o función del artefacto.'},
+ {name:'Acto',hint:'Determinación o actividad que el ente posee efectivamente en el caso descrito.'},
+ {name:'Potencia',hint:'Capacidad real de adquirir una determinación o ejercer una actividad aún no realizada.'},
+ {name:'Cambio sustancial',hint:'Generación o corrupción de una sustancia: deja de existir como tal o surge otra.'},
+ {name:'Cambio accidental',hint:'Modificación de una cualidad, cantidad, lugar u otra determinación sin dejar de ser la misma sustancia.'}
+];
+const ARTIFACT_CHANGE = {name:'Destrucción como artefacto',hint:'Pérdida de la organización que lo hace ser ese artefacto. No equivale necesariamente a un cambio sustancial en sentido aristotélico estricto.'};
+const DATA = [
+ {id:'bombera',name:'Bombera',type:'natural',entries:[
+ ['Carne, huesos y sangre de la bombera','Son componentes materiales de su cuerpo vivo.'],
+ ['Alma racional humana','En Aristóteles el alma es la forma del cuerpo vivo; la humana posee facultad racional.'],
+ ['Sus progenitores, mediante la generación humana','Son el origen de la generación de este ser humano.'],
+ ['Vivir bien mediante la actividad racional y virtuosa','La eudaimonía constituye el fin de la vida humana en la ética aristotélica.'],
+ ['La bombera está sentada','Estar sentada es una determinación efectivamente realizada en este momento.'],
+ ['La bombera puede ponerse de pie','Tiene capacidad real de adoptar otra postura, todavía no actualizada.'],
+ ['La muerte de la bombera','Deja de existir como organismo humano vivo; no es una mera modificación de su aspecto.'],
+ ['La bombera se tiñe el pelo de violeta','Cambia una cualidad, el color del cabello, y sigue siendo el mismo ser humano.']
+ ]},
+ {id:'perro',name:'Perro joven',type:'natural',entries:[
+ ['Tejidos, huesos y órganos del perro','Constituyen el sustrato corporal del animal.'],
+ ['Alma sensitiva del perro','Es el principio de vida animal que organiza su cuerpo y hace posibles la nutrición, la sensibilidad y el movimiento.'],
+ ['Los progenitores caninos','Son los agentes de la generación de este animal.'],
+ ['Desarrollar y ejercer las funciones vitales propias del perro','En la teleología aristotélica, el viviente se desarrolla hacia la realización de su forma.'],
+ ['El perro tiene actualmente tamaño juvenil','Su tamaño presente es una determinación en acto.'],
+ ['El perro puede alcanzar el tamaño adulto','Posee una capacidad natural de crecimiento que todavía no ha realizado plenamente.'],
+ ['La muerte del perro','El organismo deja de existir como animal vivo.'],
+ ['El perro aumenta de peso','Se modifica su cantidad corporal sin perder su identidad como animal.']
+ ]},
+ {id:'encina',name:'Encina joven',type:'natural',entries:[
+ ['Madera, raíces, savia y tejidos de la encina','Son componentes materiales del organismo vegetal.'],
+ ['Alma vegetativa de la encina','Es la forma del viviente vegetal, principio de nutrición, crecimiento y reproducción.'],
+ ['La encina progenitora que produjo la bellota','Es el origen generativo de la nueva planta, mediante la semilla.'],
+ ['Alcanzar la madurez vegetal y reproducirse mediante bellotas','Expresa la orientación del desarrollo hacia las actividades propias de su especie.'],
+ ['La encina mide ahora un metro','Su altura actual es una determinación cuantitativa en acto.'],
+ ['La encina puede alcanzar varios metros de altura','La capacidad de crecimiento está presente aunque esa altura no se haya alcanzado.'],
+ ['La encina muere y deja de ser un organismo vivo','Se produce la corrupción de la sustancia viva.'],
+ ['La encina pierde una rama sin morir','Se modifica una parte del organismo sin destruir su unidad vital.']
+ ]},
+ {id:'mariposa',name:'Mariposa adulta',type:'natural',entries:[
+ ['Quitina, músculos y otros tejidos de la mariposa','Son los componentes materiales de su cuerpo.'],
+ ['Alma sensitiva de la mariposa','Es el principio vital propio del animal que organiza su cuerpo; no es meramente la figura de las alas.'],
+ ['Las mariposas progenitoras, mediante la reproducción','Son el origen de la generación del nuevo animal.'],
+ ['Ejercer las actividades vitales propias de la mariposa, incluida la reproducción','Es una formulación de su fin natural en términos aristotélicos.'],
+ ['La mariposa mantiene plegadas las alas','La posición efectiva de las alas es una determinación en acto.'],
+ ['La mariposa puede desplegar las alas','Tiene capacidad de cambiar su posición aunque en ese momento no la haya actualizado.'],
+ ['La muerte de la mariposa','Deja de existir como organismo vivo.'],
+ ['La mariposa cambia de lugar al posarse en otra flor','Cambia su lugar, pero continúa siendo el mismo animal.']
+ ]},
+ {id:'barco',name:'Barco',type:'artifact',entries:[
+ ['Madera y metal del barco','Son los materiales con los que está construido.'],
+ ['Organización del casco y demás partes como embarcación','La disposición funcional de las piezas explica que constituyan un barco y no un montón de materiales.'],
+ ['Ingenieros y constructores navales','Su actividad técnica origina la producción de la embarcación.'],
+ ['Transportar personas o mercancías por el agua','Es la función para la que se construye el barco.'],
+ ['El barco permanece en reposo en el muelle','Describe su estado efectivo actual.'],
+ ['El barco puede navegar por el agua','Tiene una capacidad operativa que no está ejerciendo mientras permanece amarrado.'],
+ ['Desmantelar totalmente la embarcación en el astillero','Pierde la organización que la hacía ser un barco; sus materiales pueden subsistir.'],
+ ['Repintar el casco del barco','Cambia su color, pero la embarcación conserva su organización y función.']
+ ]},
+ {id:'libro',name:'Libro impreso',type:'artifact',entries:[
+ ['Papel, tinta y cartón del libro','Son los materiales que integran el ejemplar físico.'],
+ ['Organización de las páginas y los signos escritos como libro','Es la estructura que convierte estos materiales en un libro legible.'],
+ ['La actividad del escritor, el impresor y el encuadernador','Intervienen en la producción del libro como objeto escrito e impreso.'],
+ ['Comunicar contenidos a los lectores','Es la finalidad comunicativa del libro.'],
+ ['El libro está cerrado','Expresa el estado efectivo del objeto en este momento.'],
+ ['El libro puede abrirse','Su construcción permite adquirir una disposición diferente de la actual.'],
+ ['Triturar por completo el libro hasta convertirlo en pasta de papel','Desaparece la organización del artefacto, aunque subsista material aprovechable.'],
+ ['Poner una funda protectora al libro','Cambia una característica externa sin destruir el libro como tal.']
+ ]},
+ {id:'robot',name:'Robot con IA',type:'artifact',entries:[
+ ['Silicio, cobre y materiales de la carcasa del robot','Son materiales del dispositivo físico; no son materia de un algoritmo abstracto.'],
+ ['Organización del hardware y del software de control como sistema robótico','La estructura física y lógica permite comprender el funcionamiento del artefacto.'],
+ ['Ingenieros, fabricantes y programadores del robot','Son los agentes de su diseño, fabricación y programación.'],
+ ['Realizar las tareas para las que se ha diseñado y programado','La finalidad es asignada por el diseño humano, no por una supuesta naturaleza biológica.'],
+ ['El robot ejecuta una tarea de clasificación','Está realizando efectivamente una de sus operaciones.'],
+ ['El robot puede ejecutar otra tarea ya habilitada en su programación','Posee una capacidad operativa real que no está ejerciendo en ese instante.'],
+ ['Desmontar de forma completa el sistema robótico','Se destruye su unidad funcional como robot; no implica que todos sus materiales desaparezcan.'],
+ ['Cambiar el color de la carcasa del robot','Se modifica una cualidad externa sin dejar de ser el mismo dispositivo.']
+ ]},
+ {id:'guitarra',name:'Guitarra',type:'artifact',entries:[
+ ['Madera, metal y nailon de la guitarra','Constituyen los materiales del instrumento.'],
+ ['Organización de caja, mástil y cuerdas como instrumento musical','La disposición funcional de las partes hace posible que sea una guitarra.'],
+ ['El lutier que fabrica la guitarra','Es el agente de la producción del instrumento.'],
+ ['Producir sonidos musicales mediante sus cuerdas','Es la función para la que se construye el instrumento.'],
+ ['Las cuerdas de la guitarra permanecen en reposo','Es su estado actual, sin vibración.'],
+ ['Las cuerdas de la guitarra pueden vibrar al ser pulsadas','Tienen una capacidad física real aún no actualizada.'],
+ ['Destruir la caja y el mástil hasta dejar de tener un instrumento','El artefacto pierde su organización funcional.'],
+ ['Cambiar el acabado exterior de la guitarra','Modifica su aspecto sin destruir su identidad funcional.']
+ ]}
+];
+const ROUNDS = {
+ natural:{ids:['bombera','perro','encina','mariposa'],note:'Sustancias naturales: poseen un principio interno de vida y desarrollo. La muerte es un ejemplo de corrupción sustancial; cambiar de color, de tamaño o de lugar es accidental.'},
+ artifact:{ids:['barco','libro','robot','guitarra'],note:'Artefactos: su organización y finalidad proceden de la técnica humana. Se estudian por analogía las cuatro causas y el acto y la potencia. Destruir un artefacto como tal no equivale necesariamente a la corrupción de una sustancia natural.'},
+ mixed:{ids:['bombera','encina','barco','robot'],note:'Repaso mixto: en las sustancias naturales se habla de cambio sustancial; en los artefactos, de pérdida de su organización funcional. La penúltima columna distingue ambos casos.'}
+};
+const $ = id => document.getElementById(id);
+const states = new Map();
+let round = 'natural', selected = null, dragged = null, state;
+function shuffle(items) {
+ const a = [...items];
+ for (let i=a.length-1;i>0;i--) { const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+ return a;
+}
+function category(entity,index) { return index===6 && entity.type==='artifact' ? ARTIFACT_CHANGE : CATEGORIES[index]; }
+function makeState(key) {
+ const entities=ROUNDS[key].ids.map(id=>DATA.find(e=>e.id===id));
+ const slots=new Map(), cards=new Map();
+ for (const entity of entities) entity.entries.forEach(([text,why],index)=>{
+   const id=entity.id+'-'+index;
+   slots.set(id,{id,entity,index}); cards.set(id,{id,entity,index,text,why});
+ });
+ return {entities,slots,cards,order:shuffle([...cards.keys()]),answers:new Map(),first:null,checks:0,feedback:null,reveal:false,assisted:false};
+}
+function placedSlot(id) { for(const [slot,card] of state.answers) if(card===id) return slot; return null; }
+function tell(message) { $('message').textContent=message; }
+function number(n) { return n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2}); }
+function score(correct) { return number(correct*10/state.slots.size); }
+function node(tag,text,className) { const el=document.createElement(tag); if(text!==undefined) el.textContent=text; if(className) el.className=className; return el; }
+function focusId(id) { if(id) $(id)?.focus({preventScroll:true}); }
+function buildGuide() {
+ const guide=$('guide'); guide.replaceChildren();
+ for(const c of [...CATEGORIES,ARTIFACT_CHANGE]) {
+   const p=node('p'); p.append(node('strong',c.name+': '),document.createTextNode(c.hint)); guide.append(p);
+ }
+}
+function buildHead() {
+ const tr=node('tr'); const first=node('th','Ente'); first.scope='col'; tr.append(first);
+ CATEGORIES.forEach((c,i)=>{
+   const label=i===6 ? (round==='artifact'?ARTIFACT_CHANGE.name:round==='mixed'?'Cambio sustancial / destrucción como artefacto':c.name) : c.name;
+   const th=node('th',label); th.scope='col'; th.title=i===6&&round==='mixed'?CATEGORIES[6].hint+' '+ARTIFACT_CHANGE.hint:(i===6&&round==='artifact'?ARTIFACT_CHANGE.hint:c.hint); tr.append(th);
+ }); $('table-head').replaceChildren(tr);
+}
+function render(focus) {
+ const tbody=$('table-body'); tbody.replaceChildren();
+ for(const entity of state.entities) {
+   const tr=node('tr'), heading=node('th',entity.name); heading.scope='row'; tr.append(heading);
+   entity.entries.forEach((_,index)=>{
+     const id=entity.id+'-'+index, assigned=state.answers.get(id), card=state.cards.get(assigned), expected=state.cards.get(id), cat=category(entity,index);
+     const td=node('td'); td.dataset.slot=id;
+     const b=node('button',card?card.text:'Colocar tarjeta','slot'+(card?' filled':''));
+     b.type='button'; b.id='slot-'+id; b.dataset.slot=id;
+     if(card) { b.dataset.card=card.id; b.draggable=true; b.setAttribute('aria-pressed',String(selected===card.id)); }
+     b.setAttribute('aria-label',`${entity.name}, ${cat.name}: ${card?card.text:'sin responder'}`);
+     if(card&&selected===card.id) b.classList.add('selected');
+     const status=state.feedback?.get(id);
+     if(status) { b.classList.add(status); b.setAttribute('aria-describedby','feedback-'+id); }
+     td.append(b);
+     if(status) {
+       const f=node('div',undefined,'feedback '+status); f.id='feedback-'+id;
+       if(status==='correct') f.textContent='Correcto. '+expected.why;
+       else if(status==='wrong') f.textContent='Incorrecto. Esta tarjeta corresponde a '+category(card.entity,card.index).name.toLowerCase()+' de '+card.entity.name+'. '+card.why+' Aquí se busca: '+cat.hint;
+       else f.textContent='Sin responder. '+cat.hint;
+       if(status!=='correct'&&state.reveal) { const s=node('span',undefined,'solution'); s.append(node('strong','Solución: '),document.createTextNode(expected.text+'. '+expected.why)); f.append(s); }
+       td.append(f);
+     }
+     tr.append(td);
+   }); tbody.append(tr);
+ }
+ const bank=$('word-bank'); bank.replaceChildren();
+ const available=state.order.filter(id=>!placedSlot(id));
+ for(const id of available) {
+   const b=node('button',state.cards.get(id).text,'card'+(selected===id?' selected':'')); b.id='card-'+id; b.type='button'; b.dataset.card=id; b.draggable=true; b.setAttribute('aria-pressed',String(selected===id)); bank.append(b);
+ }
+ if(!available.length) bank.append(node('p','Todas las tarjetas están colocadas. Puedes intercambiarlas o comprobar tus respuestas.','muted'));
+ $('bank-count').textContent=available.length;
+ $('selection').textContent=selected?'Seleccionada: '+state.cards.get(selected).text:'Ninguna tarjeta seleccionada.';
+ $('return').disabled=!selected||!placedSlot(selected);
+ const total=state.slots.size, filled=state.answers.size;
+ $('progress-label').textContent=`Casillas completadas: ${filled} de ${total}`;
+ $('progress').setAttribute('aria-valuemax',total); $('progress').setAttribute('aria-valuenow',filled); $('progress-fill').style.width=100*filled/total+'%';
+ $('blank').textContent=total-filled; $('checks').textContent=state.checks;
+ $('first-grade').textContent=state.first===null?'—':score(state.first);
+ if(state.feedback) {
+   const values=[...state.feedback.values()], correct=values.filter(x=>x==='correct').length;
+   $('correct').textContent=correct; $('wrong').textContent=values.filter(x=>x==='wrong').length; $('grade').textContent=score(correct)+(state.assisted?' *':'');
+ } else { $('correct').textContent='—'; $('wrong').textContent='—'; $('grade').textContent='—'; }
+ $('solutions').disabled=!state.feedback; $('solutions').textContent=state.reveal?'Ocultar soluciones':'Mostrar soluciones';
+ focusId(focus);
+}
+function selectCard(id,focus) {
+ selected=selected===id?null:id; render(focus);
+ if(selected) tell('Tarjeta seleccionada. Elige la casilla de destino.'); else tell('Selección cancelada.');
+}
+function invalidate() { state.feedback=null; state.reveal=false; }
+function place(id,target,focus=true) {
+ if(!state.cards.has(id)||!state.slots.has(target)) return;
+ const source=placedSlot(id), displaced=state.answers.get(target);
+ if(source===target) { selected=null; render(focus?'slot-'+target:null); return; }
+ if(source) state.answers.delete(source);
+ state.answers.set(target,id);
+ if(source&&displaced) state.answers.set(source,displaced);
+ selected=null; invalidate(); render(focus?'slot-'+target:null);
+ tell(displaced?(source?'Tarjetas intercambiadas.':'Tarjeta colocada; la anterior vuelve al banco.'):'Tarjeta colocada. Puedes seguir modificando tus respuestas.');
+}
+function returnCard(id,focus=true) {
+ const source=placedSlot(id); if(!source) return;
+ state.answers.delete(source); selected=null; invalidate(); render(focus?'card-'+id:null); tell('Tarjeta devuelta al banco.');
+}
+function check() {
+ state.feedback=new Map(); let correct=0,wrong=0;
+ for(const id of state.slots.keys()) {
+   const a=state.answers.get(id), status=!a?'blank':a===id?'correct':'wrong';
+   state.feedback.set(id,status); if(status==='correct')correct++; if(status==='wrong')wrong++;
+ }
+ state.checks++; if(state.first===null) state.first=correct;
+ const omitted=state.slots.size-state.answers.size; state.reveal=false; selected=null; render();
+ tell((correct===state.slots.size?'Ejercicio completado correctamente. ':`Resultado: ${correct} aciertos, ${wrong} errores y ${omitted} omisiones. Revisa las explicaciones de las casillas. `)+(state.assisted?'* Se han consultado soluciones después de la primera comprobación.':''));
+}
+function loadRound(key) {
+ round=key; if(!states.has(key))states.set(key,makeState(key)); state=states.get(key);
+ selected=null; dragged=null; $('round-note').textContent=ROUNDS[key].note; buildHead(); render(); tell('');
+}
+// Interacción por clic, toque y teclado (botones nativos).
+$('word-bank').addEventListener('click',e=>{ const b=e.target.closest('button[data-card]'); if(b)selectCard(b.dataset.card,b.id); });
+$('table-body').addEventListener('click',e=>{
+ const b=e.target.closest('button[data-slot]'); if(!b)return;
+ const target=b.dataset.slot, assigned=state.answers.get(target);
+ if(selected&&selected!==assigned)place(selected,target);
+ else if(assigned)selectCard(assigned,b.id);
+ else tell('Primero selecciona una tarjeta del banco o de otra casilla.');
+});
+$('return').addEventListener('click',()=>{ if(selected)returnCard(selected); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&selected){selected=null;render();tell('Selección cancelada.');} });
+// Arrastre: el destino se resuelve con closest(), también si se suelta sobre una tarjeta.
+document.addEventListener('dragstart',e=>{
+ const b=e.target.closest('[data-card][draggable=true]'); if(!b)return;
+ dragged=b.dataset.card; e.dataTransfer.setData('text/plain',dragged); e.dataTransfer.effectAllowed='move';
+});
+function clearOver() { document.querySelectorAll('.over').forEach(el=>el.classList.remove('over')); }
+function getDestination(e) { return e.target.closest('td[data-slot]')||e.target.closest('#word-bank'); }
+document.addEventListener('dragover',e=>{
+ const target=getDestination(e); if(!dragged||!target)return;
+ e.preventDefault(); e.dataTransfer.dropEffect='move'; clearOver(); target.classList.add('over');
+});
+document.addEventListener('dragleave',e=>{ const target=getDestination(e); if(target&&!target.contains(e.relatedTarget))target.classList.remove('over'); });
+document.addEventListener('drop',e=>{
+ const target=getDestination(e); if(!target||!dragged)return;
+ e.preventDefault(); const id=e.dataTransfer.getData('text/plain')||dragged; clearOver(); dragged=null;
+ if(target.id==='word-bank')returnCard(id,false); else place(id,target.dataset.slot,false);
+});
+document.addEventListener('dragend',()=>{dragged=null;clearOver();});
+$('check').addEventListener('click',check);
+$('solutions').addEventListener('click',()=>{
+ if(!state.feedback)return; state.reveal=!state.reveal;
+ if(state.reveal&&[...state.feedback.values()].some(s=>s!=='correct'))state.assisted=true;
+ render(); tell(state.reveal?'Se muestran las respuestas correctas de las casillas erróneas o vacías. La primera nota no cambia.':'Soluciones ocultas.');
+});
+$('shuffle').addEventListener('click',()=>{state.order=shuffle(state.order);render();tell('Banco de tarjetas barajado. Las respuestas colocadas no cambian.');});
+$('reset').addEventListener('click',()=>{
+ if((state.answers.size||state.checks)&&!window.confirm('¿Reiniciar este ejercicio y borrar sus respuestas y calificaciones?'))return;
+ states.set(round,makeState(round));loadRound(round);tell('Ejercicio reiniciado.');
+});
+$('round').addEventListener('change',e=>loadRound(e.target.value));
+buildGuide();loadRound('natural');
+</script>
+</body>
+</html>
