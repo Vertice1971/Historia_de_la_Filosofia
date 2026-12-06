@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Textos de Aristóteles para la PAU. Andalucía 2027</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 18px 16px 32px;
+      text-align: center;
+      background-color: #f5f8ff;
+      color: #202936;
+      line-height: 1.5;
+    }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 1.25; margin: 16px 0 6px; }
+    .author { font-size: .78rem; color: #555; margin: 0 0 14px; }
+    #extra-links {
+      display: block;
+      font-size: .78rem;
+      color: #555;
+      line-height: 1.4;
+      padding: 5px 0 12px;
+      border-bottom: 1px solid #dce3ed;
+    }
+    #extra-links p { margin: 0 0 2px; }
+    .manual-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+    #extra-links a { color: #145da0; text-decoration: underline; text-underline-offset: 2px; padding: 8px 0; }
+    #info-container { margin-top: 40px; font-size: 1.05rem; }
+    #info-container:empty { display: none; }
+    #info-container p { margin: 0 0 18px; }
+    .question-container {
+      display: none;
+      padding: 24px;
+      border: 1px solid #d5deeb;
+      border-radius: 12px;
+      max-width: 700px;
+      margin: 12px auto 0;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+      text-align: left;
+      overflow-wrap: break-word;
+    }
+    .question-container h2 { font-size: 1.13rem; line-height: 1.55; margin: 0 0 20px; font-weight: 600; }
+    .option {
+      display: block;
+      width: 100%;
+      padding: 14px 15px;
+      margin: 12px 0 0;
+      border: 2px solid #dbe1e9;
+      border-radius: 9px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .option:not(:disabled):hover { background: #eaf1ff; border-color: #8eacd5; }
+      #start-btn:hover, #next-btn:hover { background: #0756ac; }
+      #restart-btn:hover { background: #176631; }
+    }
+    .option:disabled { cursor: default; opacity: 1; }
+    .option.correct { background: #c8e6c9; border-color: #287c36; }
+    .option.incorrect { background: #ffcdd2; border-color: #b4232d; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #174b93; outline-offset: 3px; }
+    #start-btn, #restart-btn, #next-btn {
+      display: none;
+      margin: 18px auto 0;
+      padding: 13px 24px;
+      min-height: 48px;
+      background: #0867c6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #start-btn { width: min(100%, 300px); font-size: 1.15rem; min-height: 56px; }
+    #restart-btn { background: #237b3e; }
+    #next-btn, #restart-btn { width: min(100%, 700px); }
+    #question-counter { margin: 18px auto 0; font-size: .95rem; font-weight: 700; color: #43536b; }
+    #question-counter:empty { display: none; }
+    .question-container.finished { text-align: center; }
+    @media (max-width: 600px) {
+      body { padding: 10px 12px 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+      h1 { margin-top: 14px; }
+      #info-container { margin-top: 36px; }
+      .question-container { padding: 16px 12px; margin-top: 8px; }
+      .question-container h2 { font-size: 1.05rem; line-height: 1.5; margin-bottom: 16px; }
+      .option { padding: 12px; margin-top: 10px; font-size: 1rem; }
+      #next-btn, #restart-btn { width: 100%; margin-top: 12px; }
+      #question-counter { margin-top: 12px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <div id="extra-links">
+      <p>Manuales para el alumnado (Amazon)</p>
+      <div class="manual-links">
+        <a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank" rel="noopener noreferrer">Itinerario Ético-Político</a>
+        <a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank" rel="noopener noreferrer">Itinerario Ontológico-Epistemológico</a>
+      </div>
+    </div>
+    <h1>Comprensión lectora: textos de Aristóteles para la PAU. Andalucía 2027</h1>
+    <p class="author">Tomás Cuesta. IES Juan de la Cierva</p>
+    <div id="info-container"></div>
+    <button id="start-btn" type="button">Comenzar</button>
+    <div id="question-counter" aria-live="polite"></div>
+    <div id="quiz-container" class="question-container"></div>
+    <button id="next-btn" type="button">Siguiente</button>
+    <button id="restart-btn" type="button">Reiniciar</button>
+  </main>
+
+  <script>
+    // Función para barajar un array usando el algoritmo de Fisher–Yates
+    function shuffle(array) {
+      for (let i = array.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [array[i], array[j]] = [array[j], array[i]];
+      }
+      return array;
+    }
+
+    // JSON integrado con todas las preguntas de Aristóteles
+    const data = {
+  "preguntas": [
+    {
+      "texto": "Si, pues, de las cosas que hacemos hay algún fin que queramos por sí mismo, y las demás cosas por causa de él, y lo que elegimos no está determinado por otra cosa —pues así el proceso seguiría hasta el infinito, de suerte que el deseo sería vacío y vano—, es evidente que este fin será lo bueno y lo mejor.",
+      "opciones": {
+        "a": "Los fines de nuestras elecciones forman una serie indefinida, de manera que la búsqueda humana del bien no necesita un objetivo último que justifique los propósitos anteriores.",
+        "b": "La existencia de un fin querido por sí mismo evita que cada elección se justifique mediante otra indefinidamente y da sentido a la búsqueda de los bienes intermedios.",
+        "c": "La virtud ética se adquiere mediante la repetición de acciones gobernadas por la razón, de modo que la práctica continuada configura el carácter moral de cada persona."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Si es así, debemos intentar determinar, esquemáticamente al menos, cuál es este bien y a cuál de las ciencias o facultades pertenece. Parecería que ha de ser la suprema y directiva en grado sumo. Esta es, manifiestamente, la política.",
+      "opciones": {
+        "a": "La economía es la disciplina práctica suprema, pues la administración de los recursos materiales determina el bien último al que deben subordinarse las decisiones de la comunidad política.",
+        "b": "La determinación del bien humano corresponde a la política, entendida como la disciplina práctica superior que dirige las demás actividades de acuerdo con el fin que estas deben perseguir.",
+        "c": "La prudencia es una virtud dianoética que permite deliberar adecuadamente sobre las acciones posibles y elegir en circunstancias concretas los medios apropiados para una vida buena."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y puesto que la política se sirve de las demás ciencias y prescribe, además, qué se debe hacer y qué se debe evitar, el fin de ella incluirá los fines de las demás ciencias, de modo que constituirá el bien del hombre.",
+      "opciones": {
+        "a": "Cada ciencia práctica determina sus fines de manera independiente, mientras que la política se limita a aplicar sus resultados sin establecer prioridades entre las distintas actividades humanas.",
+        "b": "La política tiene una función directiva porque integra los fines de las demás disciplinas prácticas y establece qué acciones deben realizarse o evitarse en vista del bien humano.",
+        "c": "La justicia de un régimen depende de que quienes ejercen el poder atiendan al interés de la comunidad, con independencia de cuántas personas participen en su gobierno."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues aunque sea el mismo el bien del individuo y el de la ciudad, es evidente que es mucho más grande y más perfecto alcanzar y salvaguardar el de la ciudad; porque procurar el bien de una persona es algo deseable, pero es más hermoso y divino conseguirlo para un pueblo y para ciudades.",
+      "opciones": {
+        "a": "El bien individual posee mayor valor que el bien político, porque la comunidad constituye un medio para satisfacer los fines particulares de sus integrantes sin poseer una finalidad superior.",
+        "b": "Aunque el bien perseguido sea el mismo, alcanzarlo y preservarlo para una comunidad entera es una realización más amplia y excelente que conseguirlo para una sola persona.",
+        "c": "La ciudad alcanza un grado de autosuficiencia superior al de las comunidades elementales, pues la asociación de varias aldeas permite satisfacer necesidades que estas no pueden cubrir aisladamente."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Sobre su nombre, casi todo el mundo está de acuerdo, pues tanto el vulgo como los cultos dicen que es la felicidad, y piensan que vivir bien y obrar bien es lo mismo que ser feliz. Pero sobre lo que es la felicidad discuten y no lo explican del mismo modo el vulgo y los sabios. Pues unos creen que es alguna de las cosas tangibles y manifiestas como el placer, o la riqueza, o los honores; otros, otra cosa; […]",
+      "opciones": {
+        "a": "El desacuerdo acerca de la felicidad demuestra que no existe un fin propio de la naturaleza humana, pues cada opinión individual determina qué constituye el bien supremo.",
+        "b": "Aunque existe un acuerdo general sobre la felicidad como bien supremo, se discrepa acerca de su naturaleza, identificándola con bienes distintos como el placer, la riqueza o los honores.",
+        "c": "La virtud moral no consiste en escoger una cantidad intermedia fija, sino en determinar racionalmente el término medio adecuado para cada persona y para cada situación concreta."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "muchas veces, incluso, una misma persona opina cosas distintas: si está enferma, piensa que la felicidad es la salud; si es pobre, la riqueza; los que tienen conciencia de su ignorancia admiran a los que dicen algo grande y que está por encima de ellos.",
+      "opciones": {
+        "a": "La carencia de un bien particular permite identificar directamente la felicidad verdadera, de modo que la salud o la riqueza constituyen el fin último según las circunstancias personales.",
+        "b": "Las valoraciones de la felicidad varían según las carencias personales, y quienes reconocen su ignorancia tienden a admirar explicaciones que consideran superiores a su propia comprensión.",
+        "c": "El placer acompaña a las actividades virtuosas de quien ha formado adecuadamente su carácter, de manera que no necesita añadirse desde fuera para hacer agradable su conducta."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "No olvidemos, sin embargo, que los razonamientos que parten de los principios difieren de los que conducen a ellos. En efecto, también Platón suscitaba, con razón, este problema e inquiría si la investigación ha de partir de los principios o remontarse hacia ellos, así como, en el estadio, uno ha de correr desde los jueces hacia la meta o al revés.",
+      "opciones": {
+        "a": "El procedimiento racional de toda investigación consiste en deducir conclusiones a partir de principios ya conocidos, pues remontarse desde los hechos hasta los principios carece de valor filosófico.",
+        "b": "Se distinguen dos direcciones del razonamiento: una desarrolla conclusiones a partir de principios y otra busca alcanzar esos principios, como quien recorre un mismo trayecto en sentidos opuestos.",
+        "c": "La explicación de los cambios naturales requiere distinguir la causa material, la formal, la eficiente y la final, pues cada una permite comprender un aspecto diferente del proceso."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por esto, para ser capaz de ser un competente discípulo de las cosas buenas y justas y, en suma, de la política, es menester que haya sido bien conducido por sus costumbres. Pues el punto de partida es el qué, y si esto está suficientemente claro no habrá ninguna necesidad del porqué. Un hombre así tiene ya o puede fácilmente adquirir los principios.",
+      "opciones": {
+        "a": "El estudio de la ética requiere prescindir de la educación del carácter, pues los principios abstractos permiten determinar qué es justo sin necesidad de una formación moral previa.",
+        "b": "La formación de buenas costumbres proporciona al estudiante de ética un conocimiento inicial de las acciones justas y buenas, desde el cual puede acceder a los principios correspondientes.",
+        "c": "La sabiduría constituye una virtud dianoética vinculada al conocimiento teórico de la realidad, cuyo ejercicio representa para el ser humano la forma más elevada de la vida contemplativa."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Divididos, pues, los bienes en tres clases, los llamados exteriores, los del alma y los del cuerpo, decimos que los del alma son los más importantes y los bienes por excelencia, y las acciones y las actividades anímicas las referimos al alma.",
+      "opciones": {
+        "a": "Los bienes corporales ocupan el nivel superior de la jerarquía, porque la excelencia de las actividades humanas depende principalmente de la salud y de la fortaleza física del individuo.",
+        "b": "Se establece una jerarquía entre los bienes exteriores, corporales y anímicos: los del alma poseen primacía, y a ellos pertenecen las actividades en las que se realiza el bien humano.",
+        "c": "La virtud ética exige encontrar un término medio entre el exceso y el defecto, determinado por la razón de acuerdo con las circunstancias particulares en las que actuamos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Es también correcto decir que el fin consiste en ciertas acciones y actividades, pues así se desprende de los bienes del alma y no de los exteriores.",
+      "opciones": {
+        "a": "El fin humano consiste en adquirir recursos y posesiones que aseguren una existencia confortable, mientras que las actividades del alma son instrumentos subordinados a la obtención de esos bienes.",
+        "b": "La felicidad debe entenderse como algo que se realiza mediante acciones y actividades del alma, pues el bien supremo humano pertenece a los bienes anímicos y no a las posesiones externas.",
+        "c": "La prudencia orienta la deliberación sobre los asuntos prácticos, permitiendo determinar qué decisiones convienen en situaciones particulares sin reducir la conducta moral a una regla cuantitativa idéntica para todos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Nuestro razonamiento está de acuerdo con los que dicen que la felicidad es la virtud o alguna clase de virtud, pues la actividad conforme a la virtud es una actividad propia de ella. Pero quizás hay no pequeña diferencia en poner el bien supremo en una posesión o en un uso, en un modo de ser o en una actividad.",
+      "opciones": {
+        "a": "Poseer una disposición virtuosa basta para realizar el bien supremo, puesto que la felicidad reside en las cualidades adquiridas y no depende del ejercicio efectivo de las acciones correspondientes.",
+        "b": "La felicidad exige distinguir entre poseer la virtud como disposición estable y ejercerla efectivamente, porque es en la actividad conforme a la virtud donde se realiza el bien humano.",
+        "c": "Las virtudes dianoéticas perfeccionan las facultades intelectuales del ser humano, mientras que las virtudes éticas ordenan racionalmente los deseos y las acciones vinculadas con la dimensión apetitiva del alma."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Ahora bien, para la mayoría de los hombres los placeres son objeto de disputa, porque no lo son por naturaleza, mientras que las cosas que son por naturaleza agradables son agradables a los que aman las cosas nobles.",
+      "opciones": {
+        "a": "El valor de los placeres depende del gusto de cada individuo, por lo que las preferencias de una persona virtuosa no poseen mayor fundamento natural que las de otras personas.",
+        "b": "No todos los placeres son igualmente conformes a la naturaleza: quienes aman lo noble encuentran agrado en actividades naturalmente valiosas, frente a la diversidad conflictiva de los gustos comunes.",
+        "c": "El término medio de las virtudes éticas se determina atendiendo a las circunstancias de quien actúa, pues la moderación no equivale a calcular una media aritmética entre dos cantidades."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Añadamos que ni siquiera es bueno el que no se complace en las acciones buenas, y nadie llamará justo al que no se complace en la práctica de la justicia, ni libre al que no se goza en las acciones liberales, e igualmente en todo lo demás. Si esto es así, las acciones de acuerdo con la virtud serán por sí mismas agradables.",
+      "opciones": {
+        "a": "La excelencia moral depende de ejecutar externamente las acciones correctas, aunque el carácter de quien las realiza permanezca contrario a ellas y no encuentre ningún agrado en su práctica.",
+        "b": "La virtud auténtica implica una disposición afectiva acorde con la acción buena: quien posee un carácter justo encuentra placer en practicar la justicia y no simplemente en cumplirla externamente.",
+        "c": "La vida contemplativa desarrolla la facultad racional en su forma más elevada y posee una relativa autosuficiencia, pues requiere menos recursos externos que muchas otras actividades propias del ser humano."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero es evidente que la felicidad necesita también de los bienes exteriores, como dijimos; pues es imposible o no es fácil hacer el bien cuando no se cuenta con recursos.",
+      "opciones": {
+        "a": "La suficiencia de la virtud garantiza la felicidad completa en cualquier situación, pues los recursos exteriores carecen de importancia para la realización de las acciones propias de una vida buena.",
+        "b": "La actividad virtuosa constituye el núcleo de la felicidad, pero su realización requiere determinadas condiciones externas, ya que la falta de recursos puede dificultar o impedir las acciones buenas.",
+        "c": "Las virtudes éticas se adquieren por el ejercicio reiterado de acciones adecuadas, mientras que el desarrollo de las virtudes dianoéticas está ligado al perfeccionamiento de las facultades intelectuales humanas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Muchas cosas, en efecto, se hacen por medio de los amigos o de la riqueza o el poder político, como si se tratase de instrumentos; pero la carencia de algunas cosas, como la nobleza de linaje, buenos hijos y belleza, empañan la dicha; pues uno que fuera de semblante feísimo o mal nacido o solo y sin hijos, no podría ser feliz del todo, y quizá menos aún aquel cuyos hijos o amigos fueran completamente malos, o, siendo buenos, hubiesen muerto. Entonces, como hemos dicho, la felicidad parece necesitar también de tal prosperidad, y por esta razón algunos identifican la felicidad con la buena suerte, mientras que otros < la identifican > con la virtud.",
+      "opciones": {
+        "a": "La buena fortuna personal y familiar determina por sí misma la felicidad, de manera que la excelencia moral carece de relevancia si el individuo disfruta de condiciones externas favorables.",
+        "b": "La plenitud de la felicidad puede verse limitada por circunstancias personales y familiares adversas: la virtud es fundamental, pero ciertas condiciones de prosperidad también influyen en una vida lograda.",
+        "c": "La ciudad tiene como finalidad el vivir bien y no solamente garantizar la supervivencia de sus miembros, por lo que la política forma parte de la investigación sobre el bien humano."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Puesto que vemos que toda ciudad es una cierta comunidad y que toda comunidad está constituida con miras a algún bien (porque en vista de lo que les parece bueno todos obran en todos sus actos), es evidente que todas tienden a un cierto bien, pero sobre todo tiende al supremo la soberana entre todas y que incluye a todas las demás. Esta es la llamada ciudad y comunidad cívica.",
+      "opciones": {
+        "a": "Las comunidades se constituyen para satisfacer intereses independientes y la ciudad es una asociación más entre ellas, sin una finalidad superior capaz de comprender los bienes que persiguen las demás.",
+        "b": "Toda comunidad se organiza en función de algún bien; la comunidad política, al comprender a las otras comunidades, se orienta hacia el bien superior que da sentido a su conjunto.",
+        "c": "El ser humano posee palabra para comunicar juicios acerca de lo justo y lo injusto, mientras que los demás animales pueden comunicar mediante la voz sensaciones de dolor y placer."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por consiguiente, cuantos opinan que es lo mismo ser gobernante de una ciudad, rey, administrador de su casa o amo de sus esclavos, no dicen bien. Creen, pues, que cada uno de ellos difiere en más o en menos, y no específicamente.",
+      "opciones": {
+        "a": "La autoridad doméstica y la autoridad política poseen la misma naturaleza, pues sus diferencias se reducen a la cantidad de personas que están sometidas a las decisiones de quien gobierna.",
+        "b": "Aristóteles rechaza reducir a una diferencia cuantitativa las distintas formas de autoridad: el gobierno político, el real, la administración doméstica y el dominio del amo difieren también por su naturaleza.",
+        "c": "La clasificación de los regímenes políticos distingue entre formas rectas y desviadas según el interés que persiguen quienes gobiernan, ya sea el de la comunidad o el de sus dirigentes."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Como si uno, por gobernar a pocos, fuera amo; si a más, administrador de su casa; y si todavía a más, gobernante o rey, en la idea de que en nada difiere una casa grande de una ciudad pequeña. Y en cuanto al gobernante y al rey, cuando un hombre ejerce solo el poder, es rey; pero cuando, según las normas de la ciencia política, alternativamente manda y obedece, es gobernante.",
+      "opciones": {
+        "a": "El tamaño de la comunidad determina la clase de autoridad ejercida, de modo que un hogar suficientemente numeroso se convierte en una ciudad sin necesidad de modificar su organización política.",
+        "b": "El argumento criticado confunde las formas de autoridad al reducirlas al número de subordinados; el gobierno político se distingue, además, del real por la alternancia entre mandar y obedecer.",
+        "c": "La familia constituye la comunidad elemental que satisface las necesidades cotidianas, mientras que la unión de varias familias origina aldeas y la asociación de estas permite formar una ciudad."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "En efecto, el que es capaz de prever con la mente es un jefe por naturaleza y un señor natural, y el que puede con su cuerpo realizar estas cosas es súbdito y esclavo por naturaleza; por eso al señor y al esclavo interesa lo mismo.",
+      "opciones": {
+        "a": "Aristóteles considera que la esclavitud deriva exclusivamente de acuerdos y convenciones establecidos entre personas con idéntica capacidad natural para deliberar y dirigir las acciones necesarias para la conservación de la comunidad.",
+        "b": "Aristóteles justifica aquí la esclavitud natural mediante una supuesta desigualdad de capacidades: atribuye al amo la previsión racional y al esclavo la ejecución corporal, considerando beneficiosa esa relación para ambos.",
+        "c": "La comunidad política se distingue de las agrupaciones de otros animales porque sus miembros poseen logos, mediante el cual pueden comunicar valoraciones acerca de lo conveniente y de lo justo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Así pues, por naturaleza está establecida una diferencia entre la hembra y el esclavo (la naturaleza no hace nada con mezquindad, como los forjadores el cuchillo de Delfos, sino cada cosa para un solo fin. Así como cada órgano puede cumplir mejor su función, si sirve no para muchas sino para una sola). Pero entre los bárbaros, la hembra y el esclavo tienen la misma posición, y la causa de ello es que no tienen el elemento gobernante por naturaleza, sino que su comunidad resulta de esclavo y esclava.",
+      "opciones": {
+        "a": "Aristóteles niega que existan funciones naturales diferenciadas dentro de la comunidad doméstica, pues considera que las posiciones del amo, del esclavo y de la mujer dependen de convenciones sociales modificables.",
+        "b": "Aristóteles vincula la especialización natural de las funciones con la distinción entre mujer y esclavo, y atribuye su equiparación entre los llamados bárbaros a la falta de gobernante natural.",
+        "c": "La distinción entre el alma vegetativa y la sensitiva permite diferenciar las funciones vitales compartidas por plantas y animales de las capacidades de sensación y apetito propias de estos últimos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La comunidad perfecta de varias aldeas es la ciudad, que tiene ya, por así decirlo, el nivel más alto de autosuficiencia, que nació a causa de las necesidades de la vida, pero subsiste para el vivir bien. De aquí que toda ciudad es por naturaleza, si también lo son las comunidades primeras.",
+      "opciones": {
+        "a": "La ciudad es una asociación convencional creada para conservar la vida de individuos naturalmente independientes, de modo que su función propia se agota en garantizar la seguridad y la supervivencia.",
+        "b": "La polis culmina las comunidades naturales al alcanzar la autosuficiencia: aunque surge para satisfacer las necesidades vitales, su finalidad superior consiste en hacer posible una vida buena para sus miembros.",
+        "c": "El régimen recto de gobierno de una sola persona recibe el nombre de monarquía cuando el gobernante dirige sus decisiones hacia la ventaja de la comunidad y no la propia."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La ciudad es el fin de aquéllas, y la naturaleza es fin. En efecto, lo que cada cosa es, una vez cumplido su desarrollo, decimos que es su naturaleza, así de un hombre, de un caballo o de una casa.",
+      "opciones": {
+        "a": "La naturaleza de cada realidad queda determinada por su estado inicial, de modo que la familia es el fin de las comunidades posteriores por haber aparecido antes en su desarrollo.",
+        "b": "Desde la perspectiva teleológica, la naturaleza se comprende a partir del desarrollo culminado: la ciudad es el fin de las comunidades precedentes y expresa la plenitud de su desarrollo natural.",
+        "c": "La virtud ética se consolida mediante el hábito, cuando la repetición de decisiones racionalmente adecuadas forma una disposición estable que permite ordenar los apetitos en la conducta del ser humano."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "De todo esto es evidente que la ciudad es una de las cosas naturales, y que el hombre es por naturaleza un animal social, y que el insocial por naturaleza y no por azar es o un ser inferior o un ser superior al hombre […].",
+      "opciones": {
+        "a": "La vida política contradice la naturaleza humana, pues los individuos poseen por sí mismos las condiciones necesarias para realizar plenamente su existencia y se asocian movidos por intereses circunstanciales.",
+        "b": "La sociabilidad pertenece a la naturaleza humana: la ciudad no es una creación meramente convencional, y quien careciera naturalmente de toda necesidad de comunidad quedaría por debajo o por encima del hombre.",
+        "c": "El gobierno de unos pocos orientado al interés común recibe el nombre de aristocracia, mientras que el gobierno de unos pocos ricos orientado a su propio beneficio constituye una oligarquía."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La razón por la cual el hombre es un ser social, más que cualquier abeja y que cualquier animal gregario, es evidente: la naturaleza, como decimos, no hace nada en vano, y el hombre es el único animal que tiene palabra. Pues la voz es signo del dolor y del placer, y por eso la poseen también los demás animales, porque su naturaleza llega hasta tener sensación de dolor y de placer e indicársela unos a otros.",
+      "opciones": {
+        "a": "La diferencia entre la comunicación humana y animal es una diferencia de complejidad acústica, pues las demás especies poseen la misma capacidad de elaborar juicios racionales mediante signos vocales.",
+        "b": "La sociabilidad específicamente humana se explica por la posesión de la palabra, distinta de la voz con la que otros animales comunican sensaciones como el dolor y el placer.",
+        "c": "La comunidad familiar responde a necesidades cotidianas de conservación y reproducción, y su asociación con otras familias permite constituir comunidades más amplias que satisfacen un número mayor de necesidades humanas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero la palabra es para manifestar lo conveniente y lo perjudicial, así como lo justo y lo injusto. Y esto es lo propio del hombre frente a los demás animales: poseer, él solo, el sentido del bien y del mal, de lo justo y de lo injusto, y de los demás valores, y la participación comunitaria de estas cosas constituye la casa y la ciudad.",
+      "opciones": {
+        "a": "La función propia del lenguaje consiste en comunicar sensaciones individuales, de modo que la distinción entre lo justo y lo injusto no desempeña ningún papel en la constitución de las comunidades.",
+        "b": "La palabra permite compartir juicios sobre lo conveniente, lo perjudicial y los valores morales; esa capacidad específicamente humana hace posible la constitución de la comunidad doméstica y de la política.",
+        "c": "La prudencia es una virtud intelectual relacionada con la deliberación práctica, mientras que la sabiduría perfecciona la actividad teórica al dirigir el pensamiento hacia las verdades más elevadas de la realidad."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "cuando el uno o la minoría o la mayoría gobiernan atendiendo al interés común, esos regímenes serán necesariamente rectos; pero los que ejercen el mando atendiendo al interés particular del uno o de la minoría o de la masa son desviaciones;",
+      "opciones": {
+        "a": "El criterio decisivo para determinar si un régimen es recto consiste en comprobar cuántas personas ejercen la soberanía, pues el número de gobernantes establece por sí mismo su legitimidad política.",
+        "b": "La rectitud de los regímenes se determina por su finalidad y no por el número de gobernantes: son legítimos si buscan el interés común y desviados si privilegian intereses particulares.",
+        "c": "La ciudad surge de comunidades menores y alcanza una autosuficiencia superior a la de estas, de modo que su desarrollo natural permite superar las limitaciones de las asociaciones humanas elementales."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Cuando la mayor parte es la que gobierna atendiendo al interés común recibe el nombre común a todos los regímenes: república. Y es así con razón, pues uno solo o unos pocos pueden distinguirse por su excelencia; pero un número mayor es ya difícil que alcance la perfección en toda clase de virtud, pero puede destacar especialmente en la virtud guerrera, pues esta se da en la masa. Por ello precisamente en este régimen la clase combatiente tiene el poder supremo y participan en él los que poseen las armas.",
+      "opciones": {
+        "a": "La república atribuye el gobierno a una mayoría porque la multitud posee una excelencia completa en todas las virtudes, superior necesariamente a la que pueden alcanzar uno o pocos individuos.",
+        "b": "Aristóteles vincula esta forma de gobierno con la virtud guerrera, más accesible a la multitud que la excelencia en todas las virtudes, y explica así la participación política de los combatientes.",
+        "c": "La tiranía es la desviación de la monarquía, pues quien ejerce individualmente la soberanía dirige el gobierno hacia su propio interés en lugar de procurar el bien de la comunidad."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Hay oligarquía cuando los que tienen la riqueza son dueños y soberanos del régimen; y, por el contrario, democracia cuando son soberanos los que no poseen gran cantidad de bienes, sino que son pobres. Una primera dificultad concierne a la definición. En efecto, si la mayoría fuese rica y ejerciera el poder de la ciudad, […]",
+      "opciones": {
+        "a": "La oligarquía se define por el número reducido de gobernantes, de manera que el gobierno de una mayoría rica debe clasificarse como democracia con independencia de su condición económica.",
+        "b": "La hipótesis de una mayoría rica cuestiona una definición puramente numérica de la oligarquía, pues la riqueza de quienes ejercen el poder no exige que estos sean una minoría.",
+        "c": "En la república descrita por Aristóteles, la virtud guerrera permite una participación política más amplia, por lo que quienes poseen las armas forman el grupo que interviene en el gobierno."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "En efecto, si la mayoría fuese rica y ejerciera el poder de la ciudad, y si, igualmente, en alguna parte ocurriera que los pobres fueran menos que los ricos, pero por ser más fuertes ejercieran la soberanía en el régimen, podría parecer que no se han definido bien los regímenes, puesto que hemos dicho que hay democracia cuando la mayoría es soberana, y oligarquía cuando es soberano un número pequeño.",
+      "opciones": {
+        "a": "El gobierno de los pobres constituye una democracia solamente cuando estos superan numéricamente a los ricos, pues la cantidad de gobernantes es el criterio que determina la naturaleza del régimen.",
+        "b": "Los casos de una mayoría rica y una minoría pobre gobernantes revelan que el número de quienes ejercen la soberanía puede no coincidir con su posición económica.",
+        "c": "La monarquía y la tiranía comparten el gobierno de una sola persona, pero difieren en su orientación respectiva hacia el interés de la comunidad o hacia el beneficio del gobernante."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por otro lado, si se combina la minoría con la riqueza, y el gran número con la pobreza para definir así los regímenes, y se llama oligarquía a aquel en que los ricos, que son pocos, tienen las magistraturas, y democracia a aquel en que las tienen los pobres, que son muchos en número, eso implica otra dificultad.",
+      "opciones": {
+        "a": "La combinación de riqueza y minoría para definir la oligarquía, y de pobreza y mayoría para definir la democracia, permite clasificar sin dificultades todas las distribuciones posibles del poder político.",
+        "b": "Aristóteles muestra que añadir el criterio económico al numérico no resuelve el problema si se exige que ambos coincidan, porque pueden existir mayorías ricas o minorías pobres que gobiernen.",
+        "c": "La aristocracia es una forma recta de gobierno en la que unos pocos ejercen la autoridad en atención al interés común, buscando lo mejor para la ciudad y sus integrantes."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues, ¿cómo llamaremos a los regímenes recién mencionados: aquel en que los ricos sean más numerosos y aquel en que los pobres sean menos, pero unos y otros sean dueños de sus respectivos gobiernos, si no hay ningún otro régimen fuera de los mencionados?",
+      "opciones": {
+        "a": "La superioridad numérica de los ricos transforma necesariamente su gobierno en democracia, mientras que la inferioridad numérica de los pobres convierte su gobierno en oligarquía, con independencia de su situación económica.",
+        "b": "La pregunta pone de manifiesto la insuficiencia de las definiciones que identifican riqueza con minoría y pobreza con mayoría, pues esos criterios pueden separarse sin que aparezca otro tipo de régimen.",
+        "c": "La polis tiene su origen en comunidades que satisfacen necesidades naturales, pero alcanza su forma plena cuando dispone de la autosuficiencia necesaria para orientar la existencia de sus miembros al vivir bien."
+      },
+      "respuesta": "b"
+    }
+  ]
+};
+
+    let preguntas = data.preguntas;
+    let preguntasElegidas = [];
+    let preguntaActual = 0;
+    let correctas = 0;
+
+    const quizContainer = document.getElementById('quiz-container');
+    const nextButton = document.getElementById('next-btn');
+    const restartButton = document.getElementById('restart-btn');
+    const startButton = document.getElementById('start-btn');
+    const infoContainer = document.getElementById('info-container');
+
+    // Mostrar información inicial y habilitar el botón de inicio
+    infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas. Podrás elegir cuántas usar.</p>`;
+    startButton.style.display = 'block';
+
+    startButton.addEventListener('click', function() {
+      let numPreguntas = prompt(`El test tiene ${preguntas.length} preguntas. ¿Cuántas deseas jugar?`, preguntas.length);
+      numPreguntas = parseInt(numPreguntas);
+      if (isNaN(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
+        alert('Número no válido. Se jugarán todas las preguntas.');
+        numPreguntas = preguntas.length;
+      }
+      // Seleccionar preguntas aleatorias
+      preguntasElegidas = shuffle([...preguntas]).slice(0, numPreguntas);
+      preguntaActual = 0;
+      correctas = 0;
+      startButton.style.display = 'none';
+      // Ocultar los enlaces extra al comenzar el test
+      document.getElementById('extra-links').style.display = 'none';
+      infoContainer.innerHTML = '';
+      mostrarPregunta();
+    });
+
+    function mostrarPregunta() {
+      if (preguntaActual < preguntasElegidas.length) {
+        quizContainer.innerHTML = '';
+        quizContainer.classList.remove('finished');
+        // Actualizar el contador de preguntas
+        document.getElementById('question-counter').textContent = `Pregunta ${preguntaActual + 1} de ${preguntasElegidas.length}`;
+        quizContainer.style.display = 'block';
+        nextButton.style.display = 'none';
+
+        let pregunta = preguntasElegidas[preguntaActual];
+        let preguntaTitulo = document.createElement('h2');
+        preguntaTitulo.textContent = pregunta.texto;
+        quizContainer.appendChild(preguntaTitulo);
+
+        // Convertir las opciones en un array de objetos y mezclarlas con Fisher–Yates
+        let opcionesArray = Object.entries(pregunta.opciones)
+          .map(([key, texto]) => ({ key, texto }));
+        opcionesArray = shuffle(opcionesArray);
+
+        opcionesArray.forEach(opcionObj => {
+          let opcion = document.createElement('button');
+          opcion.type = 'button';
+          opcion.classList.add('option');
+          opcion.textContent = opcionObj.texto;
+          opcion.dataset.valor = opcionObj.key;
+          opcion.addEventListener('click', function() {
+            validarRespuesta(this, pregunta.respuesta);
+          });
+          quizContainer.appendChild(opcion);
+        });
+      } else {
+        quizContainer.classList.add('finished');
+        document.getElementById('question-counter').textContent = '';
+        quizContainer.innerHTML = `<h2>¡Test finalizado!</h2><p>Has acertado ${correctas} de ${preguntasElegidas.length} preguntas.</p>`;
+        nextButton.style.display = 'none';
+        restartButton.style.display = 'block';
+      }
+      window.scrollTo(0, 0);
+    }
+
+    function validarRespuesta(elemento, respuestaCorrecta) {
+      let opciones = document.querySelectorAll('.option');
+      opciones.forEach(op => op.disabled = true);
+
+      if (elemento.dataset.valor === respuestaCorrecta) {
+        elemento.classList.add('correct');
+        correctas++;
+      } else {
+        elemento.classList.add('incorrect');
+        let correcta = document.querySelector(`.option[data-valor='${respuestaCorrecta}']`);
+        if (correcta) correcta.classList.add('correct');
+      }
+      nextButton.style.display = 'block';
+    }
+
+    nextButton.addEventListener('click', function() {
+      preguntaActual++;
+      mostrarPregunta();
+    });
+
+    restartButton.addEventListener('click', function() {
+      this.style.display = 'none';
+      startButton.style.display = 'none';
+      preguntaActual = 0;
+      correctas = 0;
+      infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas.</p>`;
+      document.getElementById('question-counter').textContent = '';
+      startButton.style.display = 'block';
+      // Volver a mostrar los enlaces extra al reiniciar
+      document.getElementById('extra-links').style.display = 'block';
+      quizContainer.innerHTML = '';
+      quizContainer.style.display = 'none';
+      quizContainer.classList.remove('finished');
+      window.scrollTo(0, 0);
+    });
+  </script>
+</body>
+</html>
