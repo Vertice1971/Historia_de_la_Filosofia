@@ -3,122 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Textos de Locke para la PAU. Andalucía 2026</title>
+  <title>Textos de Locke para la PAU. Andalucía 2027</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
-      margin: 20px;
+      margin: 0;
+      padding: 18px 16px 32px;
       text-align: center;
-      background-color: #f5f8ff; /* Fondo azul pastel */
+      background-color: #f5f8ff;
+      color: #202936;
+      line-height: 1.5;
     }
-    .question-container {
-      display: none;
-      padding: 20px;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      max-width: 600px;
-      margin: 20px auto;
-      background: #ffffff;
-      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    }
-    .option {
-      display: block;
-      padding: 10px;
-      margin: 10px 0;
-      border: 2px solid #ddd;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: background 0.3s, transform 0.2s;
-    }
-    .option:hover {
-      background: #e0ebff;
-      transform: scale(1.05);
-    }
-    .correct {
-      background: #c8e6c9;
-      border-color: green;
-    }
-    .incorrect {
-      background: #ffcdd2;
-      border-color: red;
-    }
-    #start-btn, #restart-btn {
-      display: none;
-      margin-top: 20px;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-    }
-    #restart-btn {
-      background: #28a745;
-    }
-    /* Posiciona el botón "Siguiente" fijo a la derecha, en zona media/alta */
-    #next-btn {
-      position: fixed;
-      right: 20px;
-      top: 30%;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-      display: none;
-    }
-    /* Estilos para el contador de preguntas */
-    #question-counter {
-      position: fixed;
-      right: 20px;
-      top: 37%;
-      font-size: 1.2em;
-      font-weight: bold;
-      color: #333;
-    }
-    #info-container {
-      margin-top: 20px;
-      font-size: 1.2em;
-    }
-    /* Enlaces extra para el alumnado */
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 1.25; margin: 16px 0 6px; }
+    .author { font-size: .78rem; color: #555; margin: 0 0 14px; }
     #extra-links {
       display: block;
-      margin-top: 20px;
-      font-size: 0.9em;
-      color: #444;
-      text-align: center;
+      font-size: .78rem;
+      color: #555;
+      line-height: 1.4;
+      padding: 5px 0 12px;
+      border-bottom: 1px solid #dce3ed;
     }
-    #extra-links a {
-      color: #007BFF;
-      text-decoration: none;
-      margin: 0 5px;
+    #extra-links p { margin: 0 0 2px; }
+    .manual-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+    #extra-links a { color: #145da0; text-decoration: underline; text-underline-offset: 2px; padding: 8px 0; }
+    #info-container { margin-top: 40px; font-size: 1.05rem; }
+    #info-container:empty { display: none; }
+    #info-container p { margin: 0 0 18px; }
+    .question-container {
+      display: none;
+      padding: 24px;
+      border: 1px solid #d5deeb;
+      border-radius: 12px;
+      max-width: 700px;
+      margin: 12px auto 0;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+      text-align: left;
+      overflow-wrap: break-word;
     }
-    #extra-links a:hover {
-      text-decoration: underline;
+    .question-container h2 { font-size: 1.13rem; line-height: 1.55; margin: 0 0 20px; font-weight: 600; }
+    .option {
+      display: block;
+      width: 100%;
+      padding: 14px 15px;
+      margin: 12px 0 0;
+      border: 2px solid #dbe1e9;
+      border-radius: 9px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .option:not(:disabled):hover { background: #eaf1ff; border-color: #8eacd5; }
+      #start-btn:hover, #next-btn:hover { background: #0756ac; }
+      #restart-btn:hover { background: #176631; }
+    }
+    .option:disabled { cursor: default; opacity: 1; }
+    .option.correct { background: #c8e6c9; border-color: #287c36; }
+    .option.incorrect { background: #ffcdd2; border-color: #b4232d; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #174b93; outline-offset: 3px; }
+    #start-btn, #restart-btn, #next-btn {
+      display: none;
+      margin: 18px auto 0;
+      padding: 13px 24px;
+      min-height: 48px;
+      background: #0867c6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #start-btn { width: min(100%, 300px); font-size: 1.15rem; min-height: 56px; }
+    #restart-btn { background: #237b3e; }
+    #next-btn, #restart-btn { width: min(100%, 700px); }
+    #question-counter { margin: 18px auto 0; font-size: .95rem; font-weight: 700; color: #43536b; }
+    #question-counter:empty { display: none; }
+    .question-container.finished { text-align: center; }
+    @media (max-width: 600px) {
+      body { padding: 10px 12px 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+      h1 { margin-top: 14px; }
+      #info-container { margin-top: 36px; }
+      .question-container { padding: 16px 12px; margin-top: 8px; }
+      .question-container h2 { font-size: 1.05rem; line-height: 1.5; margin-bottom: 16px; }
+      .option { padding: 12px; margin-top: 10px; font-size: 1rem; }
+      #next-btn, #restart-btn { width: 100%; margin-top: 12px; }
+      #question-counter { margin-top: 12px; }
     }
   </style>
 </head>
 <body>
   <!-- tomcue@iesjuandelacierva.com -->
-  <h1>Comprensión lectora: textos de Locke para la PAU. Andalucía 2026.</h1>
-  <h2 style="font-size: 0.6em; color: #555;">Tomás Cuesta. IES Juan de la Cierva</h2>
+  <main>
+    <div id="extra-links">
+      <p>Manuales para el alumnado (Amazon)</p>
+      <div class="manual-links">
+        <a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank" rel="noopener noreferrer">Itinerario Ético-Político</a>
+        <a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank" rel="noopener noreferrer">Itinerario Ontológico-Epistemológico</a>
+      </div>
+    </div>
+    <h1>Comprensión lectora: textos de Locke para la PAU. Andalucía 2027</h1>
+    <p class="author">Tomás Cuesta. IES Juan de la Cierva</p>
+    <div id="info-container"></div>
+    <button id="start-btn" type="button">Comenzar</button>
+    <div id="question-counter" aria-live="polite"></div>
+    <div id="quiz-container" class="question-container"></div>
+    <button id="next-btn" type="button">Siguiente</button>
+    <button id="restart-btn" type="button">Reiniciar</button>
+  </main>
 
-  <div id="info-container"></div>
-  <button id="start-btn">Comenzar</button>
-  
-  <!-- Sección de enlaces extra a Amazon -->
-  <div id="extra-links">
-    <p><strong>Manuales para el alumnado (Amazon)</strong></p>
-    <p><a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank">Itinerario Ético-Político</a></p>
-    <p><a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank">Itinerario Ontológico-Epistemológico</a></p>
-  </div>
-  
-  <div id="quiz-container" class="question-container"></div>
-  <button id="next-btn">Siguiente</button>
-  <div id="question-counter"></div>
-  <button id="restart-btn">Reiniciar</button>
-  
   <script>
     // Función para barajar un array usando el algoritmo de Fisher–Yates
     function shuffle(array) {
@@ -131,423 +132,459 @@
 
     // JSON integrado con todas las preguntas de Locke
     const data = {
-      "preguntas": [
-        {
-          "texto": "Para entender el poder político, correctamente, y para deducirlo de lo que fue su origen, hemos de considerar cuál es su estado en que los hombres se hallan por naturaleza.",
-          "opciones": {
-            "a": "Para comprender el poder político, debemos observar cómo se ejerce en las sociedades actuales, ya que su origen no es relevante para su funcionamiento.",
-            "b": "Para analizar el poder político, primero debemos considerar un escenario previo en el que no existía ese poder, es decir, el estado de naturaleza, donde no hay organización política ni autoridad.",
-            "c": "El estado de naturaleza es un estado de igualdad, donde todos los seres humanos son libres e independientes, y no deben someterse a la voluntad de otro sin su consentimiento."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Es también un estado de igualdad, en el que todo poder y jurisdicción son recíprocos, y donde nadie los disfruta en mayor medida que los demás.",
-          "opciones": {
-            "a": "En el estado de naturaleza, todos los individuos son iguales en derechos y obligaciones, pero algunos tienen más poder debido a su fuerza o inteligencia.",
-            "b": "En el estado de naturaleza, todas las personas son iguales porque nadie tiene más poder o autoridad sobre los demás, a menos que una autoridad superior le otorgue ese derecho de manera clara.",
-            "c": "La razón nos enseña que todos los hombres son iguales e independientes, por lo que nadie tiene derecho a dañar la vida, la salud, la libertad o los bienes de otro."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Mas aunque éste sea un estado de libertad; no es, sin embargo, un estado de licencia.",
-          "opciones": {
-            "a": "En el estado de naturaleza, las personas pueden hacer absolutamente todo lo que quieran sin restricciones, ya que no hay leyes ni autoridad que limite sus acciones.",
-            "b": "Aunque en el estado de naturaleza las personas son libres, esa libertad no significa que puedan actuar sin límites, ya que la ley natural establece restricciones sobre lo que pueden hacer, especialmente en lo que afecta a los derechos de los demás.",
-            "c": "El estado de naturaleza se caracteriza por la igualdad entre los seres humanos, ya que nadie tiene derecho a someter a otro sin su consentimiento."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Y la razón, que es esa ley, enseña a toda la humanidad que quiera consultarla que, siendo todos los hombres iguales e independientes, ninguno debe dañar a otro en lo que atañe a su vida, salud, libertad o posesiones.",
-          "opciones": {
-            "a": "La razón nos enseña que los seres humanos tienen derecho a buscar su propio bienestar sin restricciones, incluso si esto implica dañar a otros cuando es necesario para su supervivencia.",
-            "b": "La razón es la base de la ley natural y nos muestra que todos los seres humanos, al ser iguales e independientes, tienen la obligación de respetar la vida, la salud, la libertad y las posesiones de los demás.",
-            "c": "La libertad en el estado de naturaleza no es ilimitada, ya que está regulada por la ley natural, que impide que una persona haga lo que quiera sin restricciones."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Y así, habiendo sido todos los hombres dotados con las mismas facultades, y al participar todos de una naturaleza común, no puede suponerse que haya entre nosotros una subordinación que nos dé derecho a destruir al prójimo como si éste hubiese sido creado para nuestro uso, igual que ocurre con esas criaturas que son inferiores a nosotros.",
-          "opciones": {
-            "a": "Aunque los seres humanos comparten una naturaleza común, algunos nacen con mayores capacidades y tienen el derecho natural de gobernar y someter a los demás.",
-            "b": "Todos los seres humanos poseen las mismas facultades y comparten una naturaleza común, por lo que nadie tiene derecho a tratar a los demás como si fueran inferiores o estuvieran destinados a servirle.",
-            "c": "La ley natural impide que los seres humanos se dañen unos a otros, ya que la razón nos enseña que todos somos iguales e independientes."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Por la misma razón que cada uno se ve obligado a preservarse a sí mismo y a no destruirse por propia voluntad, también se verá obligado a preservar al resto de la humanidad en la medida en que le sea posible, cuando su propia preservación no se ve amenazada por ello.",
-          "opciones": {
-            "a": "La autoconservación es el único deber del ser humano en el estado de naturaleza, por lo que no tiene ninguna responsabilidad hacia los demás.",
-            "b": "Así como cada persona tiene la obligación de preservar su propia vida, también debe procurar la preservación de los demás, siempre que esto no ponga en peligro su propia existencia.",
-            "c": "La ley natural enseña que todas las personas son iguales y libres, y que nadie debe someter a otro sin su consentimiento."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Cada uno tiene el derecho de castigar a los transgresores de dicha ley en que ésta sea violada.",
-          "opciones": {
-            "a": "En el estado de naturaleza, solo un líder fuerte tiene el derecho de castigar a quienes violen la ley natural, ya que sin una autoridad central, no hay justicia posible.",
-            "b": "En el estado de naturaleza, cualquier individuo tiene el derecho de castigar a quienes violen la ley natural, porque sin un poder central, es la única manera de hacer que se cumpla la justicia.",
-            "c": "La sociedad debe garantizar que las leyes se cumplan mediante jueces imparciales, para evitar que los castigos sean aplicados de manera arbitraria."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Pues la ley de naturaleza, igual que todas las demás leyes que afectan a los hombres en este mundo, sería vana si no hubiese nadie que, en el estado natural, tuviese el poder de ejecutar dicha ley protegiendo al inocente y poniendo coto al ofensor.",
-          "opciones": {
-            "a": "La ley de naturaleza se cumple de manera automática, sin necesidad de que nadie la haga valer, ya que todos los seres humanos la siguen de forma natural.",
-            "b": "Para que la ley de naturaleza tenga valor real, debe haber quien la haga cumplir en el estado de naturaleza, castigando a los infractores y protegiendo a los inocentes, ya que de lo contrario sería ineficaz.",
-            "c": "En la sociedad civil, el poder legislativo debe garantizar que las leyes sean justas y que los jueces las apliquen de manera imparcial."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Pero no se trata de un poder absoluto o arbitrario que permita a un hombre, cuando un criminal ha caído en sus manos, hacer con él lo que venga dictado por el acalorado apasionamiento o la limitada extravagancia de su propia voluntad, sino únicamente castigarlo según los dictados de la serena razón y de la conciencia, asignándole penas que sean proporcionales a la transgresión y que sirvan para que el criminal repare el daño que ha hecho y se abstenga de recaer en su ofensa.",
-          "opciones": {
-            "a": "En el estado de naturaleza, cualquier persona puede castigar libremente a los criminales como considere adecuado, sin necesidad de seguir ninguna norma, ya que no hay un gobierno que imponga límites.",
-            "b": "El derecho a castigar no es un poder absoluto ni arbitrario, sino que debe ejercerse con razón y justicia, imponiendo penas proporcionales al delito, con el objetivo de reparar el daño y evitar que el criminal reincida.",
-            "c": "En una sociedad bien organizada, el castigo es responsabilidad exclusiva del poder judicial, que debe actuar con imparcialidad para evitar abusos de poder."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Al transgredir la ley de naturaleza, el que realiza una ofensa está declarando que vive guiándose por reglas diferentes de las que manda la razón y la equidad común, las cuales son las normas que Dios ha establecido para regular las acciones de los hombres en beneficio de su seguridad mutua.",
-          "opciones": {
-            "a": "Quienes violan la ley natural simplemente están ejerciendo su libertad, ya que en el estado de naturaleza no existen normas universales que regulen el comportamiento humano.",
-            "b": "Al quebrantar la ley natural, un individuo demuestra que no sigue las normas racionales y justas establecidas para la convivencia, las cuales, según Locke, también tienen un fundamento divino en la seguridad mutua de los hombres.",
-            "c": "La razón enseña a los seres humanos que todos son iguales y que ninguno debe someter a otro sin su consentimiento."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Las ataduras que impedían a los hombres herirse y hacerse violencia unos a otros han sido por él cortadas y rotas.",
-          "opciones": {
-            "a": "Cuando alguien viola la ley natural, sigue estando sujeto a las normas de la razón y la equidad, por lo que su transgresión no afecta al orden social.",
-            "b": "Cuando una persona transgrede la ley natural, está rompiendo los principios que mantenían la convivencia pacífica y se convierte en un peligro para los demás, ya que demuestra que no respeta las normas que evitan el caos y la violencia.",
-            "c": "La razón nos enseña que todos los hombres son iguales e independientes, por lo que ninguno debe someter a otro sin su consentimiento."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Castigar así a quien haya transgredido esa ley haciendo de este modo que se arrepienta de haberlo hecho. Y, mediante este procedimiento, lograr que el delincuente se abstenga de volver a cometer el mismo delito, y disuadir con el ejemplo a otros para que tampoco lo cometan.",
-          "opciones": {
-            "a": "El castigo debe aplicarse con severidad absoluta para eliminar al delincuente y evitar cualquier riesgo de reincidencia en la sociedad.",
-            "b": "El castigo tiene la función de hacer que el delincuente se arrepienta, evitar que reincida y servir de ejemplo para disuadir a otros de cometer el mismo delito.",
-            "c": "La función del castigo es exclusivamente reparar el daño causado a la víctima, sin importar si el infractor vuelve a cometer el mismo delito o si otros lo imitan."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "El estado de guerra es un estado de enemistad y destrucción; y, por lo tanto, cuando se declara mediante palabras o acciones, no como resultado de un impulso apasionado y momentáneo, sino con una premeditada y establecida intención contra la vida de otro hombre, pone a éste en un estado de guerra contra quien ha declarado dicha intención. Y de este modo expone su vida al riesgo de que sea tomada por aquél o por cualquier otro que se le una en su defensa y haga con él causa común en el combate.",
-          "opciones": {
-            "a": "El estado de guerra es cualquier tipo de conflicto o pelea entre personas, incluso si es momentáneo y sin intención premeditada de causar daño.",
-            "b": "El estado de guerra ocurre cuando una persona decide, de manera deliberada y sostenida, atacar o amenazar la vida de otro, lo que justifica la defensa propia e incluso la unión con otros para protegerse del agresor.",
-            "c": "La sociedad crea leyes para garantizar que el poder del gobierno se convierta en una amenaza para los derechos individuales."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "En virtud de la ley fundamental de naturaleza, un hombre debe conservarse a sí mismo hasta donde le resulte posible; y si todos no pueden ser preservados, la salvación del inocente ha de tener preferencia.",
-          "opciones": {
-            "a": "Locke sostiene que cada persona debe sacrificarse por los demás sin importar las circunstancias, ya que la prioridad siempre es la comunidad antes que el individuo.",
-            "b": "La ley natural establece que cada individuo debe buscar su propia conservación en la medida de lo posible, pero si no todos pueden ser preservados, debe priorizarse la vida del inocente.",
-            "c": "La igualdad entre los hombres es un principio fundamental de la ley natural, por lo que todos deben tener las mismas oportunidades de preservación sin excepción."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Y de aquí viene el que quien intenta poner a otro hombre bajo su poder absoluto se pone a sí mismo en una situación de guerra con él; pues esa intención ha de interpretarse como una declaración o señal del que quiere atentar contra su vida.",
-          "opciones": {
-            "a": "Someter a otro hombre bajo poder absoluto no es necesariamente un acto hostil, ya que puede hacerse con el fin de protegerlo y guiarlo hacia el bien común.",
-            "b": "Intentar someter a otro ser humano bajo poder absoluto equivale a declarar una situación de guerra contra él, ya que esa intención demuestra que el opresor está dispuesto a atentar contra su vida y su libertad.",
-            "c": "Un gobierno legítimo debe garantizar que todos los ciudadanos tengan acceso equitativo a los bienes materiales, evitando que algunos se apropien de más recursos que otros."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Concluyo que aquel que quiere ponerme bajo su poder sin mi consentimiento podría utilizarme a su gusto en cuanto me tuviera, y podría asimismo destruirme en cuanto le viniese en gana.",
-          "opciones": {
-            "a": "Someter a alguien sin su consentimiento no implica necesariamente una amenaza para su vida, ya que el opresor puede actuar con benevolencia y protegerlo.",
-            "b": "Quien intenta someter a otro sin su consentimiento puede tratarlo como un simple instrumento de su voluntad y disponer de él como desee, lo que incluye la posibilidad de destruirlo si así lo decide.",
-            "c": "La igualdad entre los seres humanos impide que alguien se arrogue el derecho de someter a otro sin su consentimiento, ya que todos poseen los mismos derechos naturales."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Aquel que, en el estado de naturaleza, arrebatase la libertad de algún otro que se encuentra en dicho estado debe ser considerado, necesariamente, como alguien que tiene la intención de arrebatarme todo lo demás.",
-          "opciones": {
-            "a": "Privar a alguien de su libertad en el estado de naturaleza no implica necesariamente una amenaza para sus demás derechos, ya que puede hacerse con buenas intenciones.",
-            "b": "En el estado de naturaleza, si alguien quita la libertad a otra persona, debe asumirse que también pretende despojarla de todo lo demás, ya que la libertad es la base de todos los demás derechos.",
-            "c": "El estado de naturaleza es un estado de igualdad en el que todos poseen los mismos derechos y ninguno puede someter a otro sin su consentimiento."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Propiamente hablando, el estado de naturaleza es aquel en el que los hombres viven juntos conforme a la razón, sin un poder terrenal, común y superior a todos, con autoridad para juzgarlos.",
-          "opciones": {
-            "a": "El estado de naturaleza es una situación de caos absoluto en el que los seres humanos viven en constante conflicto, sin ninguna regla ni posibilidad de convivencia pacífica.",
-            "b": "En el estado de naturaleza, los hombres conviven siguiendo la razón y la ley natural, pero no existe una autoridad superior que tenga poder sobre todos ellos para resolver disputas.",
-            "c": "La igualdad entre los seres humanos implica que todos deben obedecer las mismas leyes establecidas por un poder soberano que garantice el orden en la sociedad."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Y es la falta de la oportunidad de apelar lo que le da al hombre el derecho de hacer la guerra a un agresor, incluso aunque éste viva en sociedad y sea un conciudadano.",
-          "opciones": {
-            "a": "Si un agresor ataca a alguien en sociedad, la víctima siempre debe esperar a que la justicia actúe, ya que el uso de la fuerza propia nunca está justificado.",
-            "b": "Cuando una persona es atacada y no tiene posibilidad de apelar a una justicia imparcial, tiene el derecho de defenderse como si estuviera en estado de guerra, incluso si el agresor es un conciudadano dentro de la sociedad.",
-            "c": "El derecho natural establece que todos los seres humanos son libres e iguales, por lo que la violencia nunca puede ser utilizada como respuesta ante una agresión."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La fuerza que se ejerce sin derecho y que atenta contra la persona de un individuo produce un estado de guerra, tanto en los lugares donde hay un juez común como en los que no lo hay.",
-          "opciones": {
-            "a": "La existencia de un juez común siempre evita que haya un estado de guerra, ya que garantiza que los conflictos se resuelvan pacíficamente.",
-            "b": "Cuando alguien usa la fuerza de manera ilegítima contra otra persona, se crea un estado de guerra, sin importar si existe o no una autoridad judicial en la sociedad.",
-            "c": "La igualdad entre los ciudadanos se basa en la existencia de un sistema judicial imparcial que proteja los derechos individuales y evite los conflictos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Pero cuando la fuerza deja de ejercerse, cesa el estado de guerra entre quienes viven en sociedad; y ambos bandos están sujetos al justo arbitrio de la ley.",
-          "opciones": {
-            "a": "Aunque la violencia termine, el estado de guerra persiste indefinidamente, ya que los conflictos entre las personas nunca pueden resolverse por completo.",
-            "b": "En la sociedad, cuando la violencia cesa, el estado de guerra se disuelve porque las disputas pueden resolverse a través de la ley y la justicia.",
-            "c": "La igualdad y la razón garantizan que las sociedades nunca lleguen a un estado de guerra, ya que las leyes establecen un orden permanente."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Mas allí donde no hay lugar a apelaciones —como ocurre en el estado de guerra— por falta de leyes positivas y de jueces autorizados a quienes poder apelar, el estado de guerra continúa una vez que empieza.",
-          "opciones": {
-            "a": "Aunque no haya jueces ni leyes positivas, los conflictos siempre se resuelven naturalmente, ya que los seres humanos pueden regularse solo mediante la razón.",
-            "b": "Si no hay leyes positivas ni jueces imparciales a quienes recurrir, el estado de guerra no puede cesar por sí mismo, ya que no existe una autoridad que resuelva los conflictos.",
-            "c": "En una sociedad bien organizada, los ciudadanos pueden confiar en que el sistema judicial resolverá todos los conflictos de manera justa y evitará cualquier estado de guerra."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Es más: allí donde la posibilidad de apelar a la ley y a los jueces constituidos está abierta, pero el remedio es negado por culpa de una manifiesta perversión de la justicia y una obvia tergiversación de las leyes para proteger o dejar indemnes la violencia o las injurias cometidas por algunos hombres o por un grupo de hombres, es difícil imaginar otro estado que no sea el de guerra.",
-          "opciones": {
-            "a": "Mientras existan leyes y jueces, la justicia siempre estará garantizada, incluso si algunas decisiones pueden parecer injustas.",
-            "b": "Si las leyes y los jueces no imparten justicia de manera imparcial y permiten la violencia o los abusos, la sociedad entra en un estado de guerra, pues no hay una autoridad real que garantice el derecho de todos.",
-            "c": "La función del poder legislativo es establecer normas que protejan la seguridad y la libertad de los ciudadanos, asegurando que la justicia prevalezca."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Pues siempre que se hace uso de la violencia o se comete una injuria, aunque estos delitos sean cometidos por manos de quienes han sido nombrados para administrar justicia; seguirán siendo violencia e injuria, por mucho que se disfracen con otros nombres, ilustres o con pretensiones o apariencias de leyes.",
-          "opciones": {
-            "a": "Si un acto violento es cometido por una autoridad legítima, deja de ser una injusticia y se convierte en una acción justificada dentro del marco legal.",
-            "b": "La violencia y la injusticia no dejan de serlo solo porque sean cometidas por quienes tienen el poder judicial o político, ya que la corrupción del derecho no convierte los abusos en algo legítimo.",
-            "c": "La función de la justicia es garantizar que todas las personas reciban un trato igualitario ante la ley, sin importar su posición social o política."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Siempre que no se hace algo bona fide, se está declarando la guerra a las víctimas de una acción así.",
-          "opciones": {
-            "a": "Si una acción no se realiza de buena fe, simplemente se trata de un error o una falta de ética, pero no implica un conflicto mayor.",
-            "b": "Cuando una acción no se realiza de buena fe, especialmente en el ejercicio del poder o la justicia, se está creando un estado de guerra contra aquellos que sufren las consecuencias de esa injusticia.",
-            "c": "En toda sociedad, la buena fe es un principio fundamental para garantizar la convivencia y la confianza en las instituciones políticas y jurídicas."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La libertad del hombre en sociedad es la de no estar bajo más poder legislativo que el que haya sido establecido por consentimiento en el seno del Estado.",
-          "opciones": {
-            "a": "La libertad en sociedad significa que los ciudadanos deben obedecer todas las leyes impuestas por el gobierno, independientemente de si han sido establecidas con su consentimiento o no.",
-            "b": "En sociedad, la libertad consiste en estar sujeto solo a las leyes que han sido creadas con el consentimiento del pueblo dentro del marco del Estado.",
-            "c": "Un gobierno legítimo debe garantizar la seguridad y la prosperidad de sus ciudadanos mediante el establecimiento de normas que regulen su conducta."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Por lo tanto, la libertad no es lo que sir Robert Filmer nos dice «una libertad para que cada uno haga lo que le plazca, o viva como guste, sin sujetarse a ley alguna».",
-          "opciones": {
-            "a": "Locke acepta la definición de libertad de Filmer pero matiza que debe haber ciertas restricciones para evitar el caos social.",
-            "b": "Locke critica la falsa definición de libertad que propone Filmer, quien intenta desprestigiar el concepto de libertad haciéndolo parecer un estado de anarquía sin normas.",
-            "c": "La libertad significa siempre estar sometido a un poder superior que garantice el orden y la estabilidad de la sociedad, sin excepciones."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Una libertad para seguir los dictados de mi propia voluntad en todas esas cosas que no han sido prescritas por dicha norma.",
-          "opciones": {
-            "a": "En sociedad, la libertad significa que cada individuo puede actuar como quiera, sin necesidad de ajustarse a ninguna norma establecida por el gobierno.",
-            "b": "La libertad en sociedad implica que cada persona puede actuar según su voluntad en todo aquello que no esté regulado por las leyes establecidas legítimamente.",
-            "c": "La verdadera libertad consiste en obedecer siempre las normas establecidas por el gobierno, sin margen para la autonomía individual."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Ese estar libres de un poder absoluto y arbitrario es tan necesario, y está tan íntimamente vinculado a la conservación de un hombre, que nadie puede renunciar a ello sin estar renunciando al mismo tiempo a lo que permite su autoconservación y su vida.",
-          "opciones": {
-            "a": "Es posible que un individuo renuncie voluntariamente a su libertad y se someta a un poder absoluto si cree que esto garantizará su seguridad y bienestar.",
-            "b": "La libertad frente a un poder absoluto es esencial para la supervivencia, ya que renunciar a ella equivale a entregar el control de la propia vida y perder la capacidad de preservarse.",
-            "c": "Un gobierno legítimo debe garantizar la seguridad de sus ciudadanos limitando algunas de sus libertades para evitar conflictos y asegurar el orden social."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Pues un hombre sin poder sobre su propia vida no puede, por contrato o acuerdo otorgado por su propio consentimiento, ponerse bajo el absoluto poder arbitrario de otro que le arrebate esa vida cuando se le antoje. Nadie puede otorgar más poder del que tiene.",
-          "opciones": {
-            "a": "Un individuo puede ceder voluntariamente su vida y libertad a otro mediante un contrato, ya que es dueño absoluto de sí mismo y puede disponer de su existencia como desee.",
-            "b": "Ninguna persona puede someterse voluntariamente a un poder absoluto que tenga derecho a quitarle la vida a su antojo, ya que nadie puede transferir un poder que no posee sobre sí mismo.",
-            "c": "Un contrato social legítimo implica que los ciudadanos ceden parte de sus derechos a un gobierno para que este administre la justicia y proteja la seguridad de todos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Tanto si consideramos la razón natural, la cual nos dice que, una vez que nacen, los hombres tienen derecho a su autoconservación y, en consecuencia, a comer, a beber y a beneficiarse de todas aquellas cosas que la naturaleza procura para su subsistencia, como si nos atenemos a la revelación, la cual nos da cuenta de los dones mundanales que Dios otorgó a Adán.",
-          "opciones": {
-            "a": "El derecho de propiedad solo se justifica mediante la revelación divina, ya que es Dios quien ha otorgado los recursos naturales a la humanidad.",
-            "b": "La propiedad es un derecho natural basado en la autoconservación, reconocido tanto por la razón como por la religión, que indican que los seres humanos pueden apropiarse de los recursos que necesitan para sobrevivir.",
-            "c": "La propiedad privada es una convención social creada por los hombres a través de acuerdos, y no tiene ninguna base natural o religiosa."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Mostraré cómo los hombres pueden llegar a tener en propiedad varias parcelas de lo que Dios entregó en común al género humano; y ello, sin necesidad de que haya un acuerdo expreso entre los miembros de la comunidad.",
-          "opciones": {
-            "a": "La propiedad solo puede establecerse mediante un acuerdo entre todos los miembros de una comunidad, ya que originalmente la tierra pertenece a toda la humanidad.",
-            "b": "Los seres humanos pueden apropiarse de partes de la naturaleza sin necesidad de un pacto colectivo, ya que la propiedad surge de la transformación de los recursos mediante el trabajo.",
-            "c": "La función del gobierno es regular la distribución de la propiedad para garantizar que todos los ciudadanos tengan acceso equitativo a los recursos naturales."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Aunque la tierra y todas las criaturas inferiores pertenecen en común a todos los hombres, cada hombre tiene, sin embargo, una propiedad que pertenece a su propia persona; y a esa propiedad nadie tiene derecho, excepto él mismo. El trabajo de su cuerpo y la labor producida por sus manos podemos decir que son suyos.",
-          "opciones": {
-            "a": "Todo lo que existe en la naturaleza pertenece a la humanidad en su conjunto, por lo que ningún individuo puede apropiarse de nada de manera exclusiva.",
-            "b": "Aunque los recursos naturales son inicialmente comunes, cada individuo es dueño de su propio cuerpo y de su trabajo, lo que le permite apropiarse de aquello que transforma con su esfuerzo.",
-            "c": "El Estado debe garantizar que todos los ciudadanos tengan acceso equitativo a los bienes materiales, evitando que algunos se apropien de más recursos que otros."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Porque este trabajo, al ser indudablemente propiedad del trabajador, da como resultado el que ningún hombre, excepto él, tenga derecho a lo que ha sido añadido a la cosa en cuestión, al menos cuando queden todavía suficientes bienes comunes para los demás.",
-          "opciones": {
-            "a": "El trabajo de una persona no justifica que algo se convierta en su propiedad, ya que todos los bienes de la naturaleza pertenecen a la humanidad en su conjunto.",
-            "b": "Un individuo adquiere propiedad legítima sobre un bien de la naturaleza cuando lo transforma con su trabajo, siempre que queden suficientes recursos accesibles para los demás.",
-            "c": "La única manera de que alguien adquiera propiedad sobre un bien es mediante la aprobación de la comunidad o del gobierno, que regula la distribución de los recursos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Pero ¿hasta dónde nos ha dado Dios esa abundancia? Hasta donde podamos disfrutarla. Todo lo que uno pueda usar para ventaja de su vida antes de que se eche a perder será aquello de lo que le esté permitido apropiarse mediante su trabajo.",
-          "opciones": {
-            "a": "No hay límite para la apropiación de bienes, ya que cada persona tiene derecho a acumular tantos recursos como desee, independientemente de si los usa o no.",
-            "b": "Una persona puede apropiarse de los recursos naturales mediante su trabajo, pero solo en la medida en que pueda usarlos antes de que se deterioren, evitando el desperdicio.",
-            "c": "La propiedad solo puede establecerse si todos los miembros de la comunidad están de acuerdo en distribuir los bienes de manera equitativa."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Y así, considerando la abundancia de provisiones naturales que durante mucho tiempo hubo en el mundo, y la escasez de consumidores; (...) sólo pudieron haberse producido muy pocos altercados y discusiones acerca de la propiedad así establecida.",
-          "opciones": {
-            "a": "Desde siempre, la propiedad privada ha sido motivo de conflictos, ya que los seres humanos tienden a disputarse los recursos sin aceptar la idea de propiedad individual.",
-            "b": "Cuando no había escasez, la propiedad privada no generaba conflictos porque todos podían acceder a lo necesario y se aceptaba racionalmente el derecho a la propiedad.",
-            "c": "Para evitar conflictos, las sociedades primitivas establecieron acuerdos colectivos sobre la distribución de los bienes, garantizando así la igualdad en el acceso a los recursos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "¿Por qué decide mermar su libertad? ¿Por qué renuncia a su imperio y se somete al dominio y control de otro poder?",
-          "opciones": {
-            "a": "Locke se pregunta por qué los seres humanos prefieren vivir bajo un gobierno autoritario en lugar de disfrutar de su libertad natural.",
-            "b": "Locke se pregunta por qué los seres humanos están dispuestos a abandonar el estado de naturaleza pese a las libertades de que se gozan.",
-            "c": "Locke analiza cómo los seres humanos pueden vivir en sociedad bajo normas comunes sin que nadie tenga más poder que los demás."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Pues como en el estado de naturaleza todos son reyes lo mismo que él, cada hombre es igual a los demás; y como la mayor parte de ellos no observa estrictamente la equidad y la justicia, el disfrute de la propiedad que un hombre tiene en un estado así es sumamente inseguro.",
-          "opciones": {
-            "a": "Locke explica que en el estado de naturaleza existen normas claras que todos respetan de manera natural, por lo que no es necesario un sistema de leyes formales.",
-            "b": "Locke señala que, aunque en el estado de naturaleza todos son iguales, la falta de un poder que garantice la justicia hace que la propiedad y los derechos sean inseguros.",
-            "c": "Locke argumenta que la principal función del gobierno es establecer normas morales y religiosas que regulen el comportamiento de los ciudadanos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Por consiguiente, el grande y principal fin que lleva a los hombres a unirse en Estados y a ponerse bajo un gobierno es la preservación de su propiedad, cosa que no podían hacer en el estado de naturaleza, por faltar en él muchas cosas.",
-          "opciones": {
-            "a": "Locke sostiene que los hombres crean el Estado porque buscan compartir sus bienes con los demás y distribuir la propiedad de manera equitativa.",
-            "b": "Locke afirma que los hombres forman Estados y gobiernos porque, en el estado de naturaleza, no hay garantías suficientes para proteger su propiedad.",
-            "c": "Locke argumenta que la principal función del gobierno es establecer normas morales y religiosas que regulen el comportamiento de los ciudadanos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Primero, faltaba una ley establecida, fija y conocida.",
-          "opciones": {
-            "a": "Locke señala que en el estado de naturaleza existen normas claras que todos respetan de manera natural, por lo que no es necesario un sistema de leyes formales.",
-            "b": "Locke explica que una de las razones por las que los hombres abandonan el estado de naturaleza es la ausencia de leyes positivas, es decir, leyes escritas y formalmente establecidas que brinden seguridad y eviten conflictos.",
-            "c": "Locke argumenta que las leyes son necesarias para regular la economía y garantizar la prosperidad del comercio dentro de la sociedad."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "En segundo lugar, falta en el estado de naturaleza un juez público e imparcial, con autoridad para resolver los pleitos que surjan entre los hombres, según la ley establecida.",
-          "opciones": {
-            "a": "Locke sostiene que los hombres pueden permanecer en el estado de naturaleza sin jueces, ya que la razón les permite solucionar sus disputas sin necesidad de una autoridad.",
-            "b": "Locke explica que los hombres abandonan el estado de naturaleza porque no hay un juez imparcial con autoridad para resolver disputas, lo que genera inseguridad y conflictos sin una solución justa.",
-            "c": "Locke argumenta que el poder judicial debe estar separado del legislativo para garantizar que las decisiones legales sean justas e independientes."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "En tercer lugar, falta a menudo en el estado de naturaleza un poder que respalde y dé fuerza a la sentencia cuando ésta es justa, a fin de que se ejecute debidamente.",
-          "opciones": {
-            "a": "Locke sostiene que la justicia en el estado de naturaleza se cumple automáticamente, ya que todos los individuos respetan las normas racionales sin necesidad de un poder que las haga cumplir.",
-            "b": "Locke explica que los hombres abandonan el estado de naturaleza porque, aunque pueda haber normas y jueces, no existe un poder que haga cumplir las sentencias, lo que deja la justicia sin fuerza real.",
-            "c": "Locke defiende que el gobierno debe concentrar todo el poder en un solo órgano para garantizar que las leyes se cumplan y se ejecuten sin oposición."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Aquellos que por injusticia cometen alguna ofensa rara vez sucumbirán allí donde les es posible hacer que la justicia impere por la fuerza. Una resistencia así hace que el castigo resulte peligroso, y aun destructivo, para quienes lo intentan.",
-          "opciones": {
-            "a": "Locke sostiene que los infractores aceptan el castigo de manera voluntaria, ya que la razón los lleva a reconocer su culpa y someterse a la justicia.",
-            "b": "Locke explica que los hombres abandonan el estado de naturaleza porque los infractores, si tienen la fuerza suficiente, se resisten a ser castigados, lo que hace que la justicia dependa de la violencia y el riesgo.",
-            "c": "La mejor forma de evitar conflictos es establecer tribunales que dicten sentencias inapelables, asegurando que todos los ciudadanos acepten las decisiones sin resistencia."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Así, la humanidad, a pesar de todos los privilegios que conlleva el estado de naturaleza, padece una condición de enfermedad mientras se encuentra en tal estado; y por eso se inclina a entrar en sociedad cuanto antes.",
-          "opciones": {
-            "a": "Locke sostiene que el estado de naturaleza es la mejor condición para la humanidad, ya que permite a cada individuo vivir en plena libertad sin ninguna necesidad de cambiarlo.",
-            "b": "Aunque el estado de naturaleza ofrece libertad, también tiene problemas graves que lo hacen comparable a una enfermedad, lo que impulsa a los hombres a abandonarlo y formar sociedades.",
-            "c": "La humanidad abandona el estado de naturaleza porque los gobiernos deben organizar a la población y establecer jerarquías claras para mantener el orden."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Esto es lo que los hace estar tan deseosos de renunciar al poder de castigar que cada uno tiene, y de entregárselo a una sola persona para que lo ejerza entre ellos.",
-          "opciones": {
-            "a": "En el estado de naturaleza, cada individuo prefiere mantener su derecho a castigar a los infractores, ya que delegarlo en otra persona significaría perder su libertad.",
-            "b": "Los hombres abandonan el estado de naturaleza porque prefieren ceder el derecho de castigar a una autoridad común, en lugar de arriesgarse a conflictos y venganzas personales.",
-            "c": "Para que la sociedad funcione correctamente, todos los ciudadanos deben participar en la ejecución de las leyes y en el castigo de los infractores."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Y es aquí donde tenemos el derecho original del poder legislativo y del ejecutivo, así como el de los gobiernos de las sociedades mismas.",
-          "opciones": {
-            "a": "Después del pacto social, los ciudadanos siguen conservando todo su poder individual y no delegan ninguna autoridad en un gobierno, ya que el acuerdo solo es simbólico.",
-            "b": "Tras el pacto, se establece el poder legislativo y ejecutivo, ya que los ciudadanos han cedido parte de su autoridad para que el gobierno garantice sus derechos y la estabilidad de la sociedad.",
-            "c": "La función del gobierno es exclusivamente ejecutar las leyes, sin intervenir en su creación ni en la toma de decisiones políticas."
-          },
-          "respuesta": "b"
-        }
-      ]
-    };
+  "preguntas": [
+    {
+      "texto": "Para entender el poder político correctamente, y para deducirlo de lo que fue su origen, hemos de considerar cuál es su estado en que los hombres se hallan por naturaleza.",
+      "opciones": {
+        "a": "El contractualismo de Locke parte del gobierno ya establecido y no del estado de naturaleza. No necesita explicar de dónde procede la autoridad que ejercen los gobernantes.",
+        "b": "Locke quiere explicar el origen del poder político a partir del estado de naturaleza. Este es el punto de partida de su teoría del contrato social.",
+        "c": "Los derechos naturales incluyen la vida, la libertad y los bienes de las personas. Estos derechos siguen siendo importantes después de que se constituya una sociedad política."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y es éste un estado de perfecta libertad para que cada uno ordene sus acciones y disponga de posesiones y personas como juzgue oportuno, dentro de los límites de la ley de naturaleza, sin pedir permiso ni depender de la voluntad de ningún otro hombre.",
+      "opciones": {
+        "a": "La libertad natural exige pedir permiso a las personas más fuertes antes de actuar. Estas poseen por naturaleza el derecho a decidir qué acciones pueden realizar los demás.",
+        "b": "En el estado de naturaleza, cada persona puede decidir sobre sus acciones y sus bienes. No depende de la voluntad de otro, pero debe respetar los límites de la ley natural.",
+        "c": "En una sociedad política, un juez imparcial debe resolver las disputas entre las personas. Para ello necesita una ley común que sirva de criterio al tomar sus decisiones."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Es también un estado de igualdad, en el que todo poder y jurisdicción son recíprocos, y donde nadie los disfruta en mayor medida que los demás.",
+      "opciones": {
+        "a": "La igualdad natural no se aplica a las personas que poseen más fuerza que otras. Su fuerza les concede una autoridad que los demás deben aceptar por naturaleza.",
+        "b": "La igualdad natural significa que nadie tiene más autoridad que los demás por haber nacido. Todos los seres humanos poseen por igual los mismos poderes y derechos.",
+        "c": "La propiedad privada puede surgir del trabajo sobre los recursos comunes de la naturaleza. Para adquirirla no hace falta el permiso expreso de todos los demás seres humanos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Mas, aunque éste sea un estado de libertad; no es, sin embargo, un estado de licencia.",
+      "opciones": {
+        "a": "La libertad natural permite a cada persona hacer todo lo que quiera. Antes de que exista un gobierno, ninguna norma limita las decisiones que pueden tomar los individuos.",
+        "b": "Ser libre en el estado de naturaleza no significa poder hacer cualquier cosa. Aunque no exista un gobierno, las personas deben respetar los límites de la ley natural.",
+        "c": "Mediante el pacto social, las personas establecen una autoridad común para proteger sus derechos. Así pueden resolver sus conflictos sin depender de la fuerza de cada individuo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El estado de naturaleza tiene una ley de naturaleza que lo gobierna y que obliga a todos; y la razón, que es esa ley, enseña a toda la humanidad que quiera consultarla que, siendo todos los hombres iguales e independientes, ninguno debe dañar a otro en lo que atañe a su vida, salud, libertad o posesiones.",
+      "opciones": {
+        "a": "Los derechos naturales permiten que cada persona se apropie de los bienes ajenos cuando le convenga. La ley natural no exige respetar la libertad de los demás.",
+        "b": "La razón permite conocer la ley natural, que obliga a todos. Esta exige respetar los derechos naturales de los demás: su vida, su salud, su libertad y sus bienes.",
+        "c": "En el estado de naturaleza, todos pueden castigar a quien incumple la ley natural. No hace falta que exista un gobierno para tener ese derecho a castigar."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues como los hombres son todos obra de un omnipotente e infinitamente sabio Hacedor, y todos siervos de un señor soberano enviado a este mundo por orden suya y para cumplir su encargo, todos son propiedad de quien los ha hecho, y han sido destinados a durar mientras a Él le plazca, y no a otro.",
+      "opciones": {
+        "a": "Los seres humanos han sido creados por Dios para servir a los gobernantes. Por eso estos tienen un derecho absoluto a decidir cuánto tiempo deben vivir sus súbditos.",
+        "b": "Según Locke, todos los seres humanos han sido creados por Dios y le pertenecen. Ninguna persona tiene derecho a disponer de la vida de otra como si fuera su dueño.",
+        "c": "El poder federativo se ocupa de las relaciones con otros Estados, como la guerra y la paz. Puede estar en manos de quien ejerce el poder ejecutivo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y así, habiendo sido todos los hombres dotados con las mismas facultades, y al participar todos de una naturaleza común, no puede suponerse que haya entre nosotros una subordinación que nos dé derecho a destruir al prójimo como si éste hubiese sido creado para nuestro uso, igual que ocurre con esas criaturas que son inferiores a nosotros.",
+      "opciones": {
+        "a": "Locke cree que la esclavitud puede justificarse por las diferencias naturales entre las personas. Quien nace con más capacidades tiene derecho a disponer de la vida de otros.",
+        "b": "Todos los seres humanos comparten una misma naturaleza. Por ello, nadie nace para servir como propiedad de otro ni puede ser destruido como si existiera para nuestro uso.",
+        "c": "El empirismo de Locke rechaza las ideas innatas y sostiene que la mente es una tabula rasa. Las ideas se adquieren a partir de la experiencia."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por la misma razón que cada uno se ve obligado a preservarse a sí mismo y a no destruirse por propia voluntad, también se verá obligado a preservar al resto de la humanidad en la medida en que le sea posible, cuando su propia preservación no se ve amenazada por ello",
+      "opciones": {
+        "a": "La autoconservación es el único deber que tenemos en el estado de naturaleza. No estamos obligados a ayudar a los demás aunque podamos hacerlo sin ningún riesgo personal.",
+        "b": "La ley natural exige la autoconservación y también proteger la vida de los demás. Debemos ayudar a otras personas siempre que no pongamos en peligro nuestra propia vida.",
+        "c": "El principio del no desperdicio limita la propiedad privada. Una persona no debe apropiarse mediante su trabajo de más productos de los que puede usar antes de que se estropeen."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y para que todos los hombres se abstengan de invadir los derechos de los otros y de dañarse mutuamente, y sea observada esa ley de naturaleza que mira por la paz y la preservación de toda la humanidad, los medios para poner en práctica esa ley les han sido dados a todos los hombres, de tal modo que cada uno tiene el derecho de castigar a los transgresores de dicha ley en la medida en que ésta sea violada.",
+      "opciones": {
+        "a": "Solo quienes han sido nombrados gobernantes pueden castigar a los que incumplen la ley natural. Los demás deben esperar a que exista una autoridad política que los defienda.",
+        "b": "En el estado de naturaleza, todos pueden castigar a quien incumple la ley natural. Ese derecho permite proteger la paz y evitar que unas personas dañen a otras.",
+        "c": "El poder legislativo es el encargado de establecer las leyes de la sociedad civil. Debe ejercer esa función para el bien de la comunidad y no de forma arbitraria."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues la ley de naturaleza, igual que todas las demás leyes que afectan a los hombres en este mundo, sería vana si no hubiese nadie que, en el estado natural, tuviese el poder de ejecutar dicha ley protegiendo al inocente y poniendo coto al ofensor.",
+      "opciones": {
+        "a": "La ley natural se cumple siempre por sí sola, porque todos los seres humanos son racionales. Por eso no hace falta que nadie intervenga cuando alguien la incumple.",
+        "b": "La ley natural no serviría de nada si nadie pudiera hacerla cumplir. Debe ser posible defender a los inocentes y frenar a las personas que cometen una injusticia.",
+        "c": "El contrato social da origen a una autoridad política mediante el consentimiento de las personas. Su finalidad principal es proteger la vida, la libertad y los bienes de todos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y si en el estado natural cualquier persona puede castigar a otra por el mal que ha hecho, todos pueden hacer lo mismo; pues en ese estado de perfecta igualdad en el que no hay superioridad ni jurisdicción de uno sobre otro, cualquier cosa que uno pueda hacer para que se cumpla esa ley será algo que todos los demás tendrán también el mismo derecho de hacerlo.",
+      "opciones": {
+        "a": "La igualdad natural significa que solo las personas más fuertes tienen derecho a castigar. Los demás deben obedecer sus decisiones aunque no les hayan concedido ninguna autoridad especial.",
+        "b": "La igualdad natural se aplica también al derecho a castigar las faltas contra la ley natural. Si una persona tiene ese derecho, las demás lo tienen igualmente.",
+        "c": "La libertad en sociedad permite actuar según nuestros deseos en aquello que no regulan las leyes. No necesitamos pedir permiso al gobernante para tomar todas nuestras decisiones personales."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero no se trata de un poder absoluto o arbitrario que permita a un hombre, cuando un criminal ha caído en sus manos, hacer con él lo que venga dictado por el acalorado apasionamiento o la limitada extravagancia de su propia voluntad, sino únicamente castigarlo según los dictados de la serena razón y de la conciencia, asignándole penas que sean proporcionales a la transgresión y que sirvan para que el criminal repare el daño que ha hecho y se abstenga de recaer en su ofensa.",
+      "opciones": {
+        "a": "El derecho a castigar permite imponer penas sin respetar la proporcionalidad. Quien lo ejerce puede dejarse llevar por el enfado, sin atender a la gravedad del daño cometido.",
+        "b": "El derecho a castigar exige proporcionalidad entre la falta y la pena, no venganza personal. Sus fines son la reparación del daño y la prevención de nuevas ofensas.",
+        "c": "La propiedad privada de los bienes puede surgir antes de que exista una sociedad política. El trabajo permite apropiarse de recursos naturales sin un acuerdo previo de todos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Al transgredir la ley de naturaleza, el que realiza una ofensa está declarando que vive guiándose por reglas diferentes de las que manda la razón y la equidad común, las cuales son las normas que Dios ha establecido para regular las acciones de los hombres en beneficio de su seguridad mutua.",
+      "opciones": {
+        "a": "Quien incumple la ley natural no rompe ninguna norma común. Cada persona puede decidir por sí sola qué considera justo, sin tener que respetar los derechos ajenos.",
+        "b": "Quien incumple la ley natural actúa contra las normas de la razón y la justicia. Según Locke, Dios ha establecido esas normas para proteger la seguridad de todos.",
+        "c": "El liberalismo político de Locke defiende que los gobernantes tienen una autoridad limitada. Su poder debe proteger los derechos de los ciudadanos, no actuar al margen de ellos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y así, el transgresor es un peligro para la humanidad; pues las ataduras que impedían a los hombres herirse y hacerse violencia unos a otros han sido por él cortadas y rotas.",
+      "opciones": {
+        "a": "La violación de los derechos naturales solo perjudica a quien sufre directamente la ofensa. No supone ningún peligro para las demás personas ni para la paz de la comunidad.",
+        "b": "Quien incumple la ley natural pone en peligro a todos. Al recurrir a la violencia, rompe las normas que permiten a las personas vivir juntas sin hacerse daño.",
+        "c": "El poder político es un encargo fiduciario, es decir, un poder que el pueblo confía al gobierno. Su finalidad es proteger los derechos naturales de los ciudadanos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "castigar así a quien haya transgredido esa ley haciendo de este modo que se arrepienta de haberlo hecho. Y, mediante este procedimiento, lograr que el delincuente se abstenga de volver a cometer el mismo delito, y disuadir con el ejemplo a otros para que tampoco lo cometan.",
+      "opciones": {
+        "a": "El objetivo del castigo es satisfacer el deseo de venganza de quien ha sufrido una ofensa. No importa que el culpable cambie su conducta ni que otros lo imiten.",
+        "b": "El castigo cumple una función de prevención: busca que el culpable no vuelva a cometer la misma falta. También sirve de ejemplo para que otros no la cometan.",
+        "c": "El estado de naturaleza no impide que existan normas comunes para todos. La razón permite conocer esas normas, aunque no haya un gobierno que dicte leyes escritas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El estado de guerra es un estado de enemistad y destrucción; y, por lo tanto, cuando se declara mediante palabras o acciones, no como resultado de un impulso apasionado y momentáneo, sino con una premeditada y establecida intención contra la vida de otro hombre, pone a éste en un estado de guerra contra quien ha declarado dicha intención. Y de este modo expone su vida al riesgo de que sea tomada por aquél o por cualquier otro que se le una en su defensa y haga con él causa común en el combate.",
+      "opciones": {
+        "a": "El estado de guerra comienza con cualquier discusión momentánea entre dos personas. No hace falta que exista una intención firme de atacar la vida de alguien para iniciarlo.",
+        "b": "El estado de guerra comienza cuando alguien muestra una intención firme de atacar la vida de otro. La persona amenazada puede defenderse y recibir ayuda de otras personas.",
+        "c": "La sociedad civil establece una autoridad común que permite resolver disputas mediante leyes. En ella los individuos no tienen que encargarse personalmente de juzgar todas las ofensas que sufren."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "En virtud de la ley fundamental de naturaleza, un hombre debe conservarse a sí mismo hasta donde le resulte posible; y si todos no pueden ser preservados, la salvación del inocente ha de tener preferencia.",
+      "opciones": {
+        "a": "La ley natural exige dar prioridad a la vida del agresor cuando no pueden salvarse todos. El inocente debe renunciar a su derecho a la autoconservación en ese caso.",
+        "b": "La autoconservación es una exigencia de la ley natural mientras sea posible. Si no pueden salvarse todos, la vida del inocente tiene prioridad sobre la vida del agresor.",
+        "c": "El poder de castigar debe ejercerse de acuerdo con la razón. La pena debe ser proporcionada al delito y buscar tanto la reparación del daño como evitar nuevas faltas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y de aquí viene el que quien intenta poner a otro hombre bajo su poder absoluto se pone a sí mismo en una situación de guerra con él; pues esa intención ha de interpretarse como una declaración o señal del que quiere atentar contra su vida.",
+      "opciones": {
+        "a": "El absolutismo permite someter legítimamente a otra persona a un poder sin límites. Esa persona no tiene derecho a defenderse, aunque el gobernante amenace su propia vida.",
+        "b": "Intentar someter a alguien a un poder absoluto crea un estado de guerra. Tal dominio amenaza su vida, porque quedaría totalmente en manos de la voluntad de otro.",
+        "c": "La división de poderes distingue las funciones legislativa, ejecutiva y federativa. Para Locke, el poder legislativo es superior al ejecutivo, aunque tampoco puede actuar de manera arbitraria."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Porque yo tengo razón cuando concluyo que aquel que quiere ponerme bajo su poder sin mi consentimiento podría utilizarme a su gusto en cuanto me tuviera, y podría asimismo destruirme en cuanto le viniese en gana.",
+      "opciones": {
+        "a": "Quien consigue dominar a otra persona sin su consentimiento tiene derecho a disponer de ella. Esa persona debe aceptar sus órdenes, incluso si ponen en peligro su vida.",
+        "b": "Si alguien me somete a su poder sin mi consentimiento, puede utilizarme como quiera. Una vez que dependo de su voluntad, también puede destruirme si así lo decide.",
+        "c": "La propiedad privada se adquiere mediante el trabajo sobre recursos comunes de la naturaleza. La apropiación tiene límites, porque debemos dejar bienes suficientes para que otros puedan utilizarlos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Aquel que, en el estado de naturaleza, arrebatase la libertad de algún otro que se encuentra en dicho estado debe ser considerado, necesariamente, como alguien que tiene la intención de arrebatarme todo lo demás, pues la libertad es el fundamento de todas las otras cosas.",
+      "opciones": {
+        "a": "La libertad no forma parte de los derechos naturales necesarios para proteger la vida. Una persona puede perder toda su libertad sin poner en peligro sus restantes derechos.",
+        "b": "Quien arrebata la libertad amenaza también los demás derechos naturales de una persona. La libertad es la base que permite a cada individuo proteger su vida y sus bienes.",
+        "c": "La sociedad civil debe contar con una fuerza común que haga cumplir las sentencias justas. Un juez imparcial no basta si nadie puede hacer efectivas sus decisiones."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero cuando la fuerza deja de ejercerse, cesa el estado de guerra entre quienes viven en sociedad; y ambos bandos están sujetos al justo arbitrio de la ley.",
+      "opciones": {
+        "a": "En una sociedad política, el estado de guerra continúa aunque termine la violencia y existan jueces. La ley nunca puede resolver los conflictos que han comenzado por la fuerza.",
+        "b": "En una sociedad donde se puede acudir a la justicia, el estado de guerra termina al cesar la violencia. Las dos partes quedan entonces sometidas a la ley.",
+        "c": "El derecho de propiedad puede surgir antes de que exista un Estado. El trabajo permite hacer propios ciertos bienes que antes pertenecían en común a todos los seres humanos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Mas allí donde no hay lugar a apelaciones —como ocurre en el estado de guerra— por falta de leyes positivas y de jueces autorizados a quienes poder apelar, el estado de guerra continúa una vez que empieza",
+      "opciones": {
+        "a": "El estado de guerra termina en cuanto cesa la violencia, aunque falten leyes positivas y jueces. No hace falta que el agresor repare el daño que ha causado.",
+        "b": "Si no existen leyes positivas ni jueces autorizados a quienes recurrir, el estado de guerra continúa. No hay una autoridad común que pueda resolver el conflicto entre las partes.",
+        "c": "La libertad natural no consiste en poder hacer cualquier cosa que uno desee. Incluso sin gobierno, todos los seres humanos deben obedecer las normas de la ley natural."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Es más: allí donde la posibilidad de apelar a la ley y a los jueces constituidos está abierta, pero el remedio es negado por culpa de una manifiesta perversión de la justicia y una obvia tergiversación de las leyes para proteger o dejar indemnes la violencia o las injurias cometidas por algunos hombres o por un grupo de hombres, es difícil imaginar otro estado que no sea el de guerra",
+      "opciones": {
+        "a": "La legalidad de las decisiones judiciales garantiza siempre su legitimidad. Aunque los jueces protejan a quienes cometen abusos, sus decisiones son justas porque proceden de una autoridad establecida.",
+        "b": "Puede haber un estado de guerra aunque existan jueces y leyes. Sucede cuando la justicia se aplica de forma interesada para proteger a los agresores y negar ayuda a las víctimas.",
+        "c": "En el estado de naturaleza, cada persona tiene el derecho de castigar a quienes incumplen la ley natural. Ese derecho no depende de la riqueza ni de la fuerza."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "pues siempre que se hace uso de la violencia o se comete una injuria, aunque estos delitos sean cometidos por manos de quienes han sido nombrados para administrar justicia; seguirán siendo violencia e injuria, por mucho que se disfracen con otros nombres, ilustres o con pretensiones o apariencias de leyes.",
+      "opciones": {
+        "a": "La legalidad y la legitimidad significan lo mismo para Locke. Si una autoridad comete abusos amparándose en las leyes, sus acciones son necesariamente justas y merecen nuestra obediencia.",
+        "b": "La legalidad no garantiza la legitimidad de una acción. La violencia sigue siendo injusta aunque la ejerza una autoridad y se presente como una actuación conforme a las leyes.",
+        "c": "La igualdad natural significa que ninguna persona nace con derecho a gobernar a otra. Todos poseen por igual los derechos y poderes que les concede la ley natural."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues es el fin de las leyes proteger y restituir al inocente mediante una aplicación imparcial de las mismas, y tratando por igual a todos los que a ellas están sometidos. Siempre que no se hace algo bona fide, se está declarando la guerra a las víctimas de una acción así; y cuando los que sufren no tienen el recurso de apelar en la tierra a alguien que les dé la razón, el único remedio que les queda en casos de este tipo es apelar a los Cielos.",
+      "opciones": {
+        "a": "El derecho de resistencia desaparece incluso si las autoridades protegen a los agresores. Las víctimas deben obedecer las decisiones injustas porque proceden de una autoridad legalmente establecida.",
+        "b": "Las leyes deben proteger a los inocentes y aplicarse por igual. Si las autoridades les niegan toda defensa, provocan un estado de guerra que justifica el derecho a la resistencia.",
+        "c": "La libertad natural consiste en no depender de la voluntad de otro ser humano. La ley de naturaleza es la norma que deben seguir las personas en ese estado."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Para evitar este estado de guerra —en el que sólo cabe apelar al Cielo, y que puede resultar de la menor disputa cuando no hay una autoridad que decida entre las partes en litigio — es por lo que, con gran razón, los hombres se ponen a sí mismos en un estado de sociedad y abandonan el estado de naturaleza.",
+      "opciones": {
+        "a": "El pacto social tiene como finalidad mantener de forma permanente el estado de guerra. La existencia de una autoridad común impide resolver pacíficamente los conflictos entre las personas.",
+        "b": "Sin una autoridad común, una pequeña disputa puede provocar un estado de guerra. El pacto social permite formar una sociedad civil para evitar ese peligro y resolver conflictos.",
+        "c": "La libertad natural está sometida a la ley natural, que se conoce mediante la razón. Cada persona puede decidir sobre sus bienes sin depender de la voluntad ajena."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La libertad del hombre en sociedad es la de no estar bajo más poder legislativo que el que haya sido establecido por consentimiento en el seno del Estado, ni bajo el dominio de lo que mande o prohíba ley alguna, excepto aquellas leyes que hayan sido dictadas por el poder legislativo de acuerdo con la misión que le hemos confiado.",
+      "opciones": {
+        "a": "El poder legislativo es un poder originario que no necesita el consentimiento de los ciudadanos. Puede dictar cualquier ley sin respetar los límites que imponga la comunidad.",
+        "b": "El poder legislativo nace del consentimiento y es un encargo condicionado. La libertad civil exige obedecer solo las leyes dictadas dentro de los límites de ese encargo.",
+        "c": "El poder federativo dirige las relaciones exteriores de la sociedad política. Se ocupa de la guerra, la paz y los acuerdos con otras comunidades independientes del propio Estado."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por lo tanto, la libertad no es lo que sir Robert Filmer nos dice «una libertad para que cada uno haga lo que le plazca, o viva como guste, sin sujetarse a ley alguna»; sino que la libertad de los hombres en un régimen de gobierno es la de poseer una norma pública establecida para vivir de acuerdo con ella; una norma común establecida por el poder legislativo que ha sido erigido dentro de una sociedad;",
+      "opciones": {
+        "a": "Locke defiende el absolutismo de Filmer y rechaza toda libertad sometida a leyes comunes. Una persona solo es libre cuando puede hacer todo lo que le apetece.",
+        "b": "Locke rechaza la idea de que la libertad consista en hacer todo lo que uno quiera. La libertad civil exige normas públicas y comunes que todos puedan seguir.",
+        "c": "Locke distingue entre ley natural y ley positiva. La primera se conoce mediante la razón; la segunda la establece una autoridad política y debe respetar la primera."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "una norma común establecida por el poder legislativo que ha sido erigido dentro de una sociedad; una libertad para seguir los dictados de mi propia voluntad en todas esas cosas que no han sido prescritas por dicha norma; un no estar sujetos a la inconstante, incierta, desconocida y arbitraria voluntad de otro hombre, del mismo modo que la libertad natural consiste en no tener más trabas que las impuestas por la ley de la naturaleza.",
+      "opciones": {
+        "a": "La libertad civil consiste en obedecer la voluntad cambiante del gobernante en cada situación. Los ciudadanos necesitan su permiso incluso para realizar acciones que ninguna ley les prohíbe.",
+        "b": "La libertad civil permite actuar según nuestra voluntad en lo que la ley no regula. No estamos sometidos a los deseos cambiantes de otra persona, sino a normas comunes.",
+        "c": "Los seres humanos deben conservar su propia vida y ayudar a conservar la de los demás. Este segundo deber no les exige poner en peligro su propia supervivencia."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Ese estar libres de un poder absoluto y arbitrario es tan necesario, y está tan íntimamente vinculado a la conservación de un hombre, que nadie puede renunciar a ello sin estar renunciando al mismo tiempo a lo que permite su autoconservación y su vida.",
+      "opciones": {
+        "a": "El absolutismo permite que una persona renuncie a toda su libertad para proteger su vida. Someterse a un poder sin límites garantiza mejor el derecho a la autoconservación.",
+        "b": "La libertad frente al poder absoluto es necesaria para la autoconservación. Renunciar a ella significa dejar nuestra propia vida en manos de la voluntad de otra persona.",
+        "c": "Cuando una persona incumple la ley natural, todos tienen el derecho de castigarla. La pena debe servir para reparar el daño y evitar que se produzcan nuevas faltas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues un hombre sin poder sobre su propia vida no puede, por contrato o acuerdo otorgado por su propio consentimiento, ponerse bajo el absoluto poder arbitrario de otro que le arrebate esa vida cuando se le antoje. Nadie puede otorgar más poder del que tiene; y quien no tiene el poder de quitarse a sí mismo la vida no puede darle a otro hombre poder sobre ella.",
+      "opciones": {
+        "a": "La autopropiedad concede a cada individuo un poder absoluto sobre su vida. Mediante un contrato voluntario puede entregar a otra persona el derecho a matarlo cuando quiera.",
+        "b": "Nadie puede entregar un poder que no posee, por lo que la esclavitud no puede legitimarse mediante un contrato voluntario. No podemos conceder a otro derecho sobre nuestra vida.",
+        "c": "El poder ejecutivo tiene la tarea de hacer cumplir las leyes de la sociedad civil. Esa función es distinta de la tarea de establecer esas mismas leyes."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Tanto si consideramos la razón natural, la cual nos dice que, una vez que nacen, los hombres tienen derecho a su autoconservación y, en consecuencia, a comer, a beber y a beneficiarse de todas aquellas cosas que la naturaleza procura para su subsistencia, como si nos atenemos a la revelación, la cual nos da cuenta de los dones mundanales que Dios otorgó a Adán, a Noé y a sus hijos, es sobremanera evidente que Dios, como dice el rey David (Salmos cxv. 16), «ha dado la tierra a los hijos de los hombres», es decir, que se la ha dado a toda la humanidad para que ésta participe en común de ella.",
+      "opciones": {
+        "a": "Dios entregó la tierra a un único gobernante y a sus herederos. Los demás seres humanos solo tienen derecho a utilizar los recursos si reciben permiso de ellos.",
+        "b": "La razón y la revelación religiosa llevan a una misma conclusión: la tierra se ha dado a toda la humanidad. Sus recursos deben servir para conservar la vida humana.",
+        "c": "El encargo fiduciario puede romperse si el gobierno actúa contra los derechos naturales. En ese caso, el poder vuelve al pueblo y se justifica el derecho a la resistencia."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "sino que también mostraré cómo los hombres pueden llegar a tener en propiedad varias parcelas de lo que Dios entregó en común al género humano; y ello, sin necesidad de que haya un acuerdo expreso entre los miembros de la comunidad.",
+      "opciones": {
+        "a": "La propiedad privada solo puede surgir mediante un pacto social que apruebe cada apropiación. Antes de ese acuerdo nadie tiene derecho a hacer suyos los recursos comunes de la naturaleza.",
+        "b": "Locke explica cómo puede existir propiedad privada si la tierra pertenece a todos. Sostiene que no hace falta el permiso expreso de toda la humanidad para adquirirla.",
+        "c": "La razón nos permite conocer la ley natural, que obliga a todos los seres humanos. Esta ley prohíbe dañar la vida, la salud, la libertad y las posesiones ajenas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Aunque la tierra y todas las criaturas inferiores pertenecen en común a todos los hombres, cada hombre tiene, sin embargo, una propiedad que pertenece a su propia persona; y a esa propiedad nadie tiene derecho, excepto él mismo. El trabajo de su cuerpo y la labor producida por sus manos podemos decir que son suyos.",
+      "opciones": {
+        "a": "Locke rechaza la autopropiedad porque todos los recursos naturales pertenecen a la humanidad. Por eso tampoco podemos ser propietarios de nuestro cuerpo ni del trabajo que realizamos.",
+        "b": "La autopropiedad significa que cada persona es dueña de sí misma y de su trabajo. Aunque los recursos naturales sean comunes, ese trabajo pertenece exclusivamente a quien lo realiza.",
+        "c": "La libertad en sociedad permite actuar según nuestra voluntad cuando la ley no establece ninguna obligación. Las normas comunes nos protegen frente a las decisiones arbitrarias de otras personas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Porque este trabajo, al ser indudablemente propiedad del trabajador, da como resultado el que ningún hombre, excepto él, tenga derecho a lo que ha sido añadido a la cosa en cuestión, al menos cuando queden todavía suficientes bienes comunes para los demás.",
+      "opciones": {
+        "a": "La propiedad privada no puede surgir mediante el trabajo de una persona sobre un recurso natural. Solo el Estado puede decidir quién tiene derecho a apropiarse de ese recurso.",
+        "b": "El trabajo permite adquirir propiedad privada sobre los recursos comunes de la naturaleza. Esta apropiación solo es legítima si quedan bienes suficientes y de calidad para los demás.",
+        "c": "El poder político debe proteger la propiedad de los ciudadanos mediante leyes comunes. En el estado natural, las personas no disponen de una autoridad pública que resuelva sus conflictos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Quizá pueda objetarse a esto que «si el hecho de recoger las bellotas y otros frutos de la tierra hace que tengamos derecho a ellos, entonces cualquiera podría aumentar su propiedad tanto como quisiese». A lo cual respondo: no es así. Pues la misma ley de naturaleza que mediante este procedimiento nos da la propiedad, también pone límites a esa propiedad.",
+      "opciones": {
+        "a": "Como el trabajo permite adquirir propiedades, podemos acumular sin límite todos los recursos que deseemos. La ley natural reconoce ese derecho y no establece ninguna condición sobre su ejercicio.",
+        "b": "Locke responde a quienes creen que el trabajo permite adquirir propiedades sin ningún límite. La misma ley natural que concede ese derecho también establece límites a la apropiación de bienes.",
+        "c": "El poder político es derivado, no originario. Nace del consentimiento de los gobernados, quienes confían al gobierno una autoridad limitada para proteger la vida, la libertad y sus bienes."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero ¿hasta dónde nos ha dado Dios esa abundancia? Hasta donde podamos disfrutarla. Todo lo que uno pueda usar para ventaja de su vida antes de que se eche a perder será aquello de lo que le esté permitido apropiarse mediante su trabajo.",
+      "opciones": {
+        "a": "El derecho natural de propiedad no está sometido al principio del no desperdicio. Cada persona puede acumular todos los bienes que consiga, aunque se estropeen sin utilizarlos.",
+        "b": "El principio del no desperdicio limita la apropiación de bienes mediante el trabajo. Solo podemos tomar los recursos que somos capaces de aprovechar antes de que se estropeen.",
+        "c": "Quien sufre una agresión contra su vida tiene derecho a defenderse. Si no pueden salvarse al mismo tiempo el agresor y el inocente, debe darse prioridad al inocente."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y así, considerando la abundancia de provisiones naturales que durante mucho tiempo hubo en el mundo, y la escasez de consumidores; y considerando lo pequeña que sería la parte de esa abundancia que el trabajo de un hombre podría abarcar y acumular con perjuicio para los demás, especialmente si dicho hombre se mantuviese dentro de los límites establecidos por la razón, apropiándose solamente lo que pudiera ser de su uso, sólo pudieron haberse producido muy pocos altercados y discusiones acerca de la propiedad así establecida.",
+      "opciones": {
+        "a": "Desde el principio, la propiedad tuvo que provocar grandes conflictos entre los seres humanos. La abundancia de recursos y los límites de la ley natural no podían evitar esas disputas.",
+        "b": "Cuando había muchos recursos y pocas personas, era difícil perjudicar a otros mediante el trabajo. Si cada uno tomaba solo lo que podía utilizar, había pocos conflictos por la propiedad.",
+        "c": "El dinero permite acumular riqueza sin que los bienes acumulados se estropeen. Su uso depende del acuerdo entre las personas que aceptan utilizarlo para intercambiar sus productos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Si en el estado de naturaleza, la libertad de un hombre es tan grande como hemos dicho; si él es señor absoluto de su propia persona y de sus posesiones en igual medida que pueda serlo el más poderoso; y si no es súbdito de nadie, ¿por qué decide mermar su libertad? ¿Por qué renuncia a su imperio y se somete al dominio y control de otro poder?",
+      "opciones": {
+        "a": "El contrato social se explica porque en el estado de naturaleza no existe ningún derecho natural. Solo cuando se forma un gobierno aparecen la libertad y la propiedad.",
+        "b": "Locke se pregunta qué motivos llevan al contrato social a pesar de la libertad natural. Quiere explicar por qué las personas aceptan vivir bajo la autoridad de un gobierno.",
+        "c": "En la sociedad política, el poder legislativo solo puede actuar dentro de la misión que le han confiado. No puede disponer a su antojo de la vida de los ciudadanos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues como en el estado de naturaleza todos son reyes lo mismo que él, cada hombre es igual a los demás; y como la mayor parte de ellos no observa estrictamente la equidad y la justicia, el disfrute de la propiedad que un hombre tiene en un estado así es sumamente inseguro.",
+      "opciones": {
+        "a": "En el estado natural, todos respetan siempre los derechos de los demás. Por eso las personas disfrutan de sus bienes con más seguridad que cuando viven bajo leyes comunes.",
+        "b": "Aunque todos son iguales en el estado de naturaleza, muchas personas no respetan la justicia. Por eso no hay suficiente seguridad para disfrutar de los bienes que uno posee.",
+        "c": "El derecho a la resistencia permite al pueblo retirar su confianza al gobierno. Si este rompe el encargo fiduciario y vulnera los derechos naturales, pierde su legitimidad."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Esto lo lleva a querer abandonar una condición en la que, aunque él es libre, tienen lugar miedos y peligros constantes; por lo tanto, no sin razón está deseoso de unirse en sociedad con otros que ya están unidos o que tienen intención de estarlo con el fin de preservar sus vidas, sus libertades y sus posesiones, es decir, todo eso a lo que doy el nombre genérico de «propiedad».",
+      "opciones": {
+        "a": "Los derechos naturales solo incluyen la propiedad de tierras y otros bienes materiales. La vida y la libertad no forman parte de lo que el gobierno debe proteger.",
+        "b": "Locke utiliza propiedad en un sentido amplio, que incluye los derechos naturales a la vida, la libertad y los bienes. Las personas se unen para proteger mejor esos derechos.",
+        "c": "La libertad natural está limitada por la ley de naturaleza. Una persona no necesita pedir permiso a otra para ordenar sus acciones, siempre que respete los límites de esa ley."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por consiguiente, el grande y principal fin que lleva a los hombres a unirse en Estados y a ponerse bajo un gobierno es la preservación de su propiedad, cosa que no podían hacer en el estado de naturaleza, por faltar en él muchas cosas",
+      "opciones": {
+        "a": "La finalidad del contrato social es que todos los ciudadanos pierdan sus propiedades. La unión en sociedad exige que sus bienes pasen a pertenecer a la comunidad.",
+        "b": "El contrato social tiene como finalidad principal proteger la propiedad de las personas. En el estado de naturaleza faltan los medios necesarios para garantizar que se respete ese derecho.",
+        "c": "La proporcionalidad limita el derecho a castigar. La pena debe ajustarse a la gravedad de la falta y servir para reparar el daño y prevenir nuevas ofensas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Primero, faltaba una ley establecida, fija y conocida; una ley que hubiese sido aceptada por consentimiento común, como norma de lo bueno y de lo malo, y como criterio para decidir entre las controversias que surgieran entre los hombres.",
+      "opciones": {
+        "a": "En la sociedad civil, la legitimidad de las leyes positivas depende solo de quién las dicta. No necesitan ser conocidas por los ciudadanos ni respetar la ley natural.",
+        "b": "En el estado de naturaleza faltan leyes positivas, es decir, normas establecidas y conocidas por todos. Estas permiten decidir qué es justo y resolver las disputas entre las personas.",
+        "c": "En el estado de naturaleza, cada individuo tiene derecho a castigar las faltas de los demás. Ese derecho debe ejercerse siguiendo la razón y sin dejarse llevar por la venganza."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "En segundo lugar, falta en el estado de naturaleza un juez público e imparcial, con autoridad para resolver los pleitos que surjan entre los hombres, según la ley establecida.",
+      "opciones": {
+        "a": "No es necesario contar con jueces imparciales para resolver los conflictos. La persona que ha sufrido una ofensa siempre juzga su propio caso mejor que cualquier otra persona.",
+        "b": "En el estado de naturaleza falta un juez público e imparcial. Se necesita una autoridad que pueda resolver los conflictos entre las personas de acuerdo con la ley establecida.",
+        "c": "El liberalismo político de Locke defiende un gobierno limitado, no un gobierno absoluto. La autoridad del Estado está al servicio de los derechos naturales de los ciudadanos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues en un estado así, cada uno es juez y ejecutor de la ley de naturaleza; y como los hombres son parciales para consigo mismos, la pasión y la venganza pueden llevarlos a cometer excesos cuando juzgan apasionadamente su propia causa, y a tratar con negligencia y despreocupación las causas de los demás.",
+      "opciones": {
+        "a": "Cada persona es el juez más imparcial de las ofensas que ella misma ha sufrido. Sus intereses y sentimientos le permiten aplicar la ley natural con mayor objetividad que otros.",
+        "b": "En el estado de naturaleza, cada persona es juez en causa propia. La parcialidad, el interés personal y la venganza pueden llevarla a castigar de manera injusta o excesiva.",
+        "c": "El poder legislativo de un Estado tiene su origen en el consentimiento de la comunidad. No puede dictar leyes que superen los límites de la misión que ha recibido."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "En tercer lugar, falta a menudo en el estado de naturaleza un poder que respalde y dé fuerza a la sentencia cuando ésta es justa, a fin de que se ejecute debidamente.",
+      "opciones": {
+        "a": "El poder ejecutivo es innecesario porque las sentencias justas se cumplen siempre por sí mismas. Quienes cometen una falta reconocen su error y aceptan voluntariamente el castigo.",
+        "b": "En el estado de naturaleza puede faltar la fuerza necesaria para cumplir una sentencia justa. Hace falta un poder ejecutivo que garantice el cumplimiento de las decisiones de justicia.",
+        "c": "La ley natural obliga a respetar los derechos de las demás personas. Cada individuo debe conservar su propia vida y ayudar a otros cuando puede hacerlo sin ponerse en peligro."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Aquellos que por injusticia cometen alguna ofensa rara vez sucumbirán allí donde les es posible hacer que la justicia impere por la fuerza. Una resistencia así hace que el castigo resulte peligroso, y aun destructivo, para quienes lo intentan.",
+      "opciones": {
+        "a": "Quienes incumplen la ley natural aceptan siempre el castigo que merecen. Aunque tengan mucha fuerza, nunca se resisten a que otra persona les imponga una pena por sus faltas.",
+        "b": "Los culpables pueden utilizar su fuerza para impedir que se les castigue. Por eso, intentar hacer cumplir la ley natural puede ser peligroso incluso para quien actúa con justicia.",
+        "c": "El trabajo permite adquirir bienes de la naturaleza que antes pertenecían a todos. Pero una persona no tiene derecho a acumular productos que se estropearán antes de ser utilizados."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Así, la humanidad, a pesar de todos los privilegios que conlleva el estado de naturaleza, padece una condición de enfermedad mientras se encuentra en tal estado; y por eso se inclina a entrar en sociedad cuanto antes.",
+      "opciones": {
+        "a": "El estado de naturaleza permite disfrutar de todos los derechos con plena seguridad. Por eso ninguna persona tiene motivos razonables para abandonar ese estado y formar una sociedad política.",
+        "b": "El estado de naturaleza ofrece libertad, pero también tiene problemas que hacen insegura la vida. Estos problemas llevan a las personas a buscar protección uniéndose en una sociedad política.",
+        "c": "El poder legislativo es superior al ejecutivo, pero debe respetar la ley natural. Ninguno de los poderes puede actuar de manera arbitraria contra los derechos de los ciudadanos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Esto es lo que los hace estar tan deseosos de renunciar al poder de castigar que cada uno tiene, y de entregárselo a una sola persona para que lo ejerza entre ellos;",
+      "opciones": {
+        "a": "El pacto social permite que cada persona conserve todo su poder para castigar por su cuenta. Ninguna autoridad común puede decidir qué pena corresponde a quien comete una falta.",
+        "b": "Mediante el pacto social, las personas entregan a una autoridad común el poder de castigar. Así no necesitan encargarse personalmente de imponer penas a quienes incumplen la ley.",
+        "c": "La ley natural permite que una persona se defienda frente a quien amenaza su vida. También permite que otras personas la ayuden a protegerse de una agresión injusta."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "esto es lo que los lleva a conducirse según las reglas que la comunidad, o aquellos que han sido por ellos autorizados para tal propósito, ha acordado. Y es aquí donde tenemos el derecho original del poder legislativo y del ejecutivo, así como el de los gobiernos de las sociedades mismas.",
+      "opciones": {
+        "a": "El poder legislativo y el ejecutivo pertenecen por naturaleza a los gobernantes desde su nacimiento. El consentimiento de los ciudadanos no interviene en la creación de esos poderes.",
+        "b": "El poder político es derivado: nace del consentimiento de la comunidad y no de la naturaleza del gobernante. Así se explica el origen de los poderes legislativo y ejecutivo.",
+        "c": "Los recursos naturales pertenecen inicialmente a toda la humanidad. Cada persona puede utilizar su trabajo para apropiarse de una parte, sin necesidad de un permiso expreso de los demás."
+      },
+      "respuesta": "b"
+    }
+  ]
+};
 
     let preguntas = data.preguntas;
     let preguntasElegidas = [];
@@ -560,13 +597,15 @@
     const startButton = document.getElementById('start-btn');
     const infoContainer = document.getElementById('info-container');
 
+    // Mostrar información inicial y habilitar el botón de inicio
     infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas. Podrás elegir cuántas usar.</p>`;
     startButton.style.display = 'block';
 
     startButton.addEventListener('click', function() {
       let numPreguntas = prompt(`El test tiene ${preguntas.length} preguntas. ¿Cuántas deseas jugar?`, preguntas.length);
-      numPreguntas = parseInt(numPreguntas);
-      if (isNaN(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
+      if (numPreguntas === null) return;
+      numPreguntas = Number(numPreguntas);
+      if (!Number.isInteger(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
         alert('Número no válido. Se jugarán todas las preguntas.');
         numPreguntas = preguntas.length;
       }
@@ -584,6 +623,7 @@
     function mostrarPregunta() {
       if (preguntaActual < preguntasElegidas.length) {
         quizContainer.innerHTML = '';
+        quizContainer.classList.remove('finished');
         // Actualizar el contador de preguntas
         document.getElementById('question-counter').textContent = `Pregunta ${preguntaActual + 1} de ${preguntasElegidas.length}`;
         quizContainer.style.display = 'block';
@@ -594,13 +634,14 @@
         preguntaTitulo.textContent = pregunta.texto;
         quizContainer.appendChild(preguntaTitulo);
 
-        // Convertir las opciones en un array de objetos y mezclarlo usando Fisher-Yates
+        // Convertir las opciones en un array de objetos y mezclarlas con Fisher–Yates
         let opcionesArray = Object.entries(pregunta.opciones)
           .map(([key, texto]) => ({ key, texto }));
         opcionesArray = shuffle(opcionesArray);
 
         opcionesArray.forEach(opcionObj => {
-          let opcion = document.createElement('div');
+          let opcion = document.createElement('button');
+          opcion.type = 'button';
           opcion.classList.add('option');
           opcion.textContent = opcionObj.texto;
           opcion.dataset.valor = opcionObj.key;
@@ -610,15 +651,18 @@
           quizContainer.appendChild(opcion);
         });
       } else {
+        quizContainer.classList.add('finished');
+        document.getElementById('question-counter').textContent = '';
         quizContainer.innerHTML = `<h2>¡Test finalizado!</h2><p>Has acertado ${correctas} de ${preguntasElegidas.length} preguntas.</p>`;
         nextButton.style.display = 'none';
         restartButton.style.display = 'block';
       }
+      window.scrollTo(0, 0);
     }
 
     function validarRespuesta(elemento, respuestaCorrecta) {
       let opciones = document.querySelectorAll('.option');
-      opciones.forEach(op => op.style.pointerEvents = 'none');
+      opciones.forEach(op => op.disabled = true);
 
       if (elemento.dataset.valor === respuestaCorrecta) {
         elemento.classList.add('correct');
@@ -642,13 +686,14 @@
       preguntaActual = 0;
       correctas = 0;
       infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas.</p>`;
-      // Limpiar el contador al reiniciar
       document.getElementById('question-counter').textContent = '';
       startButton.style.display = 'block';
       // Volver a mostrar los enlaces extra al reiniciar
       document.getElementById('extra-links').style.display = 'block';
       quizContainer.innerHTML = '';
       quizContainer.style.display = 'none';
+      quizContainer.classList.remove('finished');
+      window.scrollTo(0, 0);
     });
   </script>
 </body>

@@ -3,117 +3,126 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Textos de Nietzsche para la PAU. Andalucía 2026</title>
+  <title>Textos de Nietzsche para la PAU. Andalucía 2027</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
-      margin: 20px;
+      margin: 0;
+      padding: 18px 16px 32px;
       text-align: center;
       background-color: #f5f8ff;
+      color: #202936;
+      line-height: 1.5;
     }
-    .question-container {
-      display: none;
-      padding: 20px;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      max-width: 600px;
-      margin: 20px auto;
-      background: #ffffff;
-      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    }
-    .option {
-      display: block;
-      padding: 10px;
-      margin: 10px 0;
-      border: 2px solid #ddd;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: background 0.3s, transform 0.2s;
-    }
-    .option:hover {
-      background: #e0ebff;
-      transform: scale(1.05);
-    }
-    .correct {
-      background: #c8e6c9;
-      border-color: green;
-    }
-    .incorrect {
-      background: #ffcdd2;
-      border-color: red;
-    }
-    #start-btn, #restart-btn {
-      display: none;
-      margin-top: 20px;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-    }
-    #restart-btn {
-      background: #28a745;
-    }
-    #next-btn {
-      position: fixed;
-      right: 20px;
-      top: 30%;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-      display: none;
-    }
-    #question-counter {
-      position: fixed;
-      right: 20px;
-      top: 37%;
-      font-size: 1.2em;
-      font-weight: bold;
-      color: #333;
-    }
-    #info-container {
-      margin-top: 20px;
-      font-size: 1.2em;
-    }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 1.25; margin: 16px 0 6px; }
+    .author { font-size: .78rem; color: #555; margin: 0 0 14px; }
     #extra-links {
       display: block;
-      margin-top: 20px;
-      font-size: 0.9em;
-      color: #444;
-      text-align: center;
+      font-size: .78rem;
+      color: #555;
+      line-height: 1.4;
+      padding: 5px 0 12px;
+      border-bottom: 1px solid #dce3ed;
     }
-    #extra-links a {
-      color: #007BFF;
-      text-decoration: none;
-      margin: 0 5px;
+    #extra-links p { margin: 0 0 2px; }
+    .manual-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+    #extra-links a { color: #145da0; text-decoration: underline; text-underline-offset: 2px; padding: 8px 0; }
+    #info-container { margin-top: 40px; font-size: 1.05rem; }
+    #info-container:empty { display: none; }
+    #info-container p { margin: 0 0 18px; }
+    .question-container {
+      display: none;
+      padding: 24px;
+      border: 1px solid #d5deeb;
+      border-radius: 12px;
+      max-width: 700px;
+      margin: 12px auto 0;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+      text-align: left;
+      overflow-wrap: break-word;
     }
-    #extra-links a:hover {
-      text-decoration: underline;
+    .source { color: #43536b; font-size: .85rem; margin: 0 0 10px; }
+    .question-container h2 { font-size: 1.13rem; line-height: 1.55; margin: 0 0 20px; font-weight: 600; }
+    .option {
+      display: block;
+      width: 100%;
+      padding: 14px 15px;
+      margin: 12px 0 0;
+      border: 2px solid #dbe1e9;
+      border-radius: 9px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .option:not(:disabled):hover { background: #eaf1ff; border-color: #8eacd5; }
+      #start-btn:hover, #next-btn:hover { background: #0756ac; }
+      #restart-btn:hover { background: #176631; }
+    }
+    .option:disabled { cursor: default; opacity: 1; }
+    .option.correct { background: #c8e6c9; border-color: #287c36; }
+    .option.incorrect { background: #ffcdd2; border-color: #b4232d; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #174b93; outline-offset: 3px; }
+    #start-btn, #restart-btn, #next-btn {
+      display: none;
+      margin: 18px auto 0;
+      padding: 13px 24px;
+      min-height: 48px;
+      background: #0867c6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #start-btn { width: min(100%, 300px); font-size: 1.15rem; min-height: 56px; }
+    #restart-btn { background: #237b3e; }
+    #next-btn, #restart-btn { width: min(100%, 700px); }
+    #question-counter { margin: 18px auto 0; font-size: .95rem; font-weight: 700; color: #43536b; }
+    #question-counter:empty { display: none; }
+    .question-container.finished { text-align: center; }
+    @media (max-width: 600px) {
+      body { padding: 10px 12px 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+      h1 { margin-top: 14px; }
+      #info-container { margin-top: 36px; }
+      .question-container { padding: 16px 12px; margin-top: 8px; }
+      .question-container h2 { font-size: 1.05rem; line-height: 1.5; margin-bottom: 16px; }
+      .option { padding: 12px; margin-top: 10px; font-size: 1rem; }
+      #next-btn, #restart-btn { width: 100%; margin-top: 12px; }
+      #question-counter { margin-top: 12px; }
     }
   </style>
 </head>
 <body>
-  <h1>Comprensión lectora: textos de Nietzsche para la PAU. Andalucía 2026</h1>
-  <h2 style="font-size: 0.6em; color: #555;">Tomás Cuesta. IES Juan de la Cierva</h2>
-  <div id="info-container"></div>
-  <button id="start-btn">Comenzar</button>
-
-  <div id="extra-links">
-    <p><strong>Manuales para el alumnado (Amazon)</strong></p>
-    <p><a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank">Itinerario Ético-Político</a></p>
-    <p><a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank">Itinerario Ontológico-Epistemológico</a></p>
-  </div>
-
-  <div id="quiz-container" class="question-container"></div>
-  <button id="next-btn">Siguiente</button>
-  <div id="question-counter"></div>
-  <button id="restart-btn">Reiniciar</button>
+  <!-- tomcue@iesjuandelacierva.com -->
+  <main>
+    <div id="extra-links">
+      <p>Manuales para el alumnado (Amazon)</p>
+      <div class="manual-links">
+        <a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank" rel="noopener noreferrer">Itinerario Ético-Político</a>
+        <a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank" rel="noopener noreferrer">Itinerario Ontológico-Epistemológico</a>
+      </div>
+    </div>
+    <h1>Comprensión lectora: textos de Nietzsche para la PAU. Andalucía 2027</h1>
+    <p class="author">Tomás Cuesta. IES Juan de la Cierva</p>
+    <div id="info-container"></div>
+    <button id="start-btn" type="button">Comenzar</button>
+    <div id="question-counter" aria-live="polite"></div>
+    <div id="quiz-container" class="question-container"></div>
+    <button id="next-btn" type="button">Siguiente</button>
+    <button id="restart-btn" type="button">Reiniciar</button>
+  </main>
 
   <script>
+    // Función para barajar un array usando el algoritmo de Fisher–Yates
     function shuffle(array) {
       for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -122,298 +131,431 @@
       return array;
     }
 
+    // JSON integrado con todas las preguntas de Nietzsche
     const data = {
-      "preguntas": [
-        {
-          "texto": "§ 110 — «el intelecto no producía más que errores; algunos de ellos resultaban útiles y beneficiosos para la conservación de la especie»",
-          "opciones": {
-            "a": "Nietzsche sostiene que el intelecto humano ha estado orientado desde el principio hacia verdades útiles para la especie.",
-            "b": "Nietzsche afirma que el intelecto produjo durante mucho tiempo errores, y que algunos fueron ventajosos porque favorecían la supervivencia.",
-            "c": "Nietzsche argumenta que todo error intelectual es perjudicial y que solo la razón pura sirve a la vida."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 110 — «Tales erróneos artículos de fe, que se transmitían de generación en generación y que finalmente llegaban a ser algo así como parte integrante del acervo humano»",
-          "opciones": {
-            "a": "Nietzsche afirma que esos errores fueron siempre reconocidos como falsos y progresivamente eliminados.",
-            "b": "Nietzsche señala que ciertas creencias falsas se heredaron durante generaciones hasta incorporarse al fondo común de la humanidad.",
-            "c": "Nietzsche sostiene que toda creencia transmitida por tradición acaba siendo verdadera por el mero hecho de perdurar."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 110 — «la fuerza de los conocimientos no reside en su grado de verdad, sino en su antigüedad, en su asimilación, en su carácter de condición vital»",
-          "opciones": {
-            "a": "Nietzsche defiende que solo la verdad objetiva funda el conocimiento legítimo.",
-            "b": "Nietzsche plantea que un conocimiento se impone no por ser verdadero, sino por estar arraigado y funcionar como condición de vida.",
-            "c": "Nietzsche argumenta que la antigüedad de una idea demuestra por sí misma su verdad."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 110 — «Los pensadores excepcionales tales como los eleáticos [...] inventaban al sabio, como hombre de concepción inmutable, impersonal y universal»",
-          "opciones": {
-            "a": "Nietzsche elogia a los eleáticos por haber descubierto una verdad absoluta superior a la vida.",
-            "b": "Nietzsche explica que los eleáticos imaginaron al sabio como figura capaz de vivir desde una razón estable, impersonal y universal.",
-            "c": "Nietzsche sostiene que los eleáticos separaron por completo su filosofía de cualquier pretensión de verdad."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 110 — «tenían que atribuirse impersonalidad y duración sin cambio, interpretar mal la esencia del cognoscente, negar la fuerza de los impulsos en el conocimiento»",
-          "opciones": {
-            "a": "Nietzsche elogia a esos filósofos por haber separado el conocimiento de toda dimensión impulsiva.",
-            "b": "Nietzsche señala que esos filósofos se engañaban al fingirse impersonales e inmutables, ocultando el papel de los impulsos en el conocer.",
-            "c": "Nietzsche sostiene que negar los impulsos es el método correcto para alcanzar un conocimiento puro."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 125 — «¡Lo hemos matado, vosotros y yo! ¡Todos nosotros somos sus asesinos!»",
-          "opciones": {
-            "a": "Nietzsche afirma que solo los ateos y los filósofos modernos son responsables de la muerte de Dios.",
-            "b": "En boca del hombre loco, Nietzsche atribuye la muerte de Dios a la humanidad entera, no a un grupo particular.",
-            "c": "Nietzsche sostiene que Dios ha muerto por causas naturales, sin intervención humana."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 125 — «¿Cómo pudimos vaciar el mar? ¿Quién nos dio la esponja para borrar todo el horizonte? ¿Qué hicimos al desatar esta Tierra de su Sol?»",
-          "opciones": {
-            "a": "Nietzsche celebra aquí una emancipación racional completa y sin coste.",
-            "b": "Con estas imágenes, Nietzsche expresa que la muerte de Dios destruye el horizonte de sentido y deja sin fundamento el mundo heredado.",
-            "c": "Nietzsche sugiere que la muerte de Dios es un hecho menor que solo afecta a algunos creyentes."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 125 — «“Llego demasiado pronto”, dijo luego. “Este acontecimiento tremendo está todavía en camino, — no ha llegado aún hasta los oídos de los hombres.”»",
-          "opciones": {
-            "a": "Nietzsche afirma que la muerte de Dios aún no ha ocurrido y que solo se anuncia para el futuro.",
-            "b": "El hombre loco reconoce que la muerte de Dios ya ha sucedido, pero que sus consecuencias todavía no han sido comprendidas.",
-            "c": "Nietzsche sugiere que el mensaje del hombre loco fracasa porque carece de importancia real."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 125 — «¿Qué entonces son aún estas iglesias sino las tumbas y monumentos fúnebres de Dios?»",
-          "opciones": {
-            "a": "Nietzsche sostiene que las iglesias deben destruirse para superar la religión.",
-            "b": "Nietzsche presenta las iglesias como restos vacíos de una fe ya muerta, monumentos de un Dios que ya no vive.",
-            "c": "Nietzsche argumenta que las iglesias conservan intacta su verdad religiosa y su fuerza espiritual."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 343 — «El más grande de los acontecimientos recientes —que “Dios ha muerto”, que la creencia en el Dios cristiano se ha desacreditado— empieza ya a proyectar sus primeras sombras sobre Europa.»",
-          "opciones": {
-            "a": "Nietzsche afirma que Europa ya ha asimilado por completo la muerte de Dios.",
-            "b": "Nietzsche presenta la muerte de Dios como el gran acontecimiento moderno, cuyas consecuencias apenas empiezan a sentirse en Europa.",
-            "c": "Nietzsche sostiene que la pérdida de la fe cristiana es un episodio secundario sin efectos culturales profundos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 343 — «el acontecimiento mismo es demasiado grande, demasiado remoto, demasiado apartado de la capacidad de comprensión de los muchos como para que pueda decirse que la noticia de ello ya ha llegado»",
-          "opciones": {
-            "a": "Nietzsche sostiene que las masas europeas ya comprenden plenamente la muerte de Dios.",
-            "b": "Nietzsche advierte que la mayoría aún no ha asimilado un acontecimiento tan enorme como la muerte de Dios.",
-            "c": "Nietzsche argumenta que la fe religiosa seguirá intacta porque la muerte de Dios es incomprensible por esencia."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 343 — «toda nuestra moral europea. Esa larga plenitud y sucesión de demolición, destrucción, hundimiento y cambio que ahora se avecina»",
-          "opciones": {
-            "a": "Nietzsche afirma que la moral europea no depende en nada de la fe cristiana.",
-            "b": "Nietzsche advierte que, al hundirse la fe en Dios, también se desmorona la moral europea construida sobre ella.",
-            "c": "Nietzsche sostiene que la vieja moral será sustituida enseguida por una nueva moral ya disponible."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 343 — «los filósofos y “espíritus libres”, al enterarnos de que “ha muerto el viejo Dios”, nos sentimos como iluminados por una aurora nueva»",
-          "opciones": {
-            "a": "Nietzsche sostiene que todos reaccionan con alegría ante la muerte de Dios.",
-            "b": "Nietzsche expresa que los espíritus libres viven la muerte de Dios como apertura de un nuevo horizonte para la creación de valores.",
-            "c": "Nietzsche afirma que los filósofos son responsables exclusivos de la muerte de Dios."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 355 — «Lo conocido, quiere decir: aquello a que estamos acostumbrados, así que ya no nos sorprendemos de eso, nuestra rutina diaria, alguna regla a la que estamos atados, todo aquello con que nos sentimos familiarizados»",
-          "opciones": {
-            "a": "Nietzsche defiende que lo conocido es siempre lo mejor comprendido.",
-            "b": "Nietzsche señala que llamamos conocido a lo habitual y familiar, no necesariamente a lo verdaderamente comprendido.",
-            "c": "Nietzsche argumenta que la costumbre garantiza una comprensión filosófica rigurosa."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "§ 355 — «Lo conocido es lo acostumbrado; y lo acostumbrado es lo más difícil de “reconocer”, es decir, de verlo como problema, vale decir, como cosa ajena, lejana, “exterior a nosotros”»",
-          "opciones": {
-            "a": "Nietzsche afirma que lo acostumbrado es lo más fácil de analizar críticamente.",
-            "b": "Nietzsche sostiene que lo familiar es precisamente lo más difícil de convertir en problema, porque la costumbre lo vuelve invisible.",
-            "c": "Nietzsche argumenta que solo lo completamente ajeno puede ser objeto de reflexión filosófica."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «Los filósofos creen otorgar un honor a una cosa cuando la deshistorizan, sub specie aeterni [...] cuando hacen de ella una momia.»",
-          "opciones": {
-            "a": "Nietzsche sostiene que el conocimiento verdadero exige elevar las cosas por encima del tiempo y del devenir.",
-            "b": "Nietzsche critica que los filósofos, al negar el devenir, convierten lo real en conceptos muertos, momificados.",
-            "c": "Nietzsche afirma que la deshistorización permite comprender mejor la realidad cambiante."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «Todo lo que los filósofos han venido manejando desde hace milenios fueron momias conceptuales»",
-          "opciones": {
-            "a": "Nietzsche elogia la tradición filosófica por haber conservado conceptos estables y eternos.",
-            "b": "Nietzsche denuncia que la filosofía ha trabajado con conceptos vacíos, desligados de la vida y del devenir.",
-            "c": "Nietzsche sostiene que los conceptos filosóficos son los únicos que captan la realidad auténtica."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «La muerte, el cambio, la vejez [...] son para ellos objeciones»",
-          "opciones": {
-            "a": "Nietzsche afirma que el cambio confirma la verdad del ser estable.",
-            "b": "Nietzsche señala que los filósofos rechazan el devenir porque contradice su ideal de ser fijo.",
-            "c": "Nietzsche sostiene que la filosofía acepta plenamente el cambio como fundamento del conocimiento."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «Lo que es no deviene; lo que deviene no es…»",
-          "opciones": {
-            "a": "Nietzsche defiende esta tesis como expresión correcta del ser.",
-            "b": "Nietzsche expone críticamente la oposición metafísica entre ser y devenir propia de la tradición.",
-            "c": "Nietzsche sostiene que el devenir es una ilusión sin relación con el ser."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «Moraleja: deshacerse del engaño de los sentidos, del devenir, de la historia»",
-          "opciones": {
-            "a": "Nietzsche propone eliminar los sentidos para acceder al mundo verdadero.",
-            "b": "Nietzsche ironiza sobre la metafísica que niega los sentidos y el devenir en nombre de la verdad.",
-            "c": "Nietzsche afirma que la historia es irrelevante para el conocimiento."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «Ser filósofo, ser momia»",
-          "opciones": {
-            "a": "Nietzsche identifica la filosofía con la búsqueda de la vida auténtica.",
-            "b": "Nietzsche critica al filósofo tradicional por negar la vida y fijar la realidad en conceptos muertos.",
-            "c": "Nietzsche afirma que el filósofo debe renunciar a todo conocimiento."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «Lo que nosotros hacemos de su testimonio, eso es lo que introduce la mentira»",
-          "opciones": {
-            "a": "Nietzsche sostiene que los sentidos engañan siempre.",
-            "b": "Nietzsche afirma que la falsificación proviene de la interpretación racional, no de los sentidos.",
-            "c": "Nietzsche defiende que la razón corrige perfectamente a los sentidos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «La “razón” es la causa de que nosotros falseemos el testimonio de los sentidos.»",
-          "opciones": {
-            "a": "Nietzsche afirma que la razón garantiza el acceso al ser verdadero.",
-            "b": "Nietzsche critica la razón como instancia que impone ficciones como unidad o sustancia.",
-            "c": "Nietzsche sostiene que los sentidos son completamente inútiles para el conocimiento."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «El mundo “aparente” es el único: el “mundo verdadero” no es más que un añadido mentiroso…»",
-          "opciones": {
-            "a": "Nietzsche distingue entre un mundo verdadero y otro aparente jerárquicamente.",
-            "b": "Nietzsche niega el dualismo metafísico y afirma que solo existe el mundo sensible, interpretado.",
-            "c": "Nietzsche sostiene que ambos mundos existen pero no pueden conocerse."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «Hoy nosotros poseemos ciencia exactamente en la medida en que nos hemos decidido a aceptar el testimonio de los sentidos»",
-          "opciones": {
-            "a": "Nietzsche afirma que la ciencia rechaza los sentidos en favor de la razón pura.",
-            "b": "Nietzsche sostiene que la ciencia avanza al confiar en los sentidos y perfeccionarlos.",
-            "c": "Nietzsche defiende que la ciencia debe sustituir los sentidos por conceptos abstractos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «El resto es un engendro y todavía-no-ciencia: quiero decir, metafísica, teología, psicología»",
-          "opciones": {
-            "a": "Nietzsche incluye estas disciplinas dentro de la ciencia rigurosa.",
-            "b": "Nietzsche critica estas disciplinas como construcciones no científicas desligadas de la realidad sensible.",
-            "c": "Nietzsche afirma que estas disciplinas son superiores a la ciencia empírica."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «Ponen al comienzo [...] los “conceptos supremos”, es decir, los conceptos más generales, los más vacíos»",
-          "opciones": {
-            "a": "Nietzsche sostiene que los conceptos supremos son el fundamento legítimo del conocimiento.",
-            "b": "Nietzsche critica que la filosofía tome como origen conceptos abstractos y vacíos en lugar de lo concreto.",
-            "c": "Nietzsche afirma que los conceptos generales captan mejor la realidad que la experiencia."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «todo lo que es de primer rango tiene que ser causa sui»",
-          "opciones": {
-            "a": "Nietzsche defiende que lo supremo debe explicarse por sí mismo como fundamento del ser.",
-            "b": "Nietzsche expone críticamente la tendencia metafísica a pensar lo supremo como causa de sí, negando el devenir.",
-            "c": "Nietzsche sostiene que todo lo real depende necesariamente de una causa externa."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «ese fetichismo ve en todas partes agentes y acciones»",
-          "opciones": {
-            "a": "Nietzsche afirma que toda acción implica necesariamente un sujeto real.",
-            "b": "Nietzsche critica la tendencia a proyectar el esquema sujeto-acción como ficción del lenguaje.",
-            "c": "Nietzsche sostiene que el lenguaje describe fielmente la estructura del mundo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «Temo que no vamos a desembarazarnos de Dios porque continuamos creyendo en la gramática…»",
-          "opciones": {
-            "a": "Nietzsche sostiene que la fe en Dios depende únicamente de la religión.",
-            "b": "Nietzsche afirma que la estructura del lenguaje mantiene ficciones metafísicas como el “yo” o el “ser”.",
-            "c": "Nietzsche defiende que la gramática es un instrumento neutral sin implicaciones filosóficas."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «Dividir el mundo en un mundo “verdadero” y en un mundo “aparente”, ya sea al modo del cristianismo, ya sea al modo de Kant (en última instancia, un cristiano alevoso), es únicamente una sugestión de la décadence»",
-          "opciones": {
-            "a": "Nietzsche sostiene que tanto el cristianismo como Kant han demostrado correctamente la existencia de un mundo verdadero superior al mundo sensible.",
-            "b": "Nietzsche critica el dualismo metafísico que separa un mundo verdadero y otro aparente, interpretándolo como síntoma de décadence, es decir, como expresión de una vida debilitada que niega el devenir y la realidad sensible.",
-            "c": "Nietzsche afirma que la distinción entre mundo verdadero y aparente es necesaria para el conocimiento científico y no tiene implicaciones vitales."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Crepúsculo de los ídolos — «“la apariencia” significa aquí la realidad una vez más, sólo que seleccionada, reforzada, corregida… El artista trágico no es un pesimista, -dice precisamente sí incluso a todo lo problemático y terrible, es dionisíaco…»",
-          "opciones": {
-            "a": "Nietzsche sostiene que el arte trágico es una forma de evasión que oculta la realidad bajo apariencias ilusorias para evitar el sufrimiento.",
-            "b": "Nietzsche redefine la “apariencia” no como ilusión opuesta a la verdad, sino como interpretación intensificada de la realidad; el artista trágico afirma la vida en su totalidad —incluido el dolor— de manera dionisíaca.",
-            "c": "Nietzsche afirma que el artista trágico es pesimista porque muestra el carácter terrible de la existencia y niega el valor de la vida."
-          },
-          "respuesta": "b"
-        }
-      ]
-    };
+  "preguntas": [
+    {
+      "texto": "Durante lapsos tremendos, el intelecto no producía más que errores; algunos de ellos resultaban útiles y beneficiosos para la conservación de la especie: quien los encontraba, o los heredaba, contaba con ventajas en su lucha por sí mismo y su prole.",
+      "fuente": "La gaya ciencia, § 110",
+      "opciones": {
+        "a": "El intelecto humano nació para descubrir la verdad de las cosas. Los errores siempre fueron un obstáculo para la supervivencia de los seres humanos.",
+        "b": "Durante mucho tiempo el intelecto humano produjo errores y no verdades. Algunos de esos errores ayudaron a los seres humanos a sobrevivir y tener descendencia.",
+        "c": "Nietzsche cree que las personas pueden aprender a valorar su propia existencia. Para ello no necesitan pensar que habrá una vida mejor después de la muerte."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Tales erróneos artículos de fe, que se transmitían de generación en generación y que finalmente llegaban a ser algo así como parte integrante del acervo humano, son por ejemplo los siguientes: que hay cosas perdurables, que hay cosas idénticas, que hay cosas, sustancias, cuerpos, que una cosa es tal como aparece, que nuestra voluntad es libre, que lo que para mí es bueno es bueno en sí.",
+      "fuente": "La gaya ciencia, § 110",
+      "opciones": {
+        "a": "La existencia de cosas idénticas y de sustancias permanentes es una verdad segura. Estas creencias describen la realidad tal como es, con independencia de nuestra vida.",
+        "b": "Creencias como la existencia de cosas permanentes o la libertad de la voluntad son errores muy antiguos. Se han transmitido de unas generaciones a otras.",
+        "c": "El eterno retorno nos plantea si aceptaríamos vivir nuestra vida una y otra vez. Nos invita a afirmar nuestra existencia, incluso con sus momentos más dolorosos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Solo en una etapa muy tardía surgieron los que negaron y pusieron en duda tales proposiciones. Solo muy tarde se presentó la verdad, como la forma más precaria del conocimiento. Parecía que con ella no fuera posible vivir, nuestro organismo estaba ajustado a lo contrario de ella: todas sus funciones superiores, las percepciones sensibles y, en un plano general, todas las sensaciones, de cualquier tipo, funcionaban con arreglo a esos antiquísimos y asimilados errores fundamentales.",
+      "fuente": "La gaya ciencia, § 110",
+      "opciones": {
+        "a": "La búsqueda de la verdad ha sido desde el principio la actividad que mejor garantiza nuestra supervivencia. Nuestro organismo está preparado para aceptar siempre la verdad.",
+        "b": "La búsqueda de la verdad apareció muy tarde en la historia humana. Parecía difícil vivir con ella porque nuestro organismo se había adaptado a antiguos errores.",
+        "c": "Nietzsche considera que conocer algo muy familiar puede resultar especialmente difícil. La costumbre hace que dejemos de preguntarnos por qué las cosas son de determinada manera."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Entonces: la fuerza de los conocimientos no reside en su grado de verdad, sino en su antigüedad, en su asimilación, en su carácter de condición vital.",
+      "fuente": "La gaya ciencia, § 110",
+      "opciones": {
+        "a": "Una creencia se hace más fuerte cuanto más verdadera es. La antigüedad de una idea y su utilidad para la vida no influyen en su aceptación.",
+        "b": "La fuerza de una creencia no depende de que sea verdadera. Depende de cuánto tiempo llevemos aceptándola y de lo necesaria que resulte para nuestra vida.",
+        "c": "Nietzsche considera que el arte puede mostrar los aspectos dolorosos de nuestra existencia. Una obra puede representarlos sin transmitir por ello un rechazo de la vida."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Cuando parecía surgir un conflicto entre la vida y el conocimiento, nunca se luchaba seriamente: se consideraba una locura negar y dudar.",
+      "fuente": "La gaya ciencia, § 110",
+      "opciones": {
+        "a": "Los seres humanos han preferido siempre la verdad a la conservación de su vida. Por eso han considerado razonable dudar de todas sus creencias más antiguas.",
+        "b": "El conflicto entre conocimiento y vida muestra la importancia de las necesidades vitales. Se consideraba una locura cuestionar las creencias que parecían necesarias para seguir viviendo.",
+        "c": "Nietzsche piensa que el artista puede cambiar algunos aspectos de lo que observa. Al hacerlo no necesita inventar una realidad distinta de aquella en la que vive."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Los pensadores excepcionales tales como los eleáticos, que, no obstante, establecían y proclamaban las antítesis de los errores naturales, creían que era posible vivir esta antítesis; inventaban al sabio, como hombre de concepción inmutable, impersonal y universal, que era uno y todo a un tiempo, con una capacidad específica para ese conocimiento opuesto; opinaban que su conocimiento era al mismo tiempo principio de vida.",
+      "fuente": "La gaya ciencia, § 110",
+      "opciones": {
+        "a": "Nietzsche cree que los eleáticos descubrieron una forma de conocimiento libre de los impulsos. Su sabio podía alcanzar una verdad universal e independiente de su propia vida.",
+        "b": "Los eleáticos imaginaron un sabio capaz de conocer de manera universal e inmutable. Creían que era posible vivir de acuerdo con ese tipo de conocimiento.",
+        "c": "El artista trágico acepta los aspectos dolorosos y terribles de la vida. Su actitud es dionisíaca porque no necesita negar la realidad para poder afirmarla."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Mas para poder afirmar todo esto, tenían que engañarse sobre su propia situación: tenían que atribuirse impersonalidad y duración sin cambio, interpretar mal la esencia del cognoscente, negar la fuerza de los impulsos en el conocimiento y, en un plano general, concebir la razón como actividad completamente libre que tenía su raíz en sí misma.",
+      "fuente": "La gaya ciencia, § 110",
+      "opciones": {
+        "a": "Nietzsche rechaza el perspectivismo porque cree que la razón funciona sin impulsos ni deseos. Los filósofos pueden conocer la realidad sin que su propia vida influya.",
+        "b": "Los eleáticos se engañaban al creerse impersonales y siempre iguales. Su error ayuda a entender el perspectivismo: los impulsos también influyen en nuestra forma de conocer.",
+        "c": "En la moral de señores, los nobles llaman bueno a lo que expresa su propia fuerza. Llaman malo a lo que consideran bajo o vulgar."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Como en aquellos momentos estaban allí reunidos muchos de los que no creían en Dios, provocó gran regocijo. ¿Es que se ha perdido?, dijo uno. ¿Es que se ha extraviado como un niño?, dijo otro. ¿O se está escondiendo? ¿Es que nos tiene miedo? ¿Se ha embarcado? ¿Emigrado? — así gritaron y rieron a coro.",
+      "fuente": "La gaya ciencia, § 125",
+      "opciones": {
+        "a": "Nietzsche piensa que basta con dejar de creer en Dios para comprender todas las consecuencias de su muerte. Los ateos ya han superado los valores cristianos.",
+        "b": "Los que no creen en Dios se ríen de la búsqueda del hombre loco. Su reacción muestra que no comprenden todavía la importancia de lo ocurrido.",
+        "c": "La filosofía a martillazos examina los valores y las creencias tradicionales. Nietzsche busca descubrir si tienen una base firme o si son construcciones humanas que podemos cuestionar."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "¿Dónde se ha ido Dios?», gritó. «¡Os lo voy a decir! ¡Lo hemos matado, vosotros y yo! ¡Todos nosotros somos sus asesinos!",
+      "fuente": "La gaya ciencia, § 125",
+      "opciones": {
+        "a": "La muerte de Dios es un hecho natural que no depende de la actividad humana. Nietzsche considera que los hombres no tienen ninguna responsabilidad en ella.",
+        "b": "El hombre loco responsabiliza a los propios seres humanos de la muerte de Dios. Esta muerte expresa la pérdida de la fe que sostenía su mundo.",
+        "c": "Lo apolíneo representa la medida, el orden y la belleza de las formas. Lo dionisíaco expresa la fuerza de la vida y el desbordamiento de los límites."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "¿Cómo pudimos vaciar el mar? ¿Quién nos dio la esponja para borrar todo el horizonte? ¿Qué hicimos al desatar esta Tierra de su Sol? ¿Hacia dónde va ella ahora? ¿Adónde vamos? ¿Alejándonos de todos los soles? ¿No estamos cayendo continuamente? ¿Hacia atrás, hacia un lado, hacia delante, hacia todos los lados? ¿Existe todavía un arriba y un abajo? ¿No estamos vagando como a través de una nada infinita? ¿No nos roza el soplo del vacío?",
+      "fuente": "La gaya ciencia, § 125",
+      "opciones": {
+        "a": "La muerte de Dios no conduce al nihilismo ni a ninguna crisis de valores. Nietzsche cree que la desaparición de la fe proporciona inmediatamente una orientación segura.",
+        "b": "Las imágenes del vacío y la caída anuncian el nihilismo. La muerte de Dios deja sin fundamento los valores tradicionales y sin orientación segura a la humanidad.",
+        "c": "En la genealogía de la moral, Nietzsche investiga el origen histórico de nuestros valores. No los considera verdades eternas, sino creaciones humanas nacidas en circunstancias concretas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La grandeza de este acto, ¿no es demasiado grande para nosotros? ¿No hemos de convertirnos nosotros mismos en dioses para aparecer dignos de él? ¡Jamás ha habido acto más grande y todos los que nazcan después de nosotros pertenecerán por obra de este acto a una historia más grande que toda historia hasta ahora habida!»",
+      "fuente": "La gaya ciencia, § 125",
+      "opciones": {
+        "a": "La muerte de Dios no hace necesaria la transvaloración de los valores. Nietzsche piensa que los hombres pueden conservar la moral heredada sin afrontar ninguna tarea nueva.",
+        "b": "La muerte de Dios es un acontecimiento de enorme importancia histórica. Los seres humanos deben estar a la altura de ese cambio y asumir sus consecuencias.",
+        "c": "Nietzsche critica el ascetismo cuando convierte los deseos y los instintos en algo condenable. El ideal ascético puede llevarnos a despreciar nuestra existencia en este mundo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "«Llego demasiado pronto», dijo luego. «Este acontecimiento tremendo está todavía en camino, — no ha llegado aún hasta los oídos de los hombres. El rayo y el trueno requieren tiempo, la luz de los astros requiere tiempo, los actos requieren tiempo, aún después de cometidos, para ser vistos y oídos. Este acto para ellos está todavía más lejos que los astros más lejanos — ¡y sin embargo, han sido ellos quienes lo cometieron!»",
+      "fuente": "La gaya ciencia, § 125",
+      "opciones": {
+        "a": "El hombre loco anuncia que la muerte de Dios todavía no ha sucedido. Solo las generaciones futuras serán responsables de abandonar la creencia en el Dios cristiano.",
+        "b": "La muerte de Dios ya se ha producido, pero los hombres todavía no comprenden lo ocurrido. Hace falta tiempo para que se conozcan sus verdaderas consecuencias.",
+        "c": "En Así habló Zaratustra, el camello carga con los valores impuestos y el león se rebela contra ellos. El niño representa la creación de valores nuevos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Se cuenta que ese mismo día el hombre loco penetró en varias iglesias y en ellas entonó su requiem aeternam deo, y que cada vez que lo expulsaron y le pidieron cuentas se limitó a replicar: «¿qué entonces son aún estas iglesias sino las tumbas y monumentos fúnebres de Dios?»",
+      "fuente": "La gaya ciencia, § 125",
+      "opciones": {
+        "a": "Las iglesias conservan para Nietzsche la verdad del cristianismo y su capacidad de orientar la vida. La fe en Dios sigue siendo el fundamento seguro de nuestra cultura.",
+        "b": "El hombre loco presenta las iglesias como tumbas de Dios. Pueden seguir existiendo, aunque la fe que les daba sentido haya perdido su fuerza en la cultura.",
+        "c": "El perspectivismo sostiene que conocemos desde un punto de vista concreto. Nietzsche rechaza la idea de que podamos conocer la realidad desde una perspectiva absolutamente neutral."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El más grande de los acontecimientos recientes —que «Dios ha muerto», que la creencia en el Dios cristiano se ha desacreditado— empieza ya a proyectar sus primeras sombras sobre Europa.",
+      "fuente": "La gaya ciencia, § 343",
+      "opciones": {
+        "a": "La muerte de Dios es para Nietzsche un cambio religioso sin importancia cultural. Sus consecuencias no alterarán los valores ni la forma de vivir de los europeos.",
+        "b": "La muerte de Dios es un acontecimiento de gran importancia para Nietzsche. La pérdida de la fe cristiana empieza a tener consecuencias en toda la cultura europea.",
+        "c": "La voluntad de poder expresa la tendencia de la vida a afirmarse y aumentar su fuerza. No se reduce al esfuerzo por conservar la propia existencia."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero se puede decir en general: que el acontecimiento mismo es demasiado grande, demasiado remoto, demasiado apartado de la capacidad de comprensión de los muchos como para que pueda decirse que la noticia de ello ya ha llegado; y menos aún que muchos sepan lo que en efecto resultará de ello —y cuántas cosas, una vez socavada esa fe, tendrán que desmoronarse por estar fundamentadas sobre ella, adosadas a ella, trabadas con ella: por ejemplo, toda nuestra moral europea.",
+      "fuente": "La gaya ciencia, § 343",
+      "opciones": {
+        "a": "La muerte de Dios no conduce al nihilismo, según Nietzsche. La moral europea conserva intacta su validez aunque desaparezca la fe cristiana que antes la sostenía.",
+        "b": "La mayoría todavía no comprende la muerte de Dios ni sus consecuencias. El nihilismo amenaza a la moral europea porque sus valores dependían de la fe cristiana.",
+        "c": "Nietzsche llama momias conceptuales a los conceptos con los que los filósofos inmovilizan la realidad. Critica que olviden el cambio y la historia de las cosas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Esa larga plenitud y sucesión de demolición, destrucción, hundimiento y cambio que ahora se avecina: ¿quién lo adivina hoy por hoy suficientemente para tener que ser el predicador y pregonero de esta pavorosa lógica de terror, el profeta de un ensombrecimiento y eclipse tal como probablemente jamás lo ha presenciado la tierra?...",
+      "fuente": "La gaya ciencia, § 343",
+      "opciones": {
+        "a": "Nietzsche cree que el nihilismo no supone ningún peligro para la cultura europea. Los valores morales del cristianismo seguirán siendo seguros aunque desaparezca la fe en Dios.",
+        "b": "La desaparición de la fe cristiana anuncia una profunda crisis de valores: el nihilismo. Nietzsche se pregunta quién es capaz de prever la gravedad de esa crisis.",
+        "c": "Nietzsche critica el intelectualismo socrático, que identifica la virtud con el conocimiento racional. Considera que convertir la razón en guía exclusiva supone desconfiar de los instintos vitales."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Será que nos hallamos todavía demasiado sujetos a las consecuencias inmediatas de este acontecimiento ─y estas consecuencias inmediatas, sus consecuencias para nosotros no son, contrariamente a lo que pudiera acaso suponerse, en manera alguna tristes y ensombrecedoras, sino muy al contrario como una especie nueva, difícil de definir, de luz, ventura, alivio, alegría, aliento, aurora...",
+      "fuente": "La gaya ciencia, § 343",
+      "opciones": {
+        "a": "Nietzsche piensa que los espíritus libres solo pueden sentir miedo y tristeza ante la muerte de Dios. La pérdida de la fe impide cualquier nueva posibilidad de vida.",
+        "b": "Los espíritus libres reciben con alegría las primeras consecuencias de la muerte de Dios. Aunque se avecina una crisis, sienten alivio y la posibilidad de un nuevo comienzo.",
+        "c": "Nietzsche piensa que los filósofos han confundido muchas veces lo más abstracto con lo más real. Han situado al principio lo que se forma al final."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "En efecto, los filósofos y «espíritus libres», al enterarnos de que «ha muerto el viejo Dios», nos sentimos como iluminados por una aurora nueva; con el corazón henchido de gratitud, maravilla, presentimiento y expectación ─ por fin el horizonte se nos aparece otra vez libre, aunque no esté aclarado, por fin nuestras naves pueden otra vez zarpar, desafiando cualquier peligro, toda aventura del cognoscente está otra vez permitida, el mar, nuestro mar, está otra vez abierto, tal vez no haya habido jamás mar tan abierto.",
+      "fuente": "La gaya ciencia, § 343",
+      "opciones": {
+        "a": "Nietzsche considera que los espíritus libres deben recuperar la fe en Dios. Sin las antiguas verdades religiosas, no podrán explorar nuevos caminos en la búsqueda del conocimiento.",
+        "b": "Los espíritus libres ven en la muerte de Dios una oportunidad para investigar sin antiguas limitaciones. Se abre un horizonte nuevo, aunque todavía existan riesgos e incertidumbre.",
+        "c": "En la moral de esclavos, el resentimiento lleva a condenar la fuerza de los demás. Esa moral convierte en virtudes rasgos como la humildad y la sumisión."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "¿qué entiende el pueblo, en definitiva, por conocimiento? ¿qué quiere cuando quiere «conocimiento»? Nada más que esto: algo desconocido debe ser reducido a algo conocido. Y los filósofos — ¿hemos entendido, en rigor, más por el conocimiento?",
+      "fuente": "La gaya ciencia, § 355",
+      "opciones": {
+        "a": "Conocer significa descubrir una realidad absolutamente nueva sin relacionarla con nuestras ideas anteriores. Nietzsche cree que todos los filósofos han seguido siempre ese camino.",
+        "b": "La gente suele entender que conocer es reducir algo extraño a algo familiar. Nietzsche se pregunta si los filósofos no han hecho lo mismo al buscar conocimiento.",
+        "c": "Nietzsche considera que las personas pueden actuar siguiendo valores que ellas mismas han creado. No necesitan recibir todas las reglas de su conducta de una autoridad divina."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Lo conocido, quiere decir: aquello a que estamos acostumbrados, así que ya no nos sorprendemos de eso, nuestra rutina diaria, alguna regla a la que estamos atados, todo aquello con que nos sentimos familiarizados —¿cómo?, ¿no es nuestra necesidad de conocimiento precisamente esta necesidad de lo conocido, la voluntad de descubrir en medio de todo lo extraño, lo insólito y problemático algo que ya no nos inquiete?",
+      "fuente": "La gaya ciencia, § 355",
+      "opciones": {
+        "a": "Para Nietzsche, estamos más cerca de la verdad cuanto más familiar nos resulta una idea. La costumbre garantiza que hemos comprendido correctamente aquello que creemos conocer.",
+        "b": "Llamamos conocido a aquello que forma parte de nuestras costumbres. Nietzsche se pregunta si buscamos conocer las cosas para convertir lo extraño en algo que no nos preocupe.",
+        "c": "Nietzsche cree que los instrumentos de observación nos ayudan a conocer la naturaleza. La ciencia ha avanzado gracias a la atención que presta a los sentidos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "¿No será el instinto del miedo lo que nos impulsa al conocimiento? ¿No será la exultación del cognoscente la exultación de la sensación de la seguridad recuperada?…",
+      "fuente": "La gaya ciencia, § 355",
+      "opciones": {
+        "a": "El deseo de conocer nace de una razón completamente libre de los impulsos. Nietzsche piensa que el miedo y la necesidad de seguridad no influyen en él.",
+        "b": "Nietzsche se pregunta si buscamos conocer las cosas porque nos asusta lo desconocido. La alegría del conocimiento podría proceder de haber recuperado nuestra sensación de seguridad.",
+        "c": "El nihilismo pasivo se manifiesta cuando la pérdida de los valores provoca resignación. Quien lo experimenta carece de fuerzas para afrontar esa crisis y crear valores nuevos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "¡Error de los errores! Lo conocido es lo acostumbrado; y lo acostumbrado es lo más difícil de «reconocer», es decir, de verlo como problema, vale decir, como cosa ajena, lejana, «exterior a nosotros»…",
+      "fuente": "La gaya ciencia, § 355",
+      "opciones": {
+        "a": "Las cosas que conocemos desde hace mucho tiempo son las más fáciles de estudiar. Para Nietzsche, estar acostumbrados a ellas garantiza que podemos examinarlas sin prejuicios.",
+        "b": "Lo que nos resulta familiar es precisamente lo más difícil de examinar. La costumbre nos impide tomar distancia y descubrir que aquello que conocemos también plantea problemas.",
+        "c": "Nietzsche piensa que la ciencia avanza cuando aprendemos a observar mejor las cosas. Los instrumentos científicos pueden ampliar lo que somos capaces de percibir con los sentidos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "¿Me pregunta usted qué cosas son idiosincrasia en los filósofos? Por ejemplo, su falta de sentido histórico, su odio a la noción misma de devenir, su egipticismo. Los filósofos creen otorgar un honor a una cosa cuando la deshistorizan, sub specie aeterni [desde la perspectiva de lo eterno], -cuando hacen de ella una momia.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 1",
+      "opciones": {
+        "a": "Nietzsche cree que debemos negar el devenir para comprender las cosas. Considera que la filosofía a martillazos debe eliminar las creencias en el cambio y la historia.",
+        "b": "La filosofía a martillazos critica a los filósofos que rechazan el devenir. Al separar las cosas de su historia, estos las convierten en algo muerto, como una momia.",
+        "c": "La muerte de Dios expresa la pérdida de la fe en el Dios cristiano. Sus consecuencias afectan también a los valores morales que dependían de esa creencia."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Todo lo que los filósofos han venido manejando desde hace milenios fueron momias conceptuales; de sus manos no salió vivo nada real.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 1",
+      "opciones": {
+        "a": "La metafísica tradicional utiliza conceptos que conservan las características fundamentales de las cosas. Nietzsche cree que esos conceptos permiten comprender la realidad sin deformar la experiencia.",
+        "b": "Nietzsche llama momias conceptuales a los conceptos que han perdido su relación con la vida. La metafísica tradicional fija en sus conceptos una realidad que está cambiando.",
+        "c": "El nihilismo aparece cuando los valores superiores pierden su valor y dejan de orientar nuestra existencia. La pérdida de esas creencias puede provocar desorientación y falta de sentido."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La muerte, el cambio, la vejez, así como la procreación y el crecimiento son para ellos objeciones, -incluso refutaciones. Lo que es no deviene; lo que deviene no es… Ahora bien, todos ellos creen, incluso con desesperación, en lo que es.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 1",
+      "opciones": {
+        "a": "Nietzsche sostiene que el devenir demuestra que las cosas no son realmente verdaderas. Solo aquello que permanece eternamente puede ser considerado parte de la realidad auténtica.",
+        "b": "Los filósofos tradicionales oponen el ser al devenir y creen que lo real no cambia. Por eso ven el crecimiento y la muerte como pruebas contra la realidad sensible.",
+        "c": "El amor fati significa amar el destino y aceptar lo que nos sucede. Nietzsche propone afirmar nuestra vida sin desear que el pasado hubiera sido de otra manera."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Mas como no pueden apoderarse de ello, buscan razones de por qué se les retiene. “Tiene que haber una ilusión, un engaño en el hecho de que no percibamos lo que es: ¿dónde se esconde el engañador? – Lo tenemos, gritan dichosos, ¡es la sensibilidad! Estos sentidos, que también en otros aspectos son tan inmorales, nos engañan acerca del mundo verdadero. Moraleja.: deshacerse del engaño de los sentidos, del devenir, de la historia [Historie], de la mentira, -la historia no es más que fe en los sentidos, fe en la mentira.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 1",
+      "opciones": {
+        "a": "Nietzsche considera que debemos desconfiar de los sentidos para llegar al mundo verdadero. Cree que el devenir y la historia nos impiden conocer la realidad auténtica.",
+        "b": "Los filósofos culpan a los sentidos porque no encuentran el ser inmutable que buscan. Nietzsche critica que rechacen así el devenir, la historia y la experiencia.",
+        "c": "La transvaloración de los valores consiste en criticar y sustituir los valores heredados. Nietzsche propone crear otros que afirmen la vida en lugar de condenarla."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Mientras que el resto del pueblo de los filósofos rechazaba el testimonio de los sentidos porque éstos mostraban pluralidad y cambio, él rechazó su testimonio porque mostraban las cosas como si tuviesen duración y unidad. También Heráclito fue injusto con los sentidos.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 2",
+      "opciones": {
+        "a": "Nietzsche piensa que Heráclito y los demás filósofos rechazaban los sentidos por el mismo motivo. Todos ellos consideraban que la experiencia mostraba un mundo que cambiaba.",
+        "b": "Los filósofos rechazaban los sentidos porque mostraban cambios, mientras que Heráclito los rechazaba porque mostraban cosas duraderas. Nietzsche considera que también Heráclito se equivocaba al culparlos.",
+        "c": "Nietzsche piensa que la pérdida de la fe en Dios tiene consecuencias para la moral. Muchas normas europeas estaban apoyadas en creencias religiosas que pierden su fuerza."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Éstos no mienten ni del modo como creen los eleatas ni del modo como creía él, -no mienten de ninguna manera. Lo que nosotros hacemos de su testimonio, eso es lo que introduce la mentira, por ejemplo la mentira de la unidad, la mentira de la coseidad, de la substancia, de la duración… La “razón” es la causa de que nosotros falseemos el testimonio de los sentidos.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 2",
+      "opciones": {
+        "a": "Nietzsche piensa que la razón corrige los errores de los sentidos al descubrir la sustancia. El cambio que percibimos oculta una realidad que permanece siempre igual.",
+        "b": "Nietzsche no culpa a los sentidos de nuestros errores, sino a lo que hacemos con ellos. La razón introduce ideas como la unidad y la sustancia.",
+        "c": "Nietzsche explica la moral de esclavos a partir del resentimiento de quienes se sienten débiles. Estos consideran malas las cualidades que los nobles valoran y afirman en sí mismos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Mostrando el devenir, el perecer, el cambio, los sentidos no mienten… Pero Heráclito tendrá eternamente razón al decir que el ser es una ficción vacía. El mundo “aparente” es el único: el “mundo verdadero” no es más que un añadido mentiroso…",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 2",
+      "opciones": {
+        "a": "Nietzsche acepta el platonismo porque distingue un mundo sensible y otro verdadero. Los sentidos permiten conocer el primero y la razón nos permite descubrir el segundo.",
+        "b": "Nietzsche rechaza el platonismo: los sentidos muestran el devenir y no por eso nos engañan. El mundo sensible es el único y el supuesto mundo verdadero es inventado.",
+        "c": "Nietzsche llama espíritus libres a quienes se atreven a pensar sin aceptar las creencias tradicionales. La muerte de Dios les permite explorar caminos antes cerrados al pensamiento."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Hoy nosotros poseemos ciencia exactamente en la medida en que nos hemos decidido a aceptar el testimonio de los sentidos, -en que hemos aprendido a seguir aguzándolos, armándolos, pensándolos hasta el final.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 3",
+      "opciones": {
+        "a": "La ciencia progresa cuando abandona el uso de los sentidos y se apoya solamente en la razón. Observar la realidad nos aleja de un conocimiento científico seguro.",
+        "b": "La ciencia se desarrolla al aceptar lo que nos muestran los sentidos. También mejora cuando aprendemos a utilizar instrumentos y a perfeccionar nuestras capacidades de observación.",
+        "c": "Nietzsche cree que las personas han transmitido durante generaciones muchas creencias falsas. Algunas de ellas fueron útiles porque les ayudaron a sobrevivir y a tener descendencia."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El resto es un engendro y todavía-no-ciencia: quiero decir, metafísica, teología, psicología, teoría del conocimiento. O ciencia formal, teoría de los signos: como la lógica, y esa lógica aplicada, la matemática.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 3",
+      "opciones": {
+        "a": "Nietzsche considera que la metafísica y la teología son ciencias experimentales. Sus teorías sobre una realidad eterna tienen para él el mismo valor que las observaciones científicas.",
+        "b": "Nietzsche distingue la ciencia basada en los sentidos de disciplinas como la metafísica y la teología. La lógica y la matemática son, en cambio, ciencias formales de signos.",
+        "c": "El vitalismo de Nietzsche sitúa la vida en el centro de su filosofía. Critica los valores morales que debilitan los instintos y que nos llevan a despreciarla."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La otra idiosincrasia de los filósofos no es menos peligrosa: consiste en confundir lo último y lo primero. Ponen al comienzo, como comienzo, lo que viene al final -¡por desgracia!, ¡pues no debería siquiera venir!-, los “conceptos supremos”, es decir, los conceptos más generales, los más vacíos, el último humo de la realidad que se evapora.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 4",
+      "opciones": {
+        "a": "Nietzsche considera que los conceptos supremos de la metafísica deben ser el punto de partida. Cuanto más generales son, mejor nos permiten conocer la realidad concreta.",
+        "b": "Nietzsche critica que la metafísica parta de los conceptos supremos, los más generales. Esos conceptos aparecen al final de un proceso que los aleja de lo concreto.",
+        "c": "La genealogía de la moral estudia cómo surgieron las valoraciones de bueno y malo. Nietzsche investiga las formas de vida y los intereses que se expresan en ellas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Una vez más esto es sólo expresión de su modo de venerar: a lo superior no le es lícito provenir de lo inferior, no le es lícito provenir de nada… Moraleja: todo lo que es de primer rango tiene que ser causa sui [causa de sí mismo].",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 4",
+      "opciones": {
+        "a": "Nietzsche acepta que lo más valioso no puede surgir de algo inferior. Por eso considera que las realidades superiores deben ser eternas y causa sui, sin origen externo.",
+        "b": "Los filósofos creen que lo superior no puede proceder de algo inferior. Nietzsche critica que consideren los conceptos supremos como causa sui, es decir, causa de sí mismos.",
+        "c": "En la moral de señores, los nobles afirman su propia forma de vida. No necesitan comenzar condenando a otros para considerar buenas sus propias cualidades y acciones."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Con esto tienen los filósofos su estupendo concepto “Dios”… Lo último, lo más tenue, lo más vacío es puesto como lo primero, como causa en sí, como ens realissimum [ente realísimo]…",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 4",
+      "opciones": {
+        "a": "Nietzsche sostiene que Dios es la causa primera y el ser más perfecto. La metafísica acierta al explicar las cosas a partir de esa realidad superior.",
+        "b": "Nietzsche critica que la metafísica convierta su concepto más vacío en la realidad primera. El concepto de Dios es el resultado de ese modo de razonar.",
+        "c": "En las tres transformaciones del espíritu, el camello acepta la tradición y el león se rebela contra ella. El niño representa la capacidad de crear valores."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "En otro tiempo se tomaba la modificación, el cambio, el devenir en general como prueba de apariencia, como signo de que ahí tiene que haber algo que nos induce a error. Hoy, a la inversa, en la exacta medida en que el prejuicio de la razón nos fuerza a asignar unidad, identidad, duración, substancia, causa, coseidad, ser, nos vemos en cierto modo cogidos en el error, necesitados al error, aun cuando, basándonos en una verificación rigurosa, dentro de nosotros estemos muy seguros de que es ahí donde está el error.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 5",
+      "opciones": {
+        "a": "Nietzsche cree que el devenir demuestra que los sentidos nos engañan. Conceptos como unidad, identidad y sustancia nos permiten alcanzar una realidad más verdadera que la percibida.",
+        "b": "Antes se veía el devenir como prueba de que los sentidos engañaban. Nietzsche considera que el error está en imponer a lo cambiante conceptos como unidad o sustancia.",
+        "c": "Nietzsche distingue el nihilismo activo del pasivo por la fuerza con que se afronta la crisis. El primero destruye los valores caducos y el segundo expresa agotamiento y resignación."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Ese fetichismo ve en todas partes agentes y acciones: cree que la voluntad es la causa en general; cree en el “yo”, cree que el yo es un ser, que el yo es una substancia, y proyecta sobre todas las cosas la creencia en la substancia-yo- así es como crea el concepto “cosa”…",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 5",
+      "opciones": {
+        "a": "Nietzsche piensa que la gramática nos permite descubrir la estructura de la realidad. La existencia de un sujeto en cada oración demuestra que el yo es una sustancia.",
+        "b": "Nietzsche critica el fetichismo del lenguaje: creemos que detrás de cada acción hay un sujeto. Proyectamos nuestra idea de un yo permanente sobre todas las demás cosas.",
+        "c": "Lo apolíneo se relaciona con la forma, la medida y la individualidad. Lo dionisíaco expresa la fuerza desbordante de la vida y la disolución de los límites individuales."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La “razón” en el lenguaje: ¡oh, qué vieja hembra engañadora! Temo que no vamos a desembarazarnos de Dios porque continuamos creyendo en la gramática…",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 5",
+      "opciones": {
+        "a": "Nietzsche cree que la gramática no tiene nada que ver con la metafísica. Para abandonar la creencia en Dios basta con rechazar las doctrinas de las iglesias.",
+        "b": "Nietzsche relaciona la creencia en Dios con nuestra manera de pensar mediante el lenguaje. La gramática favorece ideas como el ser permanente que sostienen la antigua metafísica.",
+        "c": "Nietzsche investiga cómo el resentimiento interviene en la formación de la moral de esclavos. Los débiles invierten las valoraciones de los fuertes y llaman virtud a su propia debilidad."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Primera tesis. Las razones por las que “este” mundo ha sido calificado de aparente fundamentan, antes bien, su realidad, - otra especie distinta de realidad es absolutamente indemostrable.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 6",
+      "opciones": {
+        "a": "Nietzsche defiende el dualismo metafísico porque el cambio demuestra que este mundo es aparente. La razón permite demostrar la existencia de otra realidad que permanece siempre igual.",
+        "b": "Nietzsche rechaza el dualismo metafísico: las razones usadas para negar este mundo confirman su realidad. No podemos demostrar que exista otro tipo de realidad distinto de este.",
+        "c": "El superhombre representa la capacidad de crear valores tras superar la moral heredada. No necesita que una autoridad divina le dicte lo que debe considerar bueno o malo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Segunda tesis. Los signos distintivos que han sido asignados al “ser verdadero” de las cosas son los signos distintivos del no-ser, de la nada, -poniéndolo en contradicción con el mundo real es como se ha construido el “mundo verdadero”: un mundo aparente de hecho, en cuanto es meramente una ilusión óptico-moral.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 6",
+      "opciones": {
+        "a": "Nietzsche sostiene que el mundo verdadero posee características que demuestran su superioridad. El ser eterno e inmutable es para él más real que aquello que nos muestran los sentidos.",
+        "b": "Nietzsche afirma que las características del supuesto mundo verdadero son propias de la nada. Ese mundo se ha inventado atribuyéndole lo contrario de lo que encontramos en la realidad.",
+        "c": "Nietzsche presenta el eterno retorno como una prueba de nuestra actitud ante la existencia. Afirmar la vida exige aceptar también sus momentos difíciles, sin desear que fueran distintos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Tercera tesis. Inventar fábulas acerca de “otro” mundo distinto de éste no tiene sentido, presuponiendo que en nosotros no domine un instinto de calumnia, de empequeñecimiento, de recelo frente a la vida: en este último caso tomamos venganza de la vida con la fantasmagoría de “otra” vida distinta de ésta, “mejor” que ésta.",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 6",
+      "opciones": {
+        "a": "Nietzsche cree que imaginar otra vida mejor permite superar el resentimiento contra la vida. La esperanza en otro mundo demuestra nuestra aceptación de la realidad presente.",
+        "b": "Nietzsche critica la invención de otro mundo como expresión de resentimiento contra la vida. Quien la desprecia busca vengarse de ella imaginando una realidad diferente y superior.",
+        "c": "En la crítica del conocimiento, Nietzsche señala que ciertas creencias falsas ayudaron a conservar la vida. Su utilidad y su fuerza no demuestran que sean verdaderas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Cuarta tesis. Dividir el mundo en un mundo “verdadero” y en un mundo “aparente”, ya sea al modo del cristianismo, ya sea al modo de Kant (en última instancia, un cristiano alevoso), es únicamente una sugestión de la décadence, - un síntoma de vida descendente…",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 6",
+      "opciones": {
+        "a": "Nietzsche acepta el dualismo metafísico del cristianismo y de Kant como una verdad. Distinguir entre los dos mundos demuestra para él una actitud de afirmación de la vida.",
+        "b": "Nietzsche rechaza el dualismo metafísico del cristianismo y de Kant, que separa dos mundos. Considera esa división un signo de decadencia, porque supone despreciar la vida real.",
+        "c": "El perspectivismo rechaza la posibilidad de un conocimiento sin punto de vista. Nietzsche cree que nuestras condiciones de vida y nuestros impulsos influyen en la forma de interpretar la realidad."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El hecho de que el artista estime más la apariencia que la realidad no constituye una objeción contra esta tesis. Pues “la apariencia” significa aquí la realidad una vez más, sólo que seleccionada, reforzada, corregida… El artista trágico no es un pesimista, -dice precisamente sí incluso a todo lo problemático y terrible, es dionisíaco…",
+      "fuente": "Crepúsculo de los ídolos, «La razón en la filosofía», § 6",
+      "opciones": {
+        "a": "Nietzsche cree que el artista dionisíaco crea apariencias para escapar de la realidad. Al representar el sufrimiento, demuestra que la vida no merece ser aceptada ni afirmada.",
+        "b": "El artista modifica la realidad sin inventar un mundo superior. Nietzsche llama dionisíaco al artista trágico porque afirma la vida, incluso en sus aspectos dolorosos y terribles.",
+        "c": "La moral de esclavos nace del resentimiento contra los fuertes. Invierte los valores de la moral de señores y convierte en virtudes la humildad y la debilidad."
+      },
+      "respuesta": "b"
+    }
+  ]
+};
 
     let preguntas = data.preguntas;
     let preguntasElegidas = [];
@@ -426,21 +568,24 @@
     const startButton = document.getElementById('start-btn');
     const infoContainer = document.getElementById('info-container');
 
+    // Mostrar información inicial y habilitar el botón de inicio
     infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas. Podrás elegir cuántas usar.</p>`;
     startButton.style.display = 'block';
 
     startButton.addEventListener('click', function() {
       let numPreguntas = prompt(`El test tiene ${preguntas.length} preguntas. ¿Cuántas deseas jugar?`, preguntas.length);
-      numPreguntas = parseInt(numPreguntas);
-      if (isNaN(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
+      if (numPreguntas === null) return;
+      numPreguntas = Number(numPreguntas);
+      if (!Number.isInteger(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
         alert('Número no válido. Se jugarán todas las preguntas.');
         numPreguntas = preguntas.length;
       }
-
+      // Seleccionar preguntas aleatorias
       preguntasElegidas = shuffle([...preguntas]).slice(0, numPreguntas);
       preguntaActual = 0;
       correctas = 0;
       startButton.style.display = 'none';
+      // Ocultar los enlaces extra al comenzar el test
       document.getElementById('extra-links').style.display = 'none';
       infoContainer.innerHTML = '';
       mostrarPregunta();
@@ -449,21 +594,29 @@
     function mostrarPregunta() {
       if (preguntaActual < preguntasElegidas.length) {
         quizContainer.innerHTML = '';
+        quizContainer.classList.remove('finished');
+        // Actualizar el contador de preguntas
         document.getElementById('question-counter').textContent = `Pregunta ${preguntaActual + 1} de ${preguntasElegidas.length}`;
         quizContainer.style.display = 'block';
         nextButton.style.display = 'none';
 
         let pregunta = preguntasElegidas[preguntaActual];
         let preguntaTitulo = document.createElement('h2');
-        preguntaTitulo.textContent = pregunta.texto;
+        const fuente = document.createElement('p');
+        fuente.className = 'source';
+        fuente.textContent = pregunta.fuente;
+        quizContainer.appendChild(fuente);
+        preguntaTitulo.textContent = '«' + pregunta.texto + '»';
         quizContainer.appendChild(preguntaTitulo);
 
+        // Convertir las opciones en un array de objetos y mezclarlas con Fisher–Yates
         let opcionesArray = Object.entries(pregunta.opciones)
           .map(([key, texto]) => ({ key, texto }));
         opcionesArray = shuffle(opcionesArray);
 
         opcionesArray.forEach(opcionObj => {
-          let opcion = document.createElement('div');
+          let opcion = document.createElement('button');
+          opcion.type = 'button';
           opcion.classList.add('option');
           opcion.textContent = opcionObj.texto;
           opcion.dataset.valor = opcionObj.key;
@@ -473,15 +626,18 @@
           quizContainer.appendChild(opcion);
         });
       } else {
+        quizContainer.classList.add('finished');
+        document.getElementById('question-counter').textContent = '';
         quizContainer.innerHTML = `<h2>¡Test finalizado!</h2><p>Has acertado ${correctas} de ${preguntasElegidas.length} preguntas.</p>`;
         nextButton.style.display = 'none';
         restartButton.style.display = 'block';
       }
+      window.scrollTo(0, 0);
     }
 
     function validarRespuesta(elemento, respuestaCorrecta) {
       let opciones = document.querySelectorAll('.option');
-      opciones.forEach(op => op.style.pointerEvents = 'none');
+      opciones.forEach(op => op.disabled = true);
 
       if (elemento.dataset.valor === respuestaCorrecta) {
         elemento.classList.add('correct');
@@ -507,9 +663,12 @@
       infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas.</p>`;
       document.getElementById('question-counter').textContent = '';
       startButton.style.display = 'block';
+      // Volver a mostrar los enlaces extra al reiniciar
       document.getElementById('extra-links').style.display = 'block';
       quizContainer.innerHTML = '';
       quizContainer.style.display = 'none';
+      quizContainer.classList.remove('finished');
+      window.scrollTo(0, 0);
     });
   </script>
 </body>

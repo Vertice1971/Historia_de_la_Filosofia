@@ -3,121 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Textos de Descartes para la PAU. Andalucía 2026</title>
+  <title>Textos de Descartes para la PAU. Andalucía 2027</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
-      margin: 20px;
+      margin: 0;
+      padding: 18px 16px 32px;
       text-align: center;
-      background-color: #f5f8ff; /* Fondo azul pastel */
+      background-color: #f5f8ff;
+      color: #202936;
+      line-height: 1.5;
     }
-    .question-container {
-      display: none;
-      padding: 20px;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      max-width: 600px;
-      margin: 20px auto;
-      background: #ffffff;
-      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    }
-    .option {
-      display: block;
-      padding: 10px;
-      margin: 10px 0;
-      border: 2px solid #ddd;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: background 0.3s, transform 0.2s;
-    }
-    .option:hover {
-      background: #e0ebff;
-      transform: scale(1.05);
-    }
-    .correct {
-      background: #c8e6c9;
-      border-color: green;
-    }
-    .incorrect {
-      background: #ffcdd2;
-      border-color: red;
-    }
-    #start-btn, #restart-btn {
-      display: none;
-      margin-top: 20px;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-    }
-    #restart-btn {
-      background: #28a745;
-    }
-    /* Posiciona el botón "Siguiente" fijo a la derecha, en zona media/alta */
-    #next-btn {
-      position: fixed;
-      right: 20px;
-      top: 30%;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-      display: none;
-    }
-    /* Estilos para el contador de preguntas */
-    #question-counter {
-      position: fixed;
-      right: 20px;
-      top: 37%;
-      font-size: 1.2em;
-      font-weight: bold;
-      color: #333;
-    }
-    #info-container {
-      margin-top: 20px;
-      font-size: 1.2em;
-    }
-    /* Sección de enlaces extra para el alumnado */
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 1.25; margin: 16px 0 6px; }
+    .author { font-size: .78rem; color: #555; margin: 0 0 14px; }
     #extra-links {
       display: block;
-      margin-top: 20px;
-      font-size: 0.9em;
-      color: #444;
-      text-align: center;
+      font-size: .78rem;
+      color: #555;
+      line-height: 1.4;
+      padding: 5px 0 12px;
+      border-bottom: 1px solid #dce3ed;
     }
-    #extra-links a {
-      color: #007BFF;
-      text-decoration: none;
-      margin: 0 5px;
+    #extra-links p { margin: 0 0 2px; }
+    .manual-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+    #extra-links a { color: #145da0; text-decoration: underline; text-underline-offset: 2px; padding: 8px 0; }
+    #info-container { margin-top: 40px; font-size: 1.05rem; }
+    #info-container:empty { display: none; }
+    #info-container p { margin: 0 0 18px; }
+    .question-container {
+      display: none;
+      padding: 24px;
+      border: 1px solid #d5deeb;
+      border-radius: 12px;
+      max-width: 700px;
+      margin: 12px auto 0;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+      text-align: left;
+      overflow-wrap: break-word;
     }
-    #extra-links a:hover {
-      text-decoration: underline;
+    .question-container h2 { font-size: 1.13rem; line-height: 1.55; margin: 0 0 20px; font-weight: 600; }
+    .option {
+      display: block;
+      width: 100%;
+      padding: 14px 15px;
+      margin: 12px 0 0;
+      border: 2px solid #dbe1e9;
+      border-radius: 9px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .option:not(:disabled):hover { background: #eaf1ff; border-color: #8eacd5; }
+      #start-btn:hover, #next-btn:hover { background: #0756ac; }
+      #restart-btn:hover { background: #176631; }
+    }
+    .option:disabled { cursor: default; opacity: 1; }
+    .option.correct { background: #c8e6c9; border-color: #287c36; }
+    .option.incorrect { background: #ffcdd2; border-color: #b4232d; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #174b93; outline-offset: 3px; }
+    #start-btn, #restart-btn, #next-btn {
+      display: none;
+      margin: 18px auto 0;
+      padding: 13px 24px;
+      min-height: 48px;
+      background: #0867c6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #start-btn { width: min(100%, 300px); font-size: 1.15rem; min-height: 56px; }
+    #restart-btn { background: #237b3e; }
+    #next-btn, #restart-btn { width: min(100%, 700px); }
+    #question-counter { margin: 18px auto 0; font-size: .95rem; font-weight: 700; color: #43536b; }
+    #question-counter:empty { display: none; }
+    .question-container.finished { text-align: center; }
+    @media (max-width: 600px) {
+      body { padding: 10px 12px 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+      h1 { margin-top: 14px; }
+      #info-container { margin-top: 36px; }
+      .question-container { padding: 16px 12px; margin-top: 8px; }
+      .question-container h2 { font-size: 1.05rem; line-height: 1.5; margin-bottom: 16px; }
+      .option { padding: 12px; margin-top: 10px; font-size: 1rem; }
+      #next-btn, #restart-btn { width: 100%; margin-top: 12px; }
+      #question-counter { margin-top: 12px; }
     }
   </style>
 </head>
 <body>
-  <h1>Comprensión lectora: textos de Descartes para la PAU. Andalucía 2026.</h1>
-  <h2 style="font-size: 0.6em; color: #555;">Tomás Cuesta. IES Juan de la Cierva</h2>
+  <main>
+    <div id="extra-links">
+      <p>Manuales para el alumnado (Amazon)</p>
+      <div class="manual-links">
+        <a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank" rel="noopener noreferrer">Itinerario Ético-Político</a>
+        <a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank" rel="noopener noreferrer">Itinerario Ontológico-Epistemológico</a>
+      </div>
+    </div>
+    <h1>Comprensión lectora: textos de Descartes para la PAU. Andalucía 2027</h1>
+    <p class="author">Tomás Cuesta. IES Juan de la Cierva</p>
+    <div id="info-container"></div>
+    <button id="start-btn" type="button">Comenzar</button>
+    <div id="question-counter" aria-live="polite"></div>
+    <div id="quiz-container" class="question-container"></div>
+    <button id="next-btn" type="button">Siguiente</button>
+    <button id="restart-btn" type="button">Reiniciar</button>
+  </main>
 
-  <div id="info-container"></div>
-  <button id="start-btn">Comenzar</button>
-  
-  <!-- Sección de enlaces extra a Amazon -->
-  <div id="extra-links">
-    <p><strong>Manuales para el alumnado (Amazon)</strong></p>
-    <p><a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank">Itinerario Ético-Político</a></p>
-    <p><a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank">Itinerario Ontológico-Epistemológico</a></p>
-  </div>
-  
-  <div id="quiz-container" class="question-container"></div>
-  <button id="next-btn">Siguiente</button>
-  <div id="question-counter"></div>
-  <button id="restart-btn">Reiniciar</button>
-  
   <script>
     // Función para barajar un array usando el algoritmo de Fisher–Yates
     function shuffle(array) {
@@ -130,326 +131,370 @@
 
     // JSON integrado con todas las preguntas de Descartes
     const data = {
-      "preguntas": [
-              {
-          "texto": "“El primero consistía en no admitir cosa alguna como verdadera si no se la había conocido evidentemente como tal.”",
-          "opciones": {
-            "a": "Regla de la evidencia. No debemos aceptar como verdadero nada que no se presente con evidencia clara y distinta, pues la certeza es el criterio del conocimiento.",
-            "b": "Descartes sostiene que la verdad puede aceptarse siempre que haya consenso entre los sabios, incluso aunque no se posea una evidencia individual.",
-            "c": "Este pasaje refleja la importancia que Descartes otorga a las ideas adventicias, que provienen de los sentidos y permiten construir un conocimiento fiable."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“El segundo exigía que dividiese cada una de las dificultades a examinar en tantas parcelas como fuera posible y necesario para resolverlas más fácilmente.”",
-          "opciones": {
-            "a": "Descartes introduce aquí la duda metódica como instrumento para cuestionar todos los conocimientos adquiridos sin fundamento racional.",
-            "b": "Descartes establece la regla del análisis, que consiste en descomponer los problemas complejos en partes más simples para poder resolverlos con claridad.",
-            "c": "Descartes rechaza el uso de cualquier método racional y se apoya únicamente en la revelación divina como base del conocimiento filosófico."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "“El tercero requería conducir por orden mis reflexiones comenzando por los objetos más simples y más fácilmente cognoscibles, para ascender poco a poco hasta el conocimiento de los más complejos.”",
-          "opciones": {
-            "a": "Este fragmento expresa la tercera regla, que orienta el conocimiento desde lo simple y claro hacia lo complejo, siguiendo un movimiento ascendente de la razón.",
-            "b": "Descartes defiende que el conocimiento se obtiene a partir de la experiencia directa con los objetos complejos que la razón intenta comprender globalmente.",
-            "c": "Aquí Descartes se refiere a la moral provisional, que le permitió actuar mientras su razón buscaba verdades firmes en el terreno del conocimiento."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Según el último de estos preceptos debería realizar recuentos tan completos y revisiones tan amplias que pudiese estar seguro de no omitir nada.”",
-          "opciones": {
-            "a": "Esta es la regla de la evidencia, que exige solo aceptar como verdadero aquello que se presenta clara y distintamente ante la razón.",
-            "b": "Se trata de la regla de la enumeración, que implica revisar con cuidado todos los pasos del razonamiento para garantizar su corrección y evitar omisiones.",
-            "c": "Es un ejemplo de cómo Descartes aplicaba la duda metódica de forma radical a todos los conocimientos recibidos por tradición."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "“Pensaba que era preciso indagar otro método que, asimilando las ventajas de estos tres, estuviera exento de sus defectos.”",
-          "opciones": {
-            "a": "Descartes busca aquí un método racional y riguroso, capaz de mejorar los fallos o limitaciones de la tradición escolástica de la lógica y de las matemáticas.",
-            "b": "Descartes defiende que no hay necesidad de método si se posee un talento natural fuerte para la filosofía y la lógica.",
-            "c": "Este fragmento desarrolla su concepción dualista del ser humano como compuesto de res cogitans y res extensa."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Todas las cosas que pueden ser objeto del conocimiento de los hombres se entrelazan de igual forma.”",
-          "opciones": {
-            "a": "Descartes sostiene que el conocimiento está fragmentado y que cada disciplina tiene su propio método sin conexión entre ellas.",
-            "b": "Descartes afirma que todo el conocimento es universalmente accesible y deducible mediante la razón.",
-            "c": "Descartes insiste en que las cosas solo se conocen por intuición intelectual sin necesidad de método alguno."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "“Absteniéndose de admitir como verdadera alguna que no lo sea y guardando siempre el orden necesario para deducir unas de otras, no puede haber algunas tan alejadas de nuestro conocimiento que no podamos conocer.”",
-          "opciones": {
-            "a": "Descartes sostiene que, aplicando su método con rigor, la razón puede alcanzar el conocimiento de cualquier objeto, por complejo que sea.",
-            "b": "Descartes afirma que existen verdades que están más allá de toda comprensión humana y que, por tanto, deben aceptarse con fe.",
-            "c": "Este pasaje muestra cómo las pasiones del alma pueden interferir en el juicio y obstaculizar la deducción racional."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“He advertido hace ya algún tiempo que, desde mi más temprana edad, había admitido como verdaderas muchas opiniones falsas.”",
-          "opciones": {
-            "a": "Aquí Descartes reconoce la necesidad de revisar los prejuicios adquiridos desde la infancia, ya que pueden haber sido aceptados sin fundamento.",
-            "b": "Descartes afirma que solo debemos aceptar lo que aprendimos en la infancia, ya que ese conocimiento es natural y verdadero por costumbre.",
-            "c": "Este fragmento trata sobre la diferencia entre ideas facticias y adventicias, propias del sistema cartesiano de clasificación de ideas."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Me era preciso emprender seriamente, una vez en la vida, la tarea de deshacerme de todas las opiniones a las que hasta entonces había dado crédito, y empezar todo de nuevo desde los fundamentos.”",
-          "opciones": {
-            "a": "Descartes introduce aquí la duda metódica, como estrategia para eliminar los conocimientos dudosos y edificar un saber nuevo sobre principios firmes.",
-            "b": "Este fragmento justifica la existencia de un genio maligno que nos engaña y por eso no es posible confiar nunca en la razón humana.",
-            "c": "Este texto defiende que las ciencias deben partir de la experiencia sensible y no de principios racionales, lo cual rechaza Descartes."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Me bastará para rechazarlas todas con encontrar en cada una el más pequeño motivo de duda.”",
-          "opciones": {
-            "a": "Este pasaje define la actitud de duda hiperbólica y metódica de Descartes, que sirve como instrumento para alcanzar la certeza.",
-            "b": "Aquí Descartes defiende que las ideas innatas no pueden ponerse en duda porque son anteriores a toda experiencia sensible.",
-            "c": "Este fragmento establece que la certeza solo puede provenir de los sentidos, y que las ideas deben contrastarse con la experiencia empírica."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“La ruina de los cimientos lleva necesariamente consigo la de todo el edificio, me dirigiré en principio contra los fundamentos mismos en que se apoyaban todas mis opiniones antiguas.”",
-          "opciones": {
-            "a": "Descartes muestra aquí su intención de aplicar la duda metódica hasta los fundamentos del conocimiento, derribando todo lo dudoso para reconstruirlo sobre principios absolutamente ciertos.",
-            "b": "Descartes propone mantener los cimientos de la tradición filosófica y solo corregir los errores menores que afectan al edificio del saber.",
-            "c": "El fragmento trata sobre la unión sustancial entre el alma y el cuerpo, que constituye la base de su teoría del dualismo."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“He experimentado a veces que los sentidos me engañaban, y es prudente no fiarse nunca por entero de quienes nos han engañado una vez.”",
-          "opciones": {
-            "a": "Descartes aplica aquí el principio de la duda metódica, señalando que los sentidos, al haber engañado en ocasiones, no pueden ser fundamento seguro de certeza.",
-            "b": "Descartes defiende la experiencia sensible como fuente segura del conocimiento, ya que el error proviene solo de un mal uso de los sentidos.",
-            "c": "El texto expresa su teoría de las ideas innatas, que provienen directamente de la razón sin intervención de los sentidos."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“No hay indicios concluyentes ni señales que basten a distinguir con claridad el sueño de la vigilia.”",
-          "opciones": {
-            "a": "Descartes desarrolla la hipótesis del sueño para mostrar que los sentidos pueden engañar incluso cuando creemos estar despiertos, reforzando así la duda metódica.",
-            "b": "Descartes explica que el sueño y la vigilia son estados completamente distintos, pues en el primero no hay pensamiento racional.",
-            "c": "Aquí se alude al dualismo cartesiano, que diferencia entre sustancia pensante y sustancia extensa."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Supongamos ahora que estamos dormidos, y que todas estas particularidades no son sino mentirosas ilusiones.”",
-          "opciones": {
-            "a": "Descartes utiliza esta suposición para ampliar la duda metódica: incluso nuestras percepciones más vivas pueden ser ilusorias, como en los sueños.",
-            "b": "Este fragmento afirma que los sueños tienen el mismo valor cognitivo que las ideas claras y distintas.",
-            "c": "Aquí Descartes defiende la existencia del alma como sustancia separada del cuerpo."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Las cosas que nos representamos en sueños son como cuadros y pinturas que deben formarse a semejanza de algo real y verdadero.”",
-          "opciones": {
-            "a": "Descartes señala que incluso los sueños están compuestos por elementos simples tomados de una realidad verdadera, lo que sugiere que hay nociones básicas ciertas.",
-            "b": "Descartes sostiene que todo lo que aparece en los sueños carece de relación con la realidad objetiva y es completamente falso.",
-            "c": "El texto se refiere al criterio de evidencia, según el cual solo lo que se percibe con claridad y distinción puede considerarse real."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Hay cosas aún más simples y universales realmente existentes, por cuya mezcla se forman todas las imágenes de las cosas que residen en nuestro pensamiento.”",
-          "opciones": {
-            "a": "Descartes sugiere que las ideas simples y universales, como la extensión o la figura, son los elementos básicos del pensamiento y no dependen de la experiencia sensible.",
-            "b": "Aquí defiende que toda idea procede directamente de los sentidos y no existe ninguna forma universal previa.",
-            "c": "Este pasaje expone su argumento ontológico sobre la existencia de Dios como ser perfecto."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“La aritmética, la geometría y demás ciencias de este género contienen algo cierto e indudable, pues dos más tres serán siempre cinco y el cuadrado no tendrá más de cuatro lados.”",
-          "opciones": {
-            "a": "Descartes considera que las matemáticas son modelo de conocimiento cierto, porque se basan en la evidencia y no en los sentidos.",
-            "b": "Este fragmento sostiene que las ciencias empíricas son más seguras que las matemáticas por su relación con la experiencia.",
-            "c": "Aquí desarrolla su doctrina de las ideas adventicias, que provienen del mundo exterior."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“¿Quién me asegura que el tal Dios no haya procedido de manera que no exista figura, ni magnitud, ni lugar, pero a la vez de modo que yo tenga la impresión de que todo eso existe tal y como lo veo?”",
-          "opciones": {
-            "a": "Descartes plantea la hipótesis de un Dios engañador para llevar la duda hasta las verdades matemáticas, mostrando que aún estas podrían ser puestas en cuestión.",
-            "b": "Descartes afirma que Dios necesariamente engaña al hombre para mantener el orden del universo.",
-            "c": "Este texto expone la distinción entre la res cogitans y la res extensa, propia del dualismo cartesiano."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Podría ocurrir que Dios haya querido que me engañe cuantas veces sumo dos más tres, o cuando enumero los lados de un cuadrado.”",
-          "opciones": {
-            "a": "Descartes radicaliza su duda al extenderla incluso a las verdades matemáticas, introduciendo la posibilidad de un Dios que lo engañe.",
-            "b": "Descartes concluye que Dios efectivamente engaña al ser humano para poner a prueba su fe.",
-            "c": "Aquí se expone el paso del método inductivo al deductivo como base del pensamiento cartesiano."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Supondré que hay cierto genio maligno, no menos artero y engañador que poderoso, el cual ha usado de toda su industria para engañarme.”",
-          "opciones": {
-            "a": "El genio maligno es una hipótesis extrema de la duda metódica, que lleva al límite la posibilidad de error.",
-            "b": "Descartes afirma la existencia real del genio maligno como causa del mal en el mundo.",
-            "c": "Este fragmento explica la teoría de las ideas innatas, que son puestas en el alma por Dios."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Arquímedes, para trasladar la tierra de lugar, sólo pedía un punto de apoyo firme e inmóvil; así yo también tendré derecho a concebir grandes esperanzas, si hallo tan sólo una cosa que sea cierta e indubitable.”",
-          "opciones": {
-            "a": "Descartes compara su búsqueda de una verdad firme con el punto de apoyo de Arquímedes, que serviría de fundamento seguro para todo el conocimiento.",
-            "b": "Descartes sostiene que el conocimiento no necesita ningún punto de apoyo firme porque se basa en la experiencia inmediata.",
-            "c": "Aquí desarrolla la prueba de la existencia de Dios como ser infinito y causa de sí mismo."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Supongo que todo lo que veo es falso; estoy persuadido de que nada de cuanto mi mendaz memoria me representa ha existido jamás.”",
-          "opciones": {
-            "a": "Descartes aplica la duda hiperbólica a todo lo percibido y recordado, mostrando que nada puede considerarse indudable salvo el pensamiento mismo.",
-            "b": "El texto afirma que los sentidos son siempre fiables cuando se usan con atención y método.",
-            "c": "Aquí se trata del dualismo entre alma y cuerpo, propio del cartesianismo."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Si yo estoy persuadido de algo, o meramente si pienso algo, es porque yo soy.”",
-          "opciones": {
-            "a": "Este pasaje anticipa el cogito: la existencia del pensamiento implica necesariamente la existencia del sujeto pensante.",
-            "b": "Descartes niega la relación entre pensamiento y existencia, pues el pensar puede ser ilusorio.",
-            "c": "Aquí se define el principio de evidencia, según el cual todo conocimiento proviene de los sentidos."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Si me engaña, es que yo soy; y, engáñeme cuanto quiera, nunca podrá hacer que yo no sea nada, mientras yo esté pensando que soy algo.”",
-          "opciones": {
-            "a": "Descartes demuestra que incluso si un genio maligno intentara engañarlo, el hecho de pensar prueba necesariamente su existencia como res cogitans.",
-            "b": "El texto indica que el pensamiento puede existir sin sujeto pensante, lo que contradice la base del cogito.",
-            "c": "Aquí se trata de la unión sustancial del alma y el cuerpo, no del pensamiento puro."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Es preciso concluir y dar como cosa cierta que esta proposición: yo soy, yo existo, es necesariamente verdadera, cuantas veces la pronuncio o la concibo en mi espíritu.”",
-          "opciones": {
-            "a": "Este es el momento culminante del método: el cogito ergo sum, verdad indudable.",
-            "b": "Aquí Descartes establece que la existencia depende de la percepción sensible del propio cuerpo.",
-            "c": "El pasaje se refiere a la existencia de Dios como ser perfecto y necesario."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Examinaré de nuevo lo que yo creía ser, antes de incidir en estos pensamientos, y quitaré de mis antiguas opiniones todo lo que puede combatirse mediante las razones que acabo de alegar.”",
-          "opciones": {
-            "a": "Descartes revisa críticamente sus creencias anteriores para eliminar todo lo que no cumpla el criterio de evidencia.",
-            "b": "Aquí introduce su teoría de la sustancia extensa como principio del movimiento corporal.",
-            "c": "El texto defiende la importancia de la costumbre como base del conocimiento moral."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Entiendo por cuerpo todo aquello que puede estar delimitado por una figura, estar situado en un lugar y llenar un espacio.”",
-          "opciones": {
-            "a": "Descartes define la sustancia material o res extensa.",
-            "b": "Aquí define el alma como principio vital y causa del movimiento del cuerpo.",
-            "c": "El fragmento explica la relación entre voluntad y entendimiento en la moral provisional."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“No creía yo que fuera atribuible a la naturaleza corpórea la potencia de moverse, sentir y pensar.”",
-          "opciones": {
-            "a": "Descartes afirma la distinción entre alma y cuerpo.",
-            "b": "Sostiene que la materia es autosuficiente y que el pensamiento es una función corporal.",
-            "c": "Este texto introduce la prueba cosmológica de la existencia de Dios como causa primera."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Paso revista una y otra vez, en mi espíritu, a esas cosas, y no hallo ninguna de la que pueda decir que está en mí.”",
-          "opciones": {
-            "a": "El autor descarta toda cualidad corporal o sensible que no pertenezca esencialmente al yo pensante.",
-            "b": "Aquí rechaza la existencia del pensamiento como actividad real del alma.",
-            "c": "El fragmento trata sobre la prueba ontológica de la existencia de Dios basada en la idea de perfección."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“El pensamiento es un atributo que me pertenece, siendo el único que no puede separarse de mí: yo soy, yo existo, todo el tiempo que estoy pensando.”",
-          "opciones": {
-            "a": "Descartes identifica el pensamiento como esencia de la res cogitans.",
-            "b": "Descartes sostiene que el pensamiento es una función corporal que desaparece con la muerte.",
-            "c": "Este texto explica la moral provisional, basada en la obediencia a las leyes y costumbres del país."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“No admito ahora nada que no sea necesariamente verdadero: así, pues, hablando con precisión, no soy más que una cosa que piensa, es decir, un espíritu, un entendimiento o una razón.”",
-          "opciones": {
-            "a": "Descartes define aquí la naturaleza del yo como una realidad que existe solo por el hecho de pensar, independientemente del cuerpo.",
-            "b": "Descartes concluye que la realidad esencial del ser humano es la unión del alma con el cuerpo, sin que ninguna de las dos pueda pensarse por separado.",
-            "c": "Este pasaje introduce la prueba ontológica de la existencia de Dios, basada en la idea de perfección presente en la razón humana."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Soy, entonces, una cosa verdadera, y verdaderamente existente. Mas, ¿qué cosa? Ya lo he dicho: una cosa que piensa.”",
-          "opciones": {
-            "a": "Lo único que no puede ponerse en duda es que el sujeto que piensa existe como res cogitans.",
-            "b": "El texto desarrolla la teoría de las pasiones del alma como mediadoras entre la razón y los sentidos.",
-            "c": "Aquí Descartes sostiene que el conocimiento verdadero debe basarse exclusivamente en la experiencia empírica."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Una cosa que piensa es una cosa que duda, que entiende, que afirma, que niega, que quiere, que no quiere, que imagina también, y que siente.”",
-          "opciones": {
-            "a": "Descartes enumera aquí las operaciones del pensamiento para mostrar que todas forman parte del yo como sustancia pensante.",
-            "b": "Este fragmento afirma que el cuerpo humano es el verdadero sujeto de las funciones superiores como dudar o entender.",
-            "c": "Aquí se explica la unión sustancial entre alma y cuerpo, característica esencial de la antropología cartesiana."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Es de suyo tan evidente que soy yo quien duda, entiende y desea, que no hace falta añadir aquí nada para explicarlo.”",
-          "opciones": {
-            "a": "La conciencia inmediata de nuestras operaciones mentales basta para fundar la certeza del yo pensante.",
-            "b": "Aquí afirma que todas las ideas son adventicias, pues proceden de los objetos exteriores al sujeto.",
-            "c": "El texto introduce la noción de res extensa como principio explicativo de la percepción."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "“Es al menos muy cierto que me parece ver, oír, sentir calor, y eso es propiamente lo que en mí se llama sentir, y no es otra cosa que pensar.”",
-          "opciones": {
-            "a": "Descartes explica que incluso la sensación —aunque provenga de los sentidos— es una modalidad del pensamiento, y por tanto pertenece a la res cogitans.",
-            "b": "Aquí sostiene que las sensaciones no tienen valor cognitivo alguno, ya que proceden exclusivamente del cuerpo.",
-            "c": "Este pasaje demuestra que los sentidos pueden proporcionar conocimiento claro y distinto sobre la existencia del mundo exterior."
-          },
-          "respuesta": "a"
-        }
-     
-      ]
-    };
- 
+  "preguntas": [
+    {
+      "texto": "El primero consistía en no admitir cosa alguna como verdadera si no se la había conocido evidentemente como tal. Es decir, con todo cuidado debía evitar la precipitación y la prevención, admitiendo exclusivamente en mis juicios aquello que se presentara tan clara y distintamente a mi espíritu que no tuviera motivo alguno para ponerlo en duda.",
+      "opciones": {
+        "a": "La regla de la evidencia permite aceptar las ideas que parecen probables. No exige que se presenten con claridad y distinción ni que sean indudables.",
+        "b": "La regla de la evidencia exige aceptar solo lo que conocemos con claridad y distinción. Debemos evitar las prisas y los prejuicios al juzgar.",
+        "c": "La regla del análisis consiste en dividir un problema difícil en otros más sencillos. Así podemos examinar cada parte y resolver el problema con mayor facilidad."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El segundo exigía que dividiese cada una de las dificultades a examinar en tantas parcelas como fuera posible y necesario para resolverlas más fácilmente.",
+      "opciones": {
+        "a": "La regla del análisis exige estudiar el problema completo antes que sus partes. Solo después de comprender el conjunto podemos examinar bien sus partes más sencillas.",
+        "b": "La regla del análisis consiste en dividir cada problema en las partes que sean necesarias. De este modo, resulta más fácil estudiar y resolver cada dificultad.",
+        "c": "La regla de la síntesis nos pide avanzar de forma ordenada. Debemos empezar por los conocimientos más sencillos y llegar poco a poco a los más complejos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El tercero requería conducir por orden mis reflexiones comenzando por los objetos más simples y más fácilmente cognoscibles, para ascender poco a poco, gradualmente, hasta el conocimiento de los más complejos, suponiendo inclusive un orden entre aquellos que no se preceden naturalmente los unos a los otros.",
+      "opciones": {
+        "a": "La regla de la síntesis exige empezar por los problemas más difíciles. Solo cuando conocemos bien el conjunto podemos avanzar hacia los elementos más sencillos del problema.",
+        "b": "La regla de la síntesis exige empezar por lo más sencillo y avanzar hacia lo más complejo. Debemos establecer un orden entre los pasos del razonamiento.",
+        "c": "La regla de la enumeración exige revisar todos los pasos que hemos dado. También debemos comprobar que hemos tenido en cuenta todas las partes del problema."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Según el último de estos preceptos debería realizar recuentos tan completos y revisiones tan amplias que pudiese estar seguro de no omitir nada.",
+      "opciones": {
+        "a": "La regla de la enumeración exige comprobar que nuestras conclusiones coinciden con las opiniones de la mayoría. Esa coincidencia nos permite saber si hemos encontrado la verdad.",
+        "b": "La regla de la enumeración exige revisar todos los pasos del razonamiento. Así podemos comprobar que no hemos dejado sin examinar ninguna parte importante del problema.",
+        "c": "La regla de la evidencia nos pide aceptar solo aquello que se presenta con claridad y distinción. Debemos evitar que los prejuicios influyan en nuestras decisiones."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Todo esto fue la causa por la que pensaba que era preciso indagar otro método que, asimilando las ventajas de estos tres, estuviera exento de sus defectos.",
+      "opciones": {
+        "a": "La lógica tradicional ofrece un método suficiente para descubrir nuevas verdades. Descartes cree que podemos resolver todos los problemas del conocimiento utilizando sus reglas de razonamiento.",
+        "b": "Descartes busca un método que aproveche lo mejor de la lógica, el análisis geométrico y el álgebra. Quiere evitar los defectos de esos tres procedimientos.",
+        "c": "Descartes descubre que existe mientras piensa. Ni siquiera un engañador muy poderoso podría hacer que no existiera en el mismo momento en que está dudando."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Las largas cadenas de razones simples y fáciles, por medio de las cueles generalmente los geómetras llegan a alcanzar las demostraciones más difíciles, me habían proporcionado la ocasión de imaginar que todas las cosas que pueden ser objeto del conocimiento de los hombres se entrelazan de igual forma",
+      "opciones": {
+        "a": "La mathesis universalis solo sirve para resolver problemas matemáticos. Descartes considera que las demás ciencias necesitan métodos distintos, sin un orden común para alcanzar sus conocimientos.",
+        "b": "La mathesis universalis toma las matemáticas como modelo para todo el saber. Descartes cree que los conocimientos pueden enlazarse mediante razonamientos sencillos y ordenados.",
+        "c": "Los cuerpos tienen dimensiones y ocupan espacio. Descartes considera que su naturaleza no depende de los colores o de los olores que percibimos en ellos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "absteniéndose de admitir como verdadera alguna que no lo sea y guardando siempre el orden necesario para deducir unas de otras, no puede haber algunas tan alejadas de nuestro conocimiento que no podamos, finalmente, conocer ni tan ocultas que no podamos llegar a descubrir.",
+      "opciones": {
+        "a": "Para conocer cuestiones difíciles es necesario aceptar algunas ideas que todavía son dudosas. No podemos mantener la certeza en todos los pasos de un razonamiento largo.",
+        "b": "La deducción permite descubrir nuevas verdades a partir de otras seguras. Si seguimos el orden adecuado, podemos alcanzar conocimientos que al principio parecían difíciles o inaccesibles.",
+        "c": "Descartes sabe que está pensando aunque no pueda asegurar que tiene cuerpo. Para conocer su propia existencia no necesita comprobar lo que ocurre fuera de su mente."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "He advertido hace ya algún tiempo que, desde mi más temprana edad, había admitido como verdaderas muchas opiniones falsas, y que lo edificado después sobre cimientos tan poco sólidos tenía que ser por fuerza muy dudoso e incierto;",
+      "opciones": {
+        "a": "Las ideas que aprendemos durante la infancia son siempre verdaderas, porque las aceptamos de forma espontánea. Por eso sirven de base segura para todos nuestros conocimientos.",
+        "b": "Descartes reconoce que desde niño aceptó como verdaderas muchas ideas falsas. Si esas ideas sirven de base a otros conocimientos, estos tampoco pueden considerarse completamente seguros.",
+        "c": "Descartes considera que puede saber con certeza que está imaginando algo. Para tener esa seguridad no necesita demostrar que lo que imagina existe fuera de su mente."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "me era preciso emprender seriamente, una vez en la vida, la tarea de deshacerme de todas las opiniones a las que hasta entonces había dado crédito, y empezar todo de nuevo desde los fundamentos, si quería establecer algo firme y constante en las ciencias.",
+      "opciones": {
+        "a": "La duda metódica consiste en corregir solamente las ideas que sabemos que son falsas. Las demás creencias que hemos recibido pueden seguir siendo nuestra base.",
+        "b": "La duda metódica exige revisar las creencias aceptadas hasta entonces y empezar de nuevo. Su finalidad es encontrar una base segura para construir el conocimiento científico.",
+        "c": "La hipótesis del sueño nos hace dudar incluso de las experiencias más habituales. Muchas veces creemos estar viviendo situaciones reales y descubrimos al despertar que eran sueños."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Ahora bien, para cumplir tal designio, no me será necesario probar que son todas falsas, lo que acaso no conseguiría nunca; sino que, por cuanto la razón me persuade desde el principio para que no dé más crédito a las cosas no enteramente ciertas e indudables que a las manifiestamente falsas me bastará para rechazarlas todas con encontrar en cada una el más pequeño motivo de duda.",
+      "opciones": {
+        "a": "La duda metódica exige demostrar que una idea es falsa antes de rechazarla. Mientras no podamos hacerlo, debemos seguir aceptándola como una verdad en nuestra investigación.",
+        "b": "La duda metódica no exige demostrar que una creencia es falsa. Basta encontrar un pequeño motivo de duda para dejar de aceptarla como verdadera durante la investigación.",
+        "c": "La intuición permite captar directamente una verdad sin necesidad de demostrarla. Así descubre Descartes que él existe mientras piensa, incluso cuando duda de todo lo demás."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y para eso tampoco hará falta que examine todas y cada una en particular, pues sería un trabajo infinito; sino que, por cuanto la ruina de los cimientos lleva necesariamente consigo la de todo el edificio, me dirigiré en principio contra los fundamentos mismos en que se apoyaban todas mis opiniones antiguas.",
+      "opciones": {
+        "a": "Descartes debe revisar una por una todas sus antiguas opiniones, pero sin dudar de los principios en los que se apoyan. Esos principios ya son completamente seguros.",
+        "b": "No hace falta examinar todas las creencias por separado. Descartes pone en duda los principios en los que se apoyan, porque de ellos dependen las demás creencias.",
+        "c": "Descartes no considera que un cuerpo pueda pensar por ser material. Las propiedades que definen a los cuerpos son distintas de las actividades propias de la mente."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Todo lo que he admitido hasta el presente como más seguro y verdadero, lo he aprendido de los sentidos o por los sentidos; ahora bien, he experimentado a veces que tales sentidos me engañaban, y es prudente no fiarse nunca por entero de quienes nos han engañado una vez.",
+      "opciones": {
+        "a": "El racionalismo cartesiano considera que los sentidos son la base de todo conocimiento seguro. Cuando nos engañan, basta con observar de nuevo para alcanzar una certeza absoluta.",
+        "b": "El conocimiento sensible no es una base completamente segura. Descartes recuerda que los sentidos nos han engañado y considera prudente no confiar plenamente en ellos.",
+        "c": "Descartes supone que podría existir un genio maligno dispuesto a engañarlo en todo. Esta hipótesis le ayuda a mantener la duda durante su búsqueda de la verdad."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y fijándome en este pensamiento, veo de un modo tan manifiesto que no hay indicios concluyentes ni señales que basten a distinguir con claridad el sueño de la vigilia",
+      "opciones": {
+        "a": "La hipótesis del sueño se resuelve atendiendo a la claridad de las percepciones. Si vemos algo con suficiente nitidez, podemos saber con total seguridad que estamos despiertos.",
+        "b": "La hipótesis del sueño muestra que nuestras experiencias pueden ser engañosas. Descartes no encuentra ninguna señal completamente segura que permita distinguir el sueño de la vigilia.",
+        "c": "Las verdades matemáticas parecen resistir la hipótesis del sueño. Por ejemplo, la suma de dos y tres parece dar cinco tanto si dormimos como si estamos despiertos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Así, pues, supongamos ahora que estamos dormidos, y que todas estas particularidades, a saber: que abrimos los ojos, movemos la cabeza, alargamos las manos, no son sino mentirosas ilusiones; y pensemos que, acaso, ni nuestras manos ni todo nuestro cuerpo son tal y como los vemos.",
+      "opciones": {
+        "a": "La hipótesis del sueño demuestra que nuestro cuerpo y el mundo exterior no existen. Descartes ya puede afirmar con seguridad que todas las cosas materiales son ilusiones.",
+        "b": "La hipótesis del sueño permite dudar incluso de nuestro cuerpo. Si estamos soñando, las manos y los movimientos que creemos percibir podrían no ser como los vemos.",
+        "c": "El hecho de pensar permite saber con certeza que existimos. Ni siquiera un engañador muy poderoso podría lograr que no existiéramos mientras estamos realizando ese acto."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Con todo, hay que contestar al menos que las cosas que nos representamos en sueños son como cuadros y pinturas que deben formarse a semejanza de algo real y verdadero; de manera que por lo menos esas cosas generales —a saber: ojos, cabeza, manos, cuerpo entero— no son imaginarias, sino que en verdad existen.",
+      "opciones": {
+        "a": "La imaginación puede inventar en los sueños imágenes completamente nuevas sin utilizar nada conocido. Por eso ninguna de las partes de esas imágenes necesita tener un modelo real.",
+        "b": "Descartes compara los sueños con las pinturas. Piensa que, aunque una escena soñada sea falsa, las imágenes de las que está formada podrían proceder de elementos reales.",
+        "c": "Descartes decide no aceptar como verdadera ninguna creencia de la que pueda dudar. No necesita demostrar que todas esas creencias sean falsas para comenzar su investigación."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y por igual razón, aun pudiendo ser imaginarias esas cosas generales —a saber: ojos, cabeza, manos y otras semejantes— es preciso confesar, de todos modos, que hay cosas aún más simples y universales realmente existentes, por cuya mezcla, ni más ni menos que por la de algunos colores verdaderos, se forman todas las imágenes de las cosas que residen en nuestro pensamiento, ya sean verdaderas y reales, ya fingidas y fantásticas. De ese género es la naturaleza corpórea en general, y su extensión, así como la figura de las cosas extensas, su cantidad o magnitud, su número, y también el lugar en que están, el tiempo que mide su duración y otras por el estilo.",
+      "opciones": {
+        "a": "Según Descartes, las ideas de extensión, figura y número solo pueden conocerse mediante la observación. Es necesario comprobar antes que existen los objetos que poseen esas propiedades.",
+        "b": "Aunque las imágenes de cuerpos concretos sean falsas, Descartes cree por ahora que se forman con elementos más simples y generales, como la extensión, la figura o el número.",
+        "c": "Las ideas facticias son construcciones de nuestra imaginación. Podemos formar la imagen de una sirena combinando elementos conocidos sin que exista realmente un ser como ese."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por lo cual, acaso no sería mala conclusión si dijésemos que la física, la astronomía, la medicina y todas las demás ciencias que dependen de la consideración de cosas compuestas, son muy dudosas e inciertas; pero que la aritmética, la geometría y demás ciencias de este género, que no tratan sino de cosas muy simples y generales, sin ocuparse mucho de si tales cosas existen o no en la naturaleza, contienen algo cierto e indudable. Pues, duerma yo o esté despierto, dos más tres serán siempre cinco, y el cuadrado no tendrá más de cuatro lados; no pareciendo posible que verdades tan patentes puedan ser sospechosas de falsedad o incertidumbre alguna.",
+      "opciones": {
+        "a": "El racionalismo cartesiano exige comprobar las verdades matemáticas mediante los sentidos. Por eso, mientras no podamos saber si estamos despiertos, tampoco podremos confiar en las matemáticas.",
+        "b": "Las matemáticas parecen resistir la duda del sueño porque estudian elementos simples y generales. Sus verdades no dependen de que existan realmente los objetos concretos que imaginamos.",
+        "c": "Descartes considera que puede tener pensamientos sin saber todavía si tiene cuerpo. La certeza de estar pensando no exige que haya demostrado previamente la existencia del mundo físico."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "¿quién me asegura que el tal Dios no haya procedido de manera que no exista figura, ni magnitud, ni lugar, pero a la vez de modo que yo, no obstante, sí tenga la impresión de que todo eso existe tal y como lo veo?",
+      "opciones": {
+        "a": "La idea de extensión demuestra por sí sola que existen cuerpos fuera de nuestra mente. Descartes no necesita examinar si podría estar equivocado acerca de esa existencia.",
+        "b": "La hipótesis del Dios engañador permite dudar de que existan objetos materiales. Un ser todopoderoso podría hacernos creer que tienen figura y tamaño aunque no existieran.",
+        "c": "La hipótesis del sueño pone en duda nuestras percepciones porque, cuando soñamos, muchas veces creemos estar despiertos. No sabemos distinguir ambos estados con una seguridad absoluta."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "podría ocurrir que Dios haya querido que me engañe cuantas veces sumo dos más tres, o cuando enumero los lados de un cuadrado, o cuando juzgo de cosas aún más fáciles que ésas, si es que son siquiera imaginables.",
+      "opciones": {
+        "a": "La hipótesis del Dios engañador no afecta a las matemáticas porque estas no dependen de los sentidos. Sus verdades quedan fuera del alcance de cualquier posible engaño.",
+        "b": "La hipótesis del Dios engañador permite extender la duda a las matemáticas. Descartes considera que podría equivocarse incluso al realizar las operaciones que parecen más sencillas.",
+        "c": "La res extensa es la sustancia material en el sistema cartesiano. Su atributo fundamental es la extensión, es decir, aquello por lo que un cuerpo ocupa espacio."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Así pues, supondré que hay, no un verdadero Dios —que es fuente suprema de verdad— , sino cierto genio maligno, no menos artero y engañador que poderoso, el cual ha usado de toda su industria para engañarme",
+      "opciones": {
+        "a": "Descartes demuestra que existe un ser maligno que engaña constantemente a las personas. Por eso llega a la conclusión de que nunca podremos conocer nada con verdadera seguridad.",
+        "b": "Descartes imagina un genio maligno que intenta engañarlo en todo. No afirma que exista realmente, sino que utiliza esta hipótesis para llevar su duda hasta el extremo.",
+        "c": "Descartes sostiene que solo un Dios perfecto puede ser la causa de nuestra idea de un ser infinito. Este es su argumento causal de la perfección."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Arquímedes, para trasladar la tierra de lugar, sólo pedía un punto de apoyo firme e inmóvil; así yo también tendré derecho a concebir grandes esperanzas, si por ventura hallo tan sólo una cosa que sea cierta e indubitable.",
+      "opciones": {
+        "a": "La duda metódica no necesita terminar con el descubrimiento de una verdad absolutamente segura. Basta reunir suficientes creencias probables para construir un conocimiento completamente firme.",
+        "b": "La duda metódica busca una primera verdad absolutamente segura. Descartes espera que le sirva para reconstruir el conocimiento, como el punto de apoyo que necesitaba Arquímedes.",
+        "c": "La regla de la enumeración nos pide revisar todos los pasos del razonamiento. Debemos comprobar que no hemos olvidado ningún detalle importante al tratar de resolver un problema."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Así pues, supongo que todo lo que veo es falso; estoy persuadido de que nada de cuanto mi mendaz memoria me representa ha existido jamás; pienso que carezco de sentidos; creo que cuerpo, figura, extensión, movimiento, lugar, no son sino quimeras de mi espíritu.",
+      "opciones": {
+        "a": "Descartes demuestra que todos sus recuerdos y percepciones son falsos por naturaleza. Ya sabe con seguridad que no existe ninguna realidad material fuera de su propio pensamiento.",
+        "b": "Descartes supone que sus recuerdos y percepciones son falsos para seguir buscando una verdad segura. Todavía no ha demostrado que las cosas que percibe o recuerda sean falsas.",
+        "c": "La regla del análisis pide dividir las dificultades en partes más sencillas. Al estudiar cada parte por separado, podemos encontrar una solución al problema que tenemos delante."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues no: si yo estoy persuadido de algo, o meramente si pienso algo, es porque yo soy.",
+      "opciones": {
+        "a": "El cogito depende de que hayamos comprobado previamente la existencia de nuestro cuerpo. El pensamiento no basta para tener la certeza de que nosotros mismos existimos.",
+        "b": "El cogito expresa la primera certeza de Descartes: pienso, luego existo. Aunque lo que estoy pensando sea falso, no puedo dudar de mi existencia mientras pienso.",
+        "c": "Descartes llama res infinita a Dios, que es una sustancia perfecta y sin límites. Las demás sustancias dependen de él para existir y conservar su existencia."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero entonces no cabe duda de que, si me engaña, es que yo soy; y, engáñeme cuanto quiera, nunca podrá hacer que yo no sea nada, mientras yo esté pensando que soy algo.",
+      "opciones": {
+        "a": "El genio maligno podría hacer que Descartes se equivocara incluso acerca de su propia existencia. Si todo lo que piensa es falso, tampoco puede estar seguro de existir.",
+        "b": "El genio maligno no puede destruir la certeza del cogito. Para que alguien me engañe, tengo que existir, aunque todos los demás pensamientos que tenga sean falsos.",
+        "c": "La hipótesis del sueño nos permite dudar de nuestras experiencias corporales. Podemos creer que estamos realizando acciones con nuestro cuerpo cuando, en realidad, solo las estamos soñando."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "De manera que, tras pensarlo bien y examinarlo todo cuidadosamente, resulta que es preciso concluir y dar como cosa cierta que esta proposición: yo soy, yo existo, es necesariamente verdadera, cuantas veces la pronuncio o la concibo en mi espíritu.",
+      "opciones": {
+        "a": "El cogito es una conclusión que se obtiene mediante una deducción a partir de la existencia del mundo exterior. No puede conocerse de forma directa e inmediata.",
+        "b": "El cogito es una certeza inmediata: cada vez que pienso «yo existo», sé que es verdad. No necesito demostrar previamente la existencia de ninguna otra cosa.",
+        "c": "Según el argumento ontológico, la existencia necesaria pertenece a la naturaleza de Dios. Descartes considera que a un ser absolutamente perfecto no le puede faltar esa perfección."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por ello, examinaré de nuevo lo que yo creía ser, antes de incidir en estos pensamientos, y quitaré de mis antiguas opiniones todo lo que puede combatirse mediante las razones que acabo de alegar, de suerte que no quede más que lo enteramente indudable.",
+      "opciones": {
+        "a": "El cogito permite aceptar de nuevo todas las antiguas creencias sobre nosotros mismos. La certeza de existir garantiza que también sean verdaderas nuestras ideas sobre el cuerpo.",
+        "b": "Descartes ya sabe que existe, pero debe volver a examinar lo que creía ser. Así podrá dejar a un lado todo aquello que todavía pueda poner en duda.",
+        "c": "Las ideas adventicias parecen venir de fuera, las facticias son construidas por nosotros y las innatas pertenecen a nuestra propia razón. Descartes las distingue por su origen."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "entiendo por cuerpo todo aquello que puede estar delimitado por una figura, estar situado en un lugar y llenar un espacio, de suerte que todo otro cuerpo quede excluido;",
+      "opciones": {
+        "a": "La res extensa se caracteriza por su capacidad de pensar y sentir. Un cuerpo puede perder su figura y su extensión sin dejar de ser material.",
+        "b": "Descartes recuerda que entendía por cuerpo algo que tiene figura y ocupa espacio. Esas propiedades definen la res extensa, aunque todavía no sepa si tiene cuerpo.",
+        "c": "La regla del análisis permite dividir un problema complicado en partes más sencillas. El estudio de cada una de esas partes facilita la resolución del problema completo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "que puede moverse de distintos modos, no por sí mismo, sino por alguna otra cosa que lo toca y cuya impresión recibe; pues no creía yo que fuera atribuible a la naturaleza corpórea la potencia de moverse, sentir y pensar: al contrario, me asombraba al ver que tales facultades se hallaban en algunos cuerpos.",
+      "opciones": {
+        "a": "La res extensa posee por su propia naturaleza la capacidad de pensar. Descartes cree que basta con tener un cuerpo que ocupa espacio para sentir y razonar.",
+        "b": "Descartes recuerda que antes no pensaba que los cuerpos pudieran moverse por sí mismos, sentir o pensar. No consideraba esas capacidades propias de la naturaleza material.",
+        "c": "La hipótesis del sueño pone en duda la existencia de las cosas que percibimos. Mientras soñamos, podemos sentirnos tan seguros de nuestras percepciones como cuando estamos despiertos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "¿Acaso puedo estar seguro de poseer el más mínimo de esos atributos que acabo de referir a la naturaleza corpórea? Me paro a pensar en ello con atención, paso revista una y otra vez, en mi espíritu, a esas cosas, y no hallo ninguna de la que pueda decir que está en mí.",
+      "opciones": {
+        "a": "Descartes puede estar seguro de tener un cuerpo con figura y extensión porque es capaz de imaginárselo. La duda no afecta a la existencia de su propio cuerpo.",
+        "b": "Descartes todavía no puede estar seguro de poseer las propiedades de la res extensa. Examina lo que atribuía al cuerpo, pero nada de ello resulta indudable.",
+        "c": "La regla de la síntesis exige seguir un orden en el razonamiento. Debemos partir de lo que conocemos con más facilidad y avanzar hacia lo más difícil."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Un cuarto es pensar: y aquí sí hallo que el pensamiento es un atributo que me pertenece, siendo el único que no puede separarse de mí. Yo soy, yo existo; eso es cierto, pero ¿cuánto tiempo? Todo el tiempo que estoy pensando: pues quizá ocurriese que, si yo cesara de pensar, cesaría al mismo tiempo de existir.",
+      "opciones": {
+        "a": "La res cogitans se conoce primero como un cuerpo que ocupa espacio. La certeza de su existencia no depende de que esté realizando ningún acto de pensamiento.",
+        "b": "Descartes descubre que pensar es inseparable de la res cogitans. Está seguro de existir mientras piensa, pero todavía no sabe qué pasaría si dejara de hacerlo.",
+        "c": "Las ideas adventicias son las que parecen proceder de las cosas exteriores. Tener esas ideas en nuestra mente no garantiza que las cosas que representan existan realmente."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "No admito ahora nada que no sea necesariamente verdadero: así, pues, hablando con precisión, no soy más que una cosa que piensa, es decir, un espíritu, un entendimiento o una razón, términos cuyo significado me era antes desconocido.",
+      "opciones": {
+        "a": "Descartes descubre que la res cogitans es una cosa que piensa y ocupa espacio. Considera que la extensión es tan inseparable de ella como el pensamiento.",
+        "b": "Descartes solo acepta lo que sabe con certeza sobre sí mismo. Se reconoce como una sustancia pensante (res cogitans), sin atribuirse todavía las propiedades de un cuerpo material.",
+        "c": "Descartes sostiene que Dios no puede engañarnos porque es perfecto. Su existencia será la garantía de que las ideas claras y distintas que examinamos correctamente son verdaderas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Soy, entonces, una cosa verdadera, y verdaderamente existente. Mas, ¿qué cosa? Ya lo he dicho: una cosa que piensa.",
+      "opciones": {
+        "a": "Descartes descubre que todas las cosas en las que piensa existen realmente. Si su pensamiento es real, también deben serlo los objetos que percibe o que imagina.",
+        "b": "Descartes sabe con certeza que existe como res cogitans, es decir, como una cosa que piensa. Todavía no ha demostrado que exista algo material fuera de su mente.",
+        "c": "Las ideas innatas no proceden de los sentidos ni son inventadas por la imaginación. Descartes considera que la idea de Dios pertenece a este tipo de ideas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "¿Qué soy, entonces? Una cosa que piensa. Y ¿qué es una cosa que piensa? Es una cosa que duda, que entiende, que afirma, que niega, que quiere, que no quiere, que imagina también, y que siente.",
+      "opciones": {
+        "a": "La res cogitans solo tiene capacidad de razonar. Querer, imaginar y sentir son actividades propias del cuerpo y no forman parte de lo que hace la mente.",
+        "b": "La res cogitans no se limita a razonar. Dudar, entender, afirmar, negar, querer, imaginar y sentir son también formas de pensamiento, en cuanto son actos de conciencia.",
+        "c": "El argumento ontológico afirma que Dios existe necesariamente porque es un ser absolutamente perfecto. Si le faltara la existencia necesaria, no sería un ser que posee todas las perfecciones."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues es de suyo tan evidente que soy yo quien duda, entiende y desea, que no hace falta añadir aquí nada para explicarlo.",
+      "opciones": {
+        "a": "Para saber con seguridad que soy yo quien duda o desea, primero necesito comprobar que tengo un cuerpo. Sin esa comprobación no puedo estar seguro de mis pensamientos.",
+        "b": "Descartes sabe por intuición que es él quien duda, entiende y desea. No necesita aportar ninguna demostración para tener la certeza de que realiza esas actividades.",
+        "c": "La regla de la enumeración exige revisar con cuidado todos los pasos del razonamiento. Así podemos asegurarnos de que no hemos dejado fuera nada necesario para resolver el problema."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Se me dirá, empero, que esas apariencias son falsas, y que estoy durmiendo. Concedo que así sea: de todas formas, es al menos muy cierto que me parece ver, oír, sentir calor, y eso es propiamente lo que en mí se llama sentir, y, así precisamente considerado, no es otra cosa que «pensar».",
+      "opciones": {
+        "a": "Si me parece que veo algo o que siento calor, puedo estar seguro de que existe el objeto que provoca esa sensación. Así queda demostrada la realidad exterior.",
+        "b": "Aunque lo que percibo sea falso, es cierto que me parece verlo o sentirlo. En este sentido, sentir es una forma de pensar, una actividad de mi conciencia.",
+        "c": "El solipsismo es un problema que Descartes quiere superar. No pretende quedarse encerrado en la certeza de su propia existencia, sino conocer también otras realidades."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero habiéndolas examinado, me percaté de que en relación con la lógica, sus silogismos y la mayor parte de sus reglas sirven más para explicar a otro cuestiones ya conocidas o, también, como sucede con el arte de Lulio, para hablar sin juicio de aquellas que se ignoran que para llegar a conocerlas.",
+      "opciones": {
+        "a": "Descartes cree que los silogismos de la lógica tradicional son el mejor medio para descubrir nuevas verdades. Por eso considera innecesario buscar un nuevo método de conocimiento.",
+        "b": "Descartes considera que las reglas de la lógica sirven sobre todo para explicar lo que ya sabemos. No resultan tan útiles para descubrir cosas que todavía no conocemos.",
+        "c": "Descartes busca una primera verdad de la que no pueda dudar. Si la encuentra, tendrá una base segura desde la que podrá reconstruir el conocimiento."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y como la multiplicidad de leyes frecuentemente sirve para los vicios de tal forma que un Estado está mejor regido cuando no existen más que unas pocas leyes que son minuciosamente observadas, de la misma forma, en lugar del gran número de preceptos del cual está compuesta la lógica, estimé que tendría suficiente con los cuatro siguientes con tal de que tomase la firme y constante resolución de no incumplir ni una sola vez su observancia.",
+      "opciones": {
+        "a": "Cuantas más reglas tenga un método, mejor podremos utilizarlo para descubrir la verdad. Por eso Descartes decide conservar todas las reglas de la lógica que había estudiado antes.",
+        "b": "Descartes compara el método con las leyes de un Estado. Considera que es preferible tener unas pocas reglas y cumplirlas siempre que tener muchas y no respetarlas bien.",
+        "c": "Descartes considera que la idea de un ser perfecto no puede proceder de los sentidos. Tampoco cree que un ser limitado pueda haberla inventado por sí mismo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Permaneceré obstinadamente fijo en ese pensamiento, y, si, por dicho medio, no me es posible llegar al conocimiento de alguna verdad, al menos está en mi mano suspender el juicio. Por ello, tendré sumo cuidado en no dar crédito a ninguna falsedad, y dispondré tan bien mi espíritu contra las malas artes de ese gran engañador que, por muy poderoso y astuto que sea, nunca podrá imponer nada.",
+      "opciones": {
+        "a": "Si el genio maligno consigue introducir ideas falsas en la mente de Descartes, este no puede evitar creerlas. No tiene ninguna capacidad para decidir qué ideas acepta como verdaderas.",
+        "b": "Descartes practica la suspensión del juicio para evitar el error. Aunque todavía no encuentre una verdad segura, puede negarse a aceptar como ciertas las ideas dudosas.",
+        "c": "Durante el sueño podemos tener experiencias que parecen tan reales como las que vivimos despiertos. Por eso Descartes no puede confiar por completo en lo que percibe."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Ahora bien, ya sé con certeza que soy, pero aún no sé con claridad qué soy; de suerte que, en adelante, preciso del mayor cuidado para no confundir imprudentemente otra cosa conmigo, y así no enturbiar ese conocimiento, que sostengo ser más cierto y evidente que todos los que he tenido antes.",
+      "opciones": {
+        "a": "El cogito demuestra de inmediato que existen tanto el alma como el cuerpo. Descartes no necesita examinar nada más para conocer con seguridad su propia naturaleza.",
+        "b": "Descartes distingue entre saber que existe y saber qué es. Debe examinar con cuidado su propia naturaleza para no atribuirse características de las que todavía puede dudar.",
+        "c": "Descartes quiere superar el solipsismo mediante la demostración de la existencia de Dios. Busca así una garantía para poder reconstruir el conocimiento de otras realidades."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Y también es cierto que tengo la potestad de imaginar: pues aunque pueda ocurrir (como he supuesto más arriba) que las cosas que imagino no sean verdaderas, con todo, ese poder de imaginar no deja de estar realmente en mí, y forma parte de mi pensamiento.",
+      "opciones": {
+        "a": "Descartes solo puede estar seguro de que tiene capacidad para imaginar si demuestra antes que existen realmente las cosas que imagina. Si no existen, tampoco es real su imaginación.",
+        "b": "Aunque las cosas que imagino no existan realmente, es cierto que estoy imaginando. La capacidad de imaginar forma parte de mi pensamiento, con independencia de lo imaginado.",
+        "c": "El argumento ontológico sostiene que la existencia necesaria pertenece a la naturaleza de Dios. Según Descartes, un ser absolutamente perfecto no puede carecer de esa perfección."
+      },
+      "respuesta": "b"
+    }
+  ]
+};
+
     let preguntas = data.preguntas;
     let preguntasElegidas = [];
     let preguntaActual = 0;
@@ -461,12 +506,14 @@
     const startButton = document.getElementById('start-btn');
     const infoContainer = document.getElementById('info-container');
 
+    // Mostrar información inicial y habilitar el botón de inicio
     infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas. Podrás elegir cuántas usar.</p>`;
     startButton.style.display = 'block';
 
     startButton.addEventListener('click', function() {
       let numPreguntas = prompt(`El test tiene ${preguntas.length} preguntas. ¿Cuántas deseas jugar?`, preguntas.length);
-      numPreguntas = parseInt(numPreguntas);
+      if (numPreguntas === null) return;
+      numPreguntas = /^\d+$/.test(numPreguntas.trim()) ? Number(numPreguntas) : NaN;
       if (isNaN(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
         alert('Número no válido. Se jugarán todas las preguntas.');
         numPreguntas = preguntas.length;
@@ -485,6 +532,7 @@
     function mostrarPregunta() {
       if (preguntaActual < preguntasElegidas.length) {
         quizContainer.innerHTML = '';
+        quizContainer.classList.remove('finished');
         // Actualizar el contador de preguntas
         document.getElementById('question-counter').textContent = `Pregunta ${preguntaActual + 1} de ${preguntasElegidas.length}`;
         quizContainer.style.display = 'block';
@@ -495,13 +543,14 @@
         preguntaTitulo.textContent = pregunta.texto;
         quizContainer.appendChild(preguntaTitulo);
 
-        // Convertir el objeto de opciones en un array de objetos y mezclarlo con Fisher–Yates
+        // Convertir las opciones en un array de objetos y mezclarlas con Fisher–Yates
         let opcionesArray = Object.entries(pregunta.opciones)
           .map(([key, texto]) => ({ key, texto }));
         opcionesArray = shuffle(opcionesArray);
 
         opcionesArray.forEach(opcionObj => {
-          let opcion = document.createElement('div');
+          let opcion = document.createElement('button');
+          opcion.type = 'button';
           opcion.classList.add('option');
           opcion.textContent = opcionObj.texto;
           opcion.dataset.valor = opcionObj.key;
@@ -511,15 +560,18 @@
           quizContainer.appendChild(opcion);
         });
       } else {
+        quizContainer.classList.add('finished');
+        document.getElementById('question-counter').textContent = '';
         quizContainer.innerHTML = `<h2>¡Test finalizado!</h2><p>Has acertado ${correctas} de ${preguntasElegidas.length} preguntas.</p>`;
         nextButton.style.display = 'none';
         restartButton.style.display = 'block';
       }
+      window.scrollTo(0, 0);
     }
 
     function validarRespuesta(elemento, respuestaCorrecta) {
       let opciones = document.querySelectorAll('.option');
-      opciones.forEach(op => op.style.pointerEvents = 'none');
+      opciones.forEach(op => op.disabled = true);
 
       if (elemento.dataset.valor === respuestaCorrecta) {
         elemento.classList.add('correct');
@@ -549,6 +601,8 @@
       document.getElementById('extra-links').style.display = 'block';
       quizContainer.innerHTML = '';
       quizContainer.style.display = 'none';
+      quizContainer.classList.remove('finished');
+      window.scrollTo(0, 0);
     });
   </script>
 </body>

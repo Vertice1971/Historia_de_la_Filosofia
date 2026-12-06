@@ -3,125 +3,123 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Textos de Ortega para la PAU. Andalucía 2026</title>
+  <!-- tomcue@iesjuandelacierva.com -->
+  <title>Textos de Ortega y Gasset para la PAU. Andalucía 2027</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
-      margin: 20px;
+      margin: 0;
+      padding: 18px 16px 32px;
       text-align: center;
-      background-color: #f5f8ff; /* Fondo azul pastel */
+      background-color: #f5f8ff;
+      color: #202936;
+      line-height: 1.5;
     }
-    .question-container {
-      display: none;
-      padding: 20px;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      max-width: 600px;
-      margin: 20px auto;
-      background: #ffffff;
-      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    }
-    .option {
-      display: block;
-      padding: 10px;
-      margin: 10px 0;
-      border: 2px solid #ddd;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: background 0.3s, transform 0.2s;
-    }
-    .option:hover {
-      background: #e0ebff;
-      transform: scale(1.05);
-    }
-    .correct {
-      background: #c8e6c9;
-      border-color: green;
-    }
-    .incorrect {
-      background: #ffcdd2;
-      border-color: red;
-    }
-    #start-btn, #restart-btn {
-      display: none;
-      margin-top: 20px;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-    }
-    #restart-btn {
-      background: #28a745;
-    }
-    /* Posiciona el botón "Siguiente" fijo a la derecha, en zona media/alta */
-    #next-btn {
-      position: fixed;
-      right: 20px;
-      top: 30%;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-      display: none;
-    }
-    /* Estilos para el contador de preguntas */
-    #question-counter {
-      position: fixed;
-      right: 20px;
-      top: 37%;
-      font-size: 1.2em;
-      font-weight: bold;
-      color: #333;
-    }
-    #info-container {
-      margin-top: 20px;
-      font-size: 1.2em;
-    }
-    /* Estilos para los enlaces extra */
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 1.25; margin: 16px 0 6px; }
+    .author { font-size: .78rem; color: #555; margin: 0 0 14px; }
     #extra-links {
       display: block;
-      position: absolute;
-      bottom: 10%;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.9em;
-      color: #444;
-      text-align: center;
+      font-size: .78rem;
+      color: #555;
+      line-height: 1.4;
+      padding: 5px 0 12px;
+      border-bottom: 1px solid #dce3ed;
     }
-    #extra-links a {
-      color: #007BFF;
-      text-decoration: none;
+    #extra-links p { margin: 0 0 2px; }
+    .manual-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+    #extra-links a { color: #145da0; text-decoration: underline; text-underline-offset: 2px; padding: 8px 0; }
+    #info-container { margin-top: 40px; font-size: 1.05rem; }
+    #info-container:empty { display: none; }
+    #info-container p { margin: 0 0 18px; }
+    .question-container {
+      display: none;
+      padding: 24px;
+      border: 1px solid #d5deeb;
+      border-radius: 12px;
+      max-width: 700px;
+      margin: 12px auto 0;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+      text-align: left;
+      overflow-wrap: break-word;
     }
-    #extra-links a:hover {
-      text-decoration: underline;
+    .question-container h2 { font-size: 1.13rem; line-height: 1.55; margin: 0 0 20px; font-weight: 600; }
+    .option {
+      display: block;
+      width: 100%;
+      padding: 14px 15px;
+      margin: 12px 0 0;
+      border: 2px solid #dbe1e9;
+      border-radius: 9px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .option:not(:disabled):hover { background: #eaf1ff; border-color: #8eacd5; }
+      #start-btn:hover, #next-btn:hover { background: #0756ac; }
+      #restart-btn:hover { background: #176631; }
+    }
+    .option:disabled { cursor: default; opacity: 1; }
+    .option.correct { background: #c8e6c9; border-color: #287c36; }
+    .option.incorrect { background: #ffcdd2; border-color: #b4232d; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #174b93; outline-offset: 3px; }
+    #start-btn, #restart-btn, #next-btn {
+      display: none;
+      margin: 18px auto 0;
+      padding: 13px 24px;
+      min-height: 48px;
+      background: #0867c6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #start-btn { width: min(100%, 300px); font-size: 1.15rem; min-height: 56px; }
+    #restart-btn { background: #237b3e; }
+    #next-btn, #restart-btn { width: min(100%, 700px); }
+    #question-counter { margin: 18px auto 0; font-size: .95rem; font-weight: 700; color: #43536b; }
+    #question-counter:empty { display: none; }
+    .question-container.finished { text-align: center; }
+    @media (max-width: 600px) {
+      body { padding: 10px 12px 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+      h1 { margin-top: 14px; }
+      #info-container { margin-top: 36px; }
+      .question-container { padding: 16px 12px; margin-top: 8px; }
+      .question-container h2 { font-size: 1.05rem; line-height: 1.5; margin-bottom: 16px; }
+      .option { padding: 12px; margin-top: 10px; font-size: 1rem; }
+      #next-btn, #restart-btn { width: 100%; margin-top: 12px; }
+      #question-counter { margin-top: 12px; }
     }
   </style>
 </head>
 <body>
-  <h1>Comprensión lectora: textos de Ortega para la PAU. Andalucía 2026</h1>
-  <h2 style="font-size: 0.6em; color: #555;">Tomás Cuesta. IES Juan de la Cierva</h2>
-  
-  <div id="info-container"></div>
-  
-  <button id="start-btn">Comenzar</button>
-  
-  <!-- Contenedor de enlaces extra para la pantalla inicial -->
-  <div id="extra-links">
-    <p><strong>Manuales para el alumnado (Amazon)</strong></p>
-    <p><a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank">Itinerario Ético-Político</a></p>
-    <p><a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank">Itinerario Ontológico-Epistemológico</a></p>
-  </div>
-  
-  <div id="quiz-container" class="question-container"></div>
-  <button id="next-btn">Siguiente</button>
-  <!-- Contenedor para el contador de preguntas -->
-  <div id="question-counter"></div>
-  <button id="restart-btn">Reiniciar</button>
-  
+  <main>
+    <div id="extra-links">
+      <p>Manuales para el alumnado (Amazon)</p>
+      <div class="manual-links">
+        <a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank" rel="noopener noreferrer">Itinerario Ético-Político</a>
+        <a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank" rel="noopener noreferrer">Itinerario Ontológico-Epistemológico</a>
+      </div>
+    </div>
+    <h1>Comprensión lectora: textos de Ortega y Gasset para la PAU. Andalucía 2027</h1>
+    <p class="author">Tomás Cuesta. IES Juan de la Cierva</p>
+    <div id="info-container"></div>
+    <button id="start-btn" type="button">Comenzar</button>
+    <div id="question-counter" aria-live="polite"></div>
+    <div id="quiz-container" class="question-container"></div>
+    <button id="next-btn" type="button">Siguiente</button>
+    <button id="restart-btn" type="button">Reiniciar</button>
+  </main>
+
   <script>
     // Función para barajar un array usando el algoritmo de Fisher–Yates
     function shuffle(array) {
@@ -132,281 +130,389 @@
       return array;
     }
 
-    // Nuevo JSON con todas las preguntas de Ortega
+    // JSON integrado con todas las preguntas de Ortega y Gasset
     const data = {
-      "preguntas": [
-        {
-          "texto": "Late bajo todo lo dicho la suposición de que existe una íntima afinidad entre los sistemas científicos y las generaciones o épocas. ¿Quiere esto decir que la ciencia, y especialmente la filosofía, sea un conjunto de convicciones que sólo valen como verdad para un determinado tiempo? Si aceptamos de esta suerte el carácter transitorio de toda verdad, quedaremos enrolados en las huestes de la doctrina «relativista», que es una de las más típicas emanaciones del siglo XIX. Mientras hablamos de escapar a esta época, no haríamos sino reincidir en ella.",
-          "opciones": {
-            "a": "La filosofía cambia con cada época porque está ligada a la cultura, y eso demuestra que nunca puede haber una verdad objetiva universal.",
-            "b": "Si asumimos que la verdad cambia con el tiempo, caemos en el relativismo, una doctrina que Ortega critica por ser un producto típico del siglo XIX, del que no podemos salir si pensamos como él.",
-            "c": "Para Ortega, cada generación tiene su propia verdad, que responde a sus necesidades, pero eso no significa que no haya un fondo común racional entre todas ellas."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La verdad, el reflejar adecuadamente lo que las cosas son, se obliga a ser una e invariable. Más la vida humana, en su multiforme desarrollo, es decir, en la historia, ha cambiado constantemente de opinión, consagrando como «verdad» la que adoptaba en cada caso. ¿Cómo compaginar lo uno con lo otro? ¿Cómo avecindar la verdad, que es una e invariable, dentro de la vitalidad humana, que es, por esencia, mudadiza y varía de individuo a individuo, de raza a raza, de edad a edad?",
-          "opciones": {
-            "a": "La historia demuestra que no existe ninguna verdad firme, ya que todo cambia constantemente, y Ortega acepta que no se puede hablar de una verdad única.",
-            "b": "Ortega plantea el problema de cómo hacer compatible una verdad única con la diversidad histórica y vital del ser humano, que consagra diferentes verdades en cada época.",
-            "c": "Para Ortega, la verdad depende completamente del punto de vista individual, por eso no se puede hablar de historia de la verdad, sino solo de opiniones personales."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "En primer lugar, si no existe la verdad, no puede el relativismo tomarse a sí mismo en serio. En segundo lugar, la fe en la verdad es un hecho radical de la vida humana: si la amputamos queda ésta convertida en algo ilusorio y absurdo. La amputación misma que ejecutamos carecerá de sentido y valor. El relativismo es, a la postre, escepticismo.",
-          "opciones": {
-            "a": "Ortega defiende que, aunque el relativismo sea contradictorio, es útil porque respeta la pluralidad de puntos de vista y permite una vida más libre.",
-            "b": "Ortega afirma que el relativismo es incoherente, porque al negar la verdad niega también la posibilidad de afirmarse a sí mismo; además, sin una mínima fe en la verdad, la vida se vuelve absurda.",
-            "c": "Ortega defiende una forma matizada de relativismo, pues cree que toda verdad es válida solo dentro del marco de la experiencia personal de cada uno."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Siendo la verdad una, absoluta e invariable, no puede ser atribuida a nuestras personas individuales, corruptibles y mudadizas. Habrá que suponer, más allá de las diferencias que entre los hombres existen, una especie de sujeto abstracto, común al europeo y al chino, al contemporáneo de Pericles y al caballero de Luis XIV.",
-          "opciones": {
-            "a": "Ortega critica a Descartes porque había negado la existencia de un sujeto racional común; Descartes prefería basar la verdad en la experiencia concreta de cada individuo.",
-            "b": "Ortega expone la lógica del racionalismo moderno, que para mantener la verdad como algo absoluto necesita postular un sujeto abstracto, igual para todos los tiempos y culturas.",
-            "c": "Ortega sostiene que la experiencia de cada generación construye su propia verdad, sin necesidad de apelar a un sujeto universal."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Pero no se comprende por qué la razón no ha descubierto, desde luego, el universo de las verdades. ¿Cómo es que tarda tanto? ¿Cómo permite que la humanidad se entretenga milenariamente en sestear abrazada a los más varios errores? ¿Cómo explicar la muchedumbre de opiniones y de gustos que, según las edades, las razas, los individuos, han dominado la historia?",
-          "opciones": {
-            "a": "Ortega defiende que la razón no ha podido descubrir la verdad porque está limitada por la biología y la psicología del ser humano.",
-            "b": "Ortega critica al racionalismo por ignorar que la historia está llena de errores, y se pregunta irónicamente por qué, si la razón es infalible, ha tardado tanto en descubrir la verdad.",
-            "c": "Ortega considera que la historia revela que las distintas culturas han accedido a verdades complementarias, lo que prueba que no existe una única forma de racionalidad."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Desde el punto de vista del racionalismo, la historia, con sus incesantes peripecias, carece de sentido, y es propiamente la historia de los estorbos puestos a la razón para manifestarse. El racionalismo es antihistórico.",
-          "opciones": {
-            "a": "Ortega defiende la postura racionalista porque considera que la historia es solo una sucesión de errores humanos que impiden alcanzar la verdad.",
-            "b": "Ortega considera que la verdad del racionalismo es atemporal, mientras que la historia de la humanidad no es más que una acumulación de obstáculos para que la razón encuentre esa verdad única y eterna.",
-            "c": "Ortega considera que la historia revela la evolución progresiva de la razón vital, que se adapta a las distintas circunstancias de cada época."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "De suerte que el error es un pecado de la voluntad, no un azar, y aun tal vez un sino de la inteligencia. Si no fuera por los pecados de la voluntad, ya el primer hombre habría descubierto todas las verdades que le son asequibles.",
-          "opciones": {
-            "a": "Ortega defiende que el error es un fallo inevitable del entendimiento humano, que está condenado a equivocarse por su debilidad natural.",
-            "b": "Ortega expone críticamente la tesis racionalista según la cual el error no se debe a los límites del entendimiento, sino a un mal uso de la voluntad, que escoge lo falso pudiendo haber elegido lo verdadero.",
-            "c": "Ortega cree que cada época tiene su propio horizonte de verdad, por eso no tiene sentido hablar de un error universal que hubiera podido evitarse desde el origen."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Contraponer la cultura a la vida y reclamar para ésta la plenitud de sus derechos frente a aquélla no es hacer profesión de fe anticultural. Si se interpreta así lo dicho anteriormente, se practica una perfecta tergiversación. Quedan intactos los valores de la cultura; únicamente se niega su exclusivismo.",
-          "opciones": {
-            "a": "Ortega defiende la necesidad de rechazar la cultura porque impide el desarrollo pleno de la vida individual y auténtica.",
-            "b": "Ortega aclara que al criticar el exclusivismo cultural no está negando el valor de la cultura, sino que exige que se reconozca también el derecho de la vida concreta a expresarse plenamente.",
-            "c": "Ortega sostiene que la cultura debe someterse siempre a los dictados de la razón vital, por lo que pierde su valor cuando entra en conflicto con las creencias espontáneas del individuo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La tradición moderna nos ofrece dos maneras opuestas de hacer frente a la antinomia entre vida y cultura. Una de ellas, el racionalismo, para salvar la cultura niega todo sentido a la vida. La otra, el relativismo, ensaya la operación inversa: desvanece el valor objetivo de la cultura para dejar paso a la vida. Ambas soluciones, que a las generaciones anteriores parecían suficientes, no encuentran eco en nuestra sensibilidad.",
-          "opciones": {
-            "a": "Ortega valora el relativismo moderno porque permite devolver el protagonismo a la vida, superando así el intelectualismo excesivo de épocas anteriores.",
-            "b": "Ortega critica tanto al racionalismo como al relativismo, porque ambos extremos sacrifican uno de los términos: o la vida o la cultura; por eso ya no satisfacen la sensibilidad de su tiempo.",
-            "c": "Ortega defiende que la vida y la cultura son términos incompatibles, y por eso es preferible una vida auténtica aunque implique renunciar a valores culturales establecidos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "El conocimiento es la adquisición de verdades, y en las verdades se nos manifiesta el universo trascendente (transubjetivo) de la realidad. Las verdades son eternas, únicas e invariables. ¿Cómo es posible su insaculación dentro del sujeto?",
-          "opciones": {
-            "a": "Ortega afirma que el conocimiento no puede ofrecernos acceso a verdades objetivas, ya que toda verdad depende del punto de vista subjetivo del individuo.",
-            "b": "Ortega plantea un problema central de la filosofía moderna: si las verdades son objetivas y eternas, ¿cómo pueden quedar contenidas en un sujeto individual y cambiante?",
-            "c": "Ortega sostiene que el conocimiento verdadero es siempre relativo a la época y cultura del sujeto, por lo que no cabe hablar de un universo transubjetivo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La respuesta del Racionalismo es taxativa: sólo es posible el conocimiento si la realidad puede penetrar en él sin la menor deformación.",
-          "opciones": {
-            "a": "Ortega comparte la visión racionalista de que el conocimiento verdadero debe reflejar la realidad tal como es, sin mediaciones subjetivas.",
-            "b": "Ortega expone la exigencia del racionalismo: que el conocimiento sea un espejo exacto de la realidad, sin que el sujeto introduzca distorsión alguna.",
-            "c": "Ortega afirma que la realidad siempre se deforma al entrar en contacto con el sujeto, por lo que no es posible ningún tipo de conocimiento verdadero."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La respuesta del relativismo no es menos taxativa. El conocimiento es imposible; no hay una realidad trascendente, porque todo sujeto real es un recinto peculiarmente modelado. Al entrar en él la realidad se deformaría, y esta deformación individual sería lo que cada ser tomase por la pretendida realidad.",
-          "opciones": {
-            "a": "Ortega defiende la postura relativista según la cual la realidad es inalcanzable, ya que cada sujeto la deforma inevitablemente según su perspectiva.",
-            "b": "Ortega expone críticamente la tesis del relativismo: como cada sujeto tiene una estructura distinta, cualquier conocimiento sería solo una deformación subjetiva de la realidad.",
-            "c": "Ortega propone que la realidad solo puede conocerse si se adapta al modo de ser del sujeto, lo que convierte toda verdad en una construcción cultural."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "El sujeto, ni es un medio transparente, un «yo puro» idéntico e invariable, ni su recepción de la realidad produce en ésta deformaciones. Los hechos imponen una tercera opinión, síntesis ejemplar de ambas. Cuando se interpone un cedazo o retícula en una corriente, deja pasar unas cosas y detiene otras; se dirá que las selecciona, pero no que las deforma. Esta es la función del sujeto.",
-          "opciones": {
-            "a": "Ortega sostiene que el sujeto es como un filtro activo que selecciona la realidad sin distorsionarla, integrando así elementos del racionalismo y del relativismo en una nueva propuesta.",
-            "b": "Ortega cree que el sujeto, al no ser un medio transparente, impide cualquier acceso a la realidad, por lo que la única opción es asumir el escepticismo.",
-            "c": "Ortega retoma la idea cartesiana del “yo puro” para afirmar que el sujeto es un medio neutral que capta íntegramente la realidad tal como es."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "La estructura psíquica de cada individuo viene a ser un órgano perceptor, dotado de una forma determinada que permite la comprensión de ciertas verdades y está condenado a inexorable ceguera para otras. Así mismo, para cada pueblo y cada época tienen su alma típica, es decir, una retícula con mallas de amplitud y perfil definidos.",
-          "opciones": {
-            "a": "Ortega defiende que cada sujeto tiene una estructura psicológica distinta que deforma la realidad, por lo que nunca es posible acceder a la verdad.",
-            "b": "Ortega sostiene que cada individuo, pueblo o época tiene una forma particular de percibir la realidad, lo que le permite acceder a ciertas verdades, pero también le impide alcanzar otras.",
-            "c": "Ortega afirma que la verdad solo puede alcanzarse cuando el sujeto supera su perspectiva individual y se sitúa en una posición racional universal."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Esto supondría que hay un tercer paisaje auténtico, el cual no se halla sometido a las mismas condiciones que los otros dos. Ahora bien, ese paisaje arquetipo no existe ni puede existir. La realidad cósmica es tal, que sólo puede ser vista bajo una determinada perspectiva. La perspectiva es uno de los componentes de la realidad. Lejos de ser su deformación, es su organización.",
-          "opciones": {
-            "a": "Ortega sostiene que existe una única realidad objetiva que se revela por encima de cualquier perspectiva individual o cultural.",
-            "b": "Ortega niega que exista una perspectiva universal y auténtica desde la cual ver toda la realidad, y sostiene que toda visión del mundo es parcial, pero necesaria, porque la perspectiva forma parte constitutiva de la propia realidad.",
-            "c": "Ortega considera que todas las perspectivas son falsas y engañosas, ya que nos impiden conocer cómo es verdaderamente la realidad."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La individualidad de cada sujeto era el indominable estorbo que la tradición intelectual de los últimos tiempos encontraba para que el conocimiento pudiese justificar su pretensión de conseguir la verdad. Dos sujetos diferentes -se pensaba- llegarán a verdades divergentes. Ahora vemos que la divergencia entre los mundos de dos sujetos no implica la falsedad de uno de ellos.",
-          "opciones": {
-            "a": "Ortega sostiene que si dos personas llegan a verdades diferentes, necesariamente una de ellas está equivocada, porque la verdad es única y objetiva.",
-            "b": "Ortega critica la tradición intelectual moderna que veía en la diversidad de sujetos un obstáculo para alcanzar la verdad, y propone que distintas perspectivas pueden ser verdaderas sin excluirse mutuamente.",
-            "c": "Ortega defiende que, al ser cada sujeto irrepetible, es imposible compartir verdades comunes, y cada uno debe encerrarse en su propia visión del mundo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Cada individuo, persona, pueblo, época es un órgano insustituible para la conquista de la verdad. He aquí cómo ésta, que por sí misma es ajena a las variaciones históricas, adquiere una dimensión vital.",
-          "opciones": {
-            "a": "Ortega afirma que la verdad cambia constantemente con cada individuo, cultura o época, y que no existe ninguna verdad que trascienda lo histórico.",
-            "b": "Ortega sostiene que, aunque la verdad es en sí misma objetiva y ajena a las variaciones históricas, solo puede ser alcanzada a través de las perspectivas particulares de cada sujeto y época.",
-            "c": "Ortega considera que la historia es solo el marco en el que los individuos buscan la verdad, pero que este marco es irrelevante para comprender lo verdadero."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La sola perspectiva falsa es esa que pretende ser la única. Dicho de otra manera: lo falso es la utopía, la verdad no localizada, vista desde «lugar ninguno». El utopista y esto ha sido en esencia el racionalismo es el que más yerra, porque es el hombre que no se conserva fiel a su punto de vista, que deserta de su puesto.",
-          "opciones": {
-            "a": "Ortega defiende que la única forma válida de acceder a la verdad es mediante una perspectiva neutra, que no esté condicionada por la posición del sujeto.",
-            "b": "Ortega dice que solo habrá una perspectiva que no tiene nada que ver con la verdad: la perspectiva que pretenda ser precisamente la única verdadera. Porque hace como si se pudiera conocer algo desde “ningún lugar”, ignorando la propia circunstancia.",
-            "c": "Ortega cree que el racionalismo se equivoca por no ofrecer una única verdad estable, sino muchas visiones cambiantes según el punto de vista del sujeto."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Ahora bien; la reducción o conversión del mundo a horizonte no resta lo más mínimo de realidad a aquél; simplemente lo refiere al sujeto viviente.",
-          "opciones": {
-            "a": "Ortega afirma que reducir el mundo a una perspectiva subjetiva equivale a negar su realidad objetiva, lo que conduce al escepticismo.",
-            "b": "Ortega sostiene que convertir el mundo en horizonte —es decir, en perspectiva— no lo hace menos real, sino que lo vincula necesariamente al sujeto que lo vive.",
-            "c": "Ortega cree que el mundo solo existe en la medida en que es pensado por el sujeto, lo cual significa que fuera del pensamiento no hay realidad alguna."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Ahora bien: esta suma de las perspectivas individuales, este conocimiento de lo que todos y cada uno han visto y saben, esta omnisciencia, esta verdadera «razón absoluta» es el sublime oficio que atribuimos a Dios.",
-          "opciones": {
-            "a": "Ortega sostiene que Dios representa una única perspectiva absoluta, superior a todas las demás, desde la cual puede conocerse la verdad total.",
-            "b": "Ortega afirma que Dios, en tanto símbolo de la omnisciencia, no tiene una única perspectiva privilegiada, sino que reúne todas las visiones individuales, como suma integradora de todas las experiencias.",
-            "c": "Ortega cree que la verdad solo puede alcanzarse si el sujeto humano renuncia a su perspectiva y adopta la visión total de la divinidad."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Dios es el símbolo del torrente vital, al través de cuyas infinitas retículas va pasando poco a poco el universo, que queda así impregnado de vida.",
-          "opciones": {
-            "a": "Ortega considera que Dios es un ser que observa el mundo desde una perspectiva eterna y única, al margen de la vida humana.",
-            "b": "Ortega presenta a Dios como símbolo de la vida que se realiza al atravesar una infinita pluralidad de retículas o perspectivas individuales; es la imagen de una realidad que se completa al pasar por todas las visiones posibles.",
-            "c": "Ortega afirma que Dios garantiza la objetividad absoluta del universo, ya que existe por encima del tiempo y del cambio."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "El «aquí» manifiesta cierta holgura dentro de la cual podemos movilizarnos a capricho, pero siempre tendremos que estar en algún preciso «aquí», del más amplio, pero no menos preciso «aquí» que es este mundo. Este mundo no se compone de cuerpos físicos. La física es una ciencia maravillosa, pero no es más que una ciencia, y el «mundo» que nos define es solo una interpretación del auténtico mundo que es ese en que vivimos y que, por ello, nos induce a hacer física. El mundo se compone de todo y solo lo que nos afecta o importa positiva o negativamente.",
-          "opciones": {
-            "a": "Ortega afirma que el mundo real está compuesto exclusivamente por cuerpos físicos, y que la ciencia es el único modo válido de conocerlo.",
-            "b": "Ortega sostiene que el auténtico mundo no es el descrito por la física, sino aquel en que vivimos, el que nos afecta y nos importa, y que precisamente por eso nos lleva a interpretar científicamente la realidad.",
-            "c": "Ortega defiende que solo podemos conocer el mundo desde la perspectiva del lenguaje científico, aunque no lo habitemos completamente desde ahí."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "El mundo se compone solo de lo que nos es. El «ser en sí y por sí» del mundo, aparte de nosotros, sin relación al cada cual que uno es, significa ya un ser secundario, derivado, interpretativo e hipotético. El sentido primordial de ser es ser-nos.",
-          "opciones": {
-            "a": "Ortega defiende que el mundo tiene un ser propio e independiente del sujeto, y que nosotros solo lo conocemos parcialmente a través de nuestras interpretaciones.",
-            "b": "Ortega afirma que el ser más auténtico no es el “en sí”, sino el “ser-nos”: la realidad es ante todo lo que se nos da, lo que nos afecta, y el ser abstracto e independiente es una construcción secundaria.",
-            "c": "Ortega sostiene que el ser del mundo es siempre colectivo, y que lo que nos es a nosotros debe coincidir con lo que es para los demás, porque el ser auténtico es común."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "También cada cual se-es, quiera o no, a sí mismo. No se trata, como creía el idealismo subjetivista, de que esta flor nos es porque la vemos ahora o porque ayer pensamos en ella. En tal caso no sería flor, sino «visión-de-flor», «pensamiento-de-flor». Mas la verdad es lo contrario: percibir la flor o pensar en ella es estarnos siendo esta flor efectivamente esta flor.",
-          "opciones": {
-            "a": "Ortega defiende la posición idealista según la cual los objetos solo existen en tanto son pensados o percibidos por el sujeto.",
-            "b": "Ortega rechaza el idealismo subjetivista y sostiene que los objetos no son meras representaciones, sino que se nos dan como reales: ver la flor no es ver una imagen mental, sino estar en presencia de la flor misma.",
-            "c": "Ortega cree que la conciencia humana no puede distinguir entre una flor real y una imaginada, porque todo es construcción mental según nuestras ideas previas."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Esta flor nos es o nos flor-és. Su ser es su «florear-nos», su «florecer-nos».",
-          "opciones": {
-            "a": "Ortega sostiene que el ser de la flor es independiente de cualquier relación con nosotros; florece por sí misma, aunque nadie la perciba.",
-            "b": "Ortega afirma que el ser de la flor consiste precisamente en su manera de afectarnos: su realidad no está al margen de nosotros, sino en su “florear-nos”, en cómo se nos da como flor.",
-            "c": "Ortega defiende que toda percepción de la flor es solo una metáfora del lenguaje, y que el florecer no tiene valor ontológico alguno."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Este carácter en que, por lo pronto, consiste el mundo —su ser-me— y, consecuentemente, el estar radicalmente referido a mí, me llevó, hace más de treinta años, a buscar otro término con que designarlo, ya que el vocablo «mundo» había significado siempre en filosofía «lo que no consiste en referencia a mí (o Yo)». Le llamé circunstancia.",
-          "opciones": {
-            "a": "Ortega define la circunstancia como el conjunto de condiciones externas que limitan la libertad del individuo, opuestas a su yo interior.",
-            "b": "Ortega propone el término “circunstancia” para referirse a la realidad que se nos da siempre en relación con nosotros mismos, frente al concepto tradicional de “mundo” entendido como algo ajeno al yo.",
-            "c": "Ortega usa el término “circunstancia” para hablar de la naturaleza o del entorno físico objetivo, tal como lo describe la ciencia."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Invertimos de esta suerte la concepción tradicional que es falsa, que es ingenua. Antes las circunstancias parecían darse en el mundo («se da la circunstancia...»); ahora es el mundo quien se da en la circunstancia, quien consiste en circunstancias.",
-          "opciones": {
-            "a": "Ortega reafirma la concepción tradicional del mundo como algo objetivo en el que ocasionalmente se dan circunstancias particulares.",
-            "b": "Ortega invierte la visión filosófica heredada: ya no se entiende que las circunstancias ocurren en el mundo, sino que el mundo mismo está hecho de circunstancias, es decir, de aquello que se nos da en nuestra vida concreta.",
-            "c": "Ortega sostiene que la circunstancia es solo un añadido subjetivo al mundo, que en sí mismo permanece idéntico y sin relación con el sujeto."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Ello nos obliga a prescindir del término «cosas», que, más que ningún otro, intercepta nuestra visión de la realidad.",
-          "opciones": {
-            "a": "Ortega defiende el uso del término “cosas” como la mejor manera de nombrar los objetos reales, tal como son en sí mismos.",
-            "b": "Ortega rechaza el término “cosas” porque sugiere que la realidad está hecha de objetos externos y separados de nosotros, cuando en realidad todo lo real se nos da como circunstancia, en relación con nuestra vida.",
-            "c": "Ortega sostiene que el término “cosas” es útil en ciencia y en filosofía siempre que se utilice con precisión, ya que permite identificar los objetos reales sin ambigüedad."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Afortunadamente ha llegado el pensamiento occidental a descubrir que no sabe lo que es materia ni lo que es espíritu y que no lo sabe por la sencilla razón de que no hay materia ni hay espíritu. Ahora vemos que se trata de dos «mitos».",
-          "opciones": {
-            "a": "Ortega defiende la existencia real de la materia y el espíritu como dos dimensiones fundamentales del ser humano y del universo.",
-            "b": "Ortega considera que “materia” y “espíritu” son construcciones míticas de la tradición filosófica que no responden a la experiencia real del ser humano; frente a ellas, propone pensar la realidad desde la noción de circunstancia, es decir, como aquello que se nos da en relación con nuestra vida.",
-            "c": "Ortega sostiene que, aunque no podamos definirlos con precisión, materia y espíritu son nociones necesarias para mantener una visión racional del mundo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Si no se entiende «cosa» como sinónimo de «algo» —que es un concepto vacío o formal, simple hueco mental preparado para que lo ocupe cualquier objeto—, o como mera noción práctica que no pretende representar realidades sino orientar nuestras manipulaciones gruesas, es inevitable la eliminación de este vocablo.",
-          "opciones": {
-            "a": "Ortega considera que el término “cosa” debe conservarse porque refleja adecuadamente la estructura profunda de la realidad.",
-            "b": "Ortega afirma que el término “cosa”, salvo cuando se use como noción vacía o práctica, debe ser eliminado porque encierra una falsa concepción del mundo como hecho de objetos externos; en su lugar, propone comprender lo real como circunstancia, como lo que nos afecta directamente.",
-            "c": "Ortega sostiene que el término “cosa” es útil en ciencia y en filosofía siempre que se utilice con precisión, ya que permite identificar los objetos reales sin ambigüedad."
-          },
-          "respuesta": "b"
-        }
-      ]
-    };
+  "preguntas": [
+    {
+      "texto": "Late bajo todo lo dicho la suposición de que existe una íntima afinidad entre los sistemas científicos y las generaciones o épocas. ¿Quiere esto decir que la ciencia, y especialmente la filosofía, sea un conjunto de convicciones que sólo valen como verdad para un determinado tiempo? Si aceptamos de esta suerte el carácter transitorio de toda verdad, quedaremos enrolados en las huestes de la doctrina «relativista», que es una de las más típicas emanaciones del siglo XIX. Mientras hablamos de escapar a esta época, no haríamos sino reincidir en ella.",
+      "opciones": {
+        "a": "El relativismo es la mejor explicación de los cambios en la filosofía. Cada época tiene sus propias verdades y ninguna puede tener valor fuera de ella.",
+        "b": "Que las teorías cambien con las épocas no significa que la verdad cambie. Aceptar esa conclusión supondría volver al relativismo que Ortega quiere superar.",
+        "c": "La circunstancia comprende todo aquello que afecta a nuestra vida. No podemos elegir por completo el mundo en el que nos toca vivir y actuar."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La verdad, el reflejar adecuadamente lo que las cosas son, se obliga a ser una e invariable. Más la vida humana, en su multiforme desarrollo, es decir, en la historia, ha cambiado constantemente de opinión, consagrando como «verdad» la que adoptaba en cada caso. ¿Cómo compaginar lo uno con lo otro? ¿Cómo avecindar la verdad, que es una e invariable, dentro de la vitalidad humana, que es, por esencia, mudadiza y varía de individuo a individuo, de raza a raza, de edad a edad?",
+      "opciones": {
+        "a": "La verdad cambia cuando cambian las opiniones de los seres humanos. Por eso el relativismo permite explicar correctamente el desarrollo histórico de la ciencia y la filosofía.",
+        "b": "Ortega se pregunta cómo unir dos hechos: la verdad no cambia, pero nuestras opiniones sí cambian. Cada época tiene una forma distinta de entender el mundo.",
+        "c": "Cuando miramos un paisaje desde distintos lugares, vemos aspectos diferentes. Lo que una persona tiene delante puede quedar oculto o alejado para otra que mira desde otro sitio."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "En primer lugar, si no existe la verdad, no puede el relativismo tomarse a sí mismo en serio. En segundo lugar, la fe en la verdad es un hecho radical de la vida humana: si la amputamos queda ésta convertida en algo ilusorio y absurdo. La amputación misma que ejecutamos carecerá de sentido y valor. El relativismo es, a la postre, escepticismo,",
+      "opciones": {
+        "a": "El relativismo puede afirmar con verdad que ninguna verdad existe. Ortega cree que esta doctrina permite vivir mejor porque nos libera de toda búsqueda de certezas.",
+        "b": "El relativismo se contradice al afirmar que no existe la verdad. Además, creer que podemos alcanzar la verdad es una necesidad de la propia vida humana.",
+        "c": "Para Ortega, la circunstancia no es un conjunto de objetos físicos. Incluye también las personas, las necesidades y todo lo que nos importa en nuestra vida."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Siguiendo un procedimiento inverso, el racionalismo, para salvar la verdad, renuncia a la vida.",
+      "opciones": {
+        "a": "El racionalismo consigue unir la verdad con la vida concreta de cada persona. Ortega lo acepta porque permite comprender el valor de las diferencias entre los seres humanos.",
+        "b": "Ortega critica al racionalismo porque separa la verdad de la vida. Para defender una verdad que no cambia, deja fuera la realidad concreta de las personas.",
+        "c": "En el mundo en que vivimos también cuenta lo que nos falta. La ausencia de una persona querida puede afectarnos tanto como algo que tenemos delante."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Siendo la verdad una, absoluta e invariable, no puede ser atribuida a nuestras personas individuales, corruptibles y mudadizas. Habrá que suponer, más allá de las diferencias que entre los hombres existen, una especie de sujeto abstracto, común al europeo y al chino, al contemporáneo de Pericles y al caballero de Luis XIV.",
+      "opciones": {
+        "a": "Ortega acepta el sujeto abstracto del racionalismo como fundamento de la verdad. Para conocer debemos dejar de lado las diferencias entre las personas y las épocas.",
+        "b": "El racionalismo necesita imaginar un sujeto abstracto que no cambie. Así intenta explicar cómo personas de épocas y lugares distintos pueden conocer una misma verdad.",
+        "c": "La vida es la realidad radical de la filosofía de Ortega. En ella encontramos tanto nuestro propio yo como el mundo con el que nos relacionamos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Nótese bien la escisión ejecutada en nuestra persona. De un lado queda todo lo que vital y concretamente somos, nuestra realidad palpitante e histórica. De otro, ese núcleo racional que nos capacita para alcanzar la verdad, pero que, en cambio, no vive, espectro irreal que se desliza inmutable al través del tiempo, ajeno a las vicisitudes que son síntoma de la vitalidad.",
+      "opciones": {
+        "a": "Ortega acepta el sujeto abstracto del racionalismo, separado de nuestra vida concreta. Solo esa razón que permanece igual en el tiempo puede llegar a conocer la verdad.",
+        "b": "El racionalismo divide al ser humano en dos aspectos separados. Ortega critica que se imagine una razón que conoce la verdad pero no participa de nuestra vida.",
+        "c": "El perspectivismo sostiene que cada persona puede captar una parte de la realidad. Sus conocimientos pueden completarse con los que otras personas alcanzan desde sus propias posiciones."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero no se comprende por qué la razón no ha descubierto, desde luego, el universo de las verdades. ¿Cómo es que tarda tanto? ¿Cómo permite que la humanidad se entretenga milenariamente en sestear abrazada a los más varios errores? ¿Cómo explicar la muchedumbre de opiniones y de gustos que, según las edades, las razas, los individuos, han dominado la historia?",
+      "opciones": {
+        "a": "La razón permite conocer todas las verdades desde el principio de la historia. Ortega atribuye los cambios en las opiniones exclusivamente a la mala voluntad humana.",
+        "b": "Ortega cuestiona el racionalismo preguntando por qué la razón ha tardado tanto en descubrir verdades. Esta doctrina tiene dificultades para explicar la diversidad de opiniones históricas.",
+        "c": "Cada persona se encuentra en un mundo que no ha elegido por completo. Puede actuar en él, pero no puede elegir el momento en que nace."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Desde el punto de vista del racionalismo, la historia, con sus incesantes peripecias, carece de sentido, y es propiamente la historia de los estorbos puestos a la razón para manifestarse. El racionalismo es antihistórico.",
+      "opciones": {
+        "a": "Ortega comparte la visión antihistórica del racionalismo: la historia es una sucesión de obstáculos para la razón. Debemos buscar un conocimiento independiente de toda experiencia histórica.",
+        "b": "Para el racionalismo, la historia solo muestra los obstáculos que han impedido descubrir la verdad. Por eso Ortega considera que esta manera de pensar es antihistórica.",
+        "c": "El mundo de la física es una interpretación del mundo en que vivimos. La ciencia no agota todo lo que nos importa o afecta como personas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "De suerte que el error es un pecado de la voluntad, no un azar, y aun tal vez un sino de la inteligencia. Si no fuera por los pecados de la voluntad, ya el primer hombre habría descubierto todas las verdades que le son asequibles;",
+      "opciones": {
+        "a": "Ortega acepta que todos los errores proceden del mal uso de la voluntad. Para él, la historia no aporta nada positivo al conocimiento de la realidad.",
+        "b": "Ortega explica una consecuencia del racionalismo de Descartes: si solo erramos por usar mal la voluntad, la historia se convierte en una sucesión de errores.",
+        "c": "Ortega critica que se identifique el mundo con los cuerpos físicos. Lo que nos preocupa o nos importa también forma parte de nuestro mundo cotidiano."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Contraponer la cultura a la vida y reclamar para ésta la plenitud de sus derechos frente a aquélla no es hacer profesión de fe anticultural. Si se interpreta así lo dicho anteriormente, se practica una perfecta tergiversación. Quedan intactos los valores de la cultura; únicamente se niega su exclusivismo.",
+      "opciones": {
+        "a": "El raciovitalismo exige abandonar los valores de la cultura para recuperar la vida. Ortega cree que la verdad y la justicia impiden que vivamos con libertad.",
+        "b": "El raciovitalismo no pretende eliminar los valores culturales al defender la vida. Ortega critica que se dé tanta importancia a la cultura que se olvide la vida.",
+        "c": "El racionalismo imagina un sujeto abstracto que permanece igual en todas las épocas. Ortega cuestiona esta idea porque separa al sujeto de su historia concreta."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Durante siglos se viene hablando exclusivamente de la necesidad que la vida tiene de la cultura. Sin desvirtuar lo más mínimo esta necesidad, se sostiene aquí que la cultura no necesita menos de la vida.",
+      "opciones": {
+        "a": "La cultura tiene un valor que no necesita apoyarse en la vida humana. Ortega considera que debemos someter todos nuestros intereses vitales a los valores culturales.",
+        "b": "La vida necesita la cultura, pero la cultura también necesita la vida. Ortega quiere que reconozcamos esa relación en ambos sentidos, sin dar importancia únicamente a uno.",
+        "c": "Ver una flor no significa estar viendo solo una imagen de nuestra mente. Ortega considera que al verla nos relacionamos con esa flor de manera directa."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La tradición moderna nos ofrece dos maneras opuestas de hacer frente a la antinomia entre vida y cultura. Una de ellas, el racionalismo, para salvar la cultura niega todo sentido a la vida. La otra, el relativismo, ensaya la operación inversa: desvanece el valor objetivo de la cultura para dejar paso a la vida. Ambas soluciones, que a las generaciones anteriores parecían suficientes, no encuentran eco en nuestra sensibilidad.",
+      "opciones": {
+        "a": "El racionalismo y el relativismo ofrecen soluciones compatibles con la filosofía de Ortega. Basta elegir una de las dos según las necesidades de cada momento histórico.",
+        "b": "El racionalismo salva la cultura sacrificando la vida, y el relativismo hace lo contrario. Ortega rechaza ambas soluciones porque quiere conservar los dos aspectos a la vez.",
+        "c": "El concepto de circunstancia incluye tanto lo que tenemos como aquello cuya ausencia nos afecta. Algo que nos falta puede formar parte de nuestro mundo vital."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El conocimiento es la adquisición de verdades, y en las verdades se nos manifiesta el universo trascendente (transubjetivo) de la realidad. Las verdades son eternas, únicas e invariables. ¿Cómo es posible su insaculación dentro del sujeto?",
+      "opciones": {
+        "a": "El conocimiento consiste en crear verdades dentro de nuestra propia mente. No existe una realidad independiente de nuestras opiniones que podamos llegar a conocer de verdad.",
+        "b": "Ortega plantea cómo podemos conocer verdades que no cambian siendo nosotros seres que cambian. Es el problema de la relación entre la verdad y el sujeto.",
+        "c": "Nuestro mundo incluye lo que nos afecta aunque no esté presente. Por ejemplo, la falta de alguien a quien queremos puede ocupar una parte importante de nuestra vida."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La respuesta del racionalismo es taxativa: sólo es posible el conocimiento si la realidad puede penetrar en él sin la menor deformación.",
+      "opciones": {
+        "a": "Ortega acepta el yo puro del racionalismo como fundamento del conocimiento. Para conocer la verdad debemos abandonar nuestro punto de vista y todas nuestras características personales.",
+        "b": "El racionalismo exige que el sujeto reciba la realidad sin modificarla. Por eso imagina que el sujeto que conoce no tiene características propias ni cambia con el tiempo.",
+        "c": "El auténtico mundo incluye todo lo que nos afecta en nuestra vida. No se limita a los objetos materiales que pueden estudiar las distintas ciencias naturales."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La respuesta del relativismo no es menos taxativa. El conocimiento es imposible; no hay una realidad trascendente, porque todo sujeto real es un recinto peculiarmente modelado. Al entrar en él la realidad se deformaría, y esta deformación individual sería lo que cada ser tomase por la pretendida realidad.",
+      "opciones": {
+        "a": "El relativismo es la solución que Ortega defiende al problema del conocimiento. Cada sujeto deforma la realidad y solo puede conocer sus propias impresiones y opiniones.",
+        "b": "Para el relativismo, las características de cada sujeto deforman la realidad que recibe. Por eso esa doctrina considera imposible que alcancemos un conocimiento verdadero de ella.",
+        "c": "El raciovitalismo reconoce el valor de la cultura y de la vida. Ortega no quiere sacrificar una de ellas para poder conservar la otra como válida."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El sujeto, ni es un medio transparente, un «yo puro» idéntico e invariable, ni su recepción de la realidad produce en ésta deformaciones. Los hechos imponen una tercera opinión, síntesis ejemplar de ambas. Cuando se interpone un cedazo o retícula en una corriente, deja pasar unas cosas y detiene otras; se dirá que las selecciona, pero no que las deforma. Esta es la función del sujeto,",
+      "opciones": {
+        "a": "El sujeto funciona como un filtro que convierte todo lo que recibe en una ilusión. El perspectivismo acepta que nunca podemos conocer la realidad tal como es.",
+        "b": "El perspectivismo compara al sujeto con un filtro que selecciona elementos de la realidad. No los deforma, sino que capta los que puede conocer desde su posición.",
+        "c": "Para Ortega, la vida es una tarea que debemos realizar en unas circunstancias concretas. No elegimos todas esas circunstancias, pero podemos actuar y tomar decisiones en ellas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Esta es la función del sujeto, del ser viviente ante la realidad cósmica que le circunda. Ni se deja traspasar sin más ni más por ella, como acontecería al imaginario ente racional creado por las definiciones racionalistas, ni finge él una realidad ilusoria. Su función es claramente selectiva. De la infinitud de los elementos que integran la realidad, el individuo, aparato receptor, deja pasar un cierto número de ellos, cuya forma y contenido coinciden con las mallas de su retícula sensible. Las demás cosas —fenómenos, hechos, verdades— quedan fuera, ignoradas, no percibidas.",
+      "opciones": {
+        "a": "El sujeto puede captar toda la realidad si elimina sus características personales. Ortega considera que dejar fuera algunos elementos de la realidad impide conocer cualquier verdad.",
+        "b": "Cada sujeto solo capta algunos elementos de la realidad que recibe. Otros quedan fuera de su conocimiento porque sus propias características no le permiten acceder a ellos.",
+        "c": "No elegimos el lugar ni el momento en que nacemos. Sin embargo, nuestra vida exige que tomemos decisiones dentro del mundo concreto en que nos encontramos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El aparato ocular y el auditivo de la especie humana reciben ondas vibratorias desde cierta velocidad mínima hasta cierta velocidad máxima. Los colores y sonidos que queden más allá o más acá de ambos límites le son desconocidos. Por tanto, su estructura vital influye en la recepción de la realidad; pero esto no quiere decir que su influencia o intervención traiga consigo una deformación. Todo un amplio repertorio de colores y sonidos reales, perfectamente reales, llega a su interior y sabe de ellos.",
+      "opciones": {
+        "a": "Como nuestros sentidos tienen límites, los colores y sonidos que percibimos son ilusiones. Ortega afirma que nuestras características impiden que podamos conocer aspectos reales del mundo.",
+        "b": "Nuestros sentidos solo reciben determinados colores y sonidos, pero estos son reales. Tener una capacidad limitada para percibir el mundo no significa que lo percibamos de manera falsa.",
+        "c": "Ortega sostiene que el ser humano no vive aislado del mundo. En la vida cotidiana encontramos tanto a nosotros mismos como las cosas que nos afectan."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La estructura psíquica de cada individuo viene a ser un órgano perceptor, dotado de una forma determinada, que permite la comprensión de ciertas verdades y está condenado a inexorable ceguera para otras. Así mismo, cada pueblo y cada época tienen su alma típica, es decir, una retícula con mallas de amplitud y perfil definidos",
+      "opciones": {
+        "a": "Cada individuo y cada pueblo deforman las verdades según sus características. Para el perspectivismo, esas diferencias hacen imposible conocer cualquier aspecto verdadero de una misma realidad.",
+        "b": "Cada individuo, pueblo y época puede captar unas verdades y no otras. Sus características funcionan como un filtro que permite acceder a ciertos aspectos de la realidad.",
+        "c": "La filosofía de Ortega critica la idea de un mundo formado por cosas separadas del sujeto. Nuestro mundo es aquello con lo que nos relacionamos al vivir."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Desde distintos puntos de vista, dos hombres miran el mismo paisaje. Sin embargo, no ven lo mismo. La distinta situación hace que el paisaje se organice ante ambos de distinta manera.",
+      "opciones": {
+        "a": "Si dos personas ven paisajes diferentes, es porque una de ellas está equivocada. Ortega considera que una visión verdadera debe ser idéntica desde todos los lugares.",
+        "b": "Dos personas pueden mirar el mismo paisaje y ver cosas distintas. La posición que ocupa cada una explica que unos elementos destaquen más que otros.",
+        "c": "La física ofrece una explicación del mundo que conocemos al vivir. Ortega no cree que esta ciencia pueda sustituir por completo nuestra experiencia de ese mundo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "¿Tendría sentido que cada cual declarase falso el paisaje ajeno? Evidentemente, no; tan real es el uno como el otro. Pero tampoco tendría sentido que puestos de acuerdo, en vista de no coincidir sus paisajes, los juzgasen ilusorios. Esto supondría que hay un tercer paisaje auténtico, el cual no se halla sometido a las mismas condiciones que los otros dos. Ahora bien, ese paisaje arquetipo no existe ni puede existir. La realidad cósmica es tal, que sólo puede ser vista bajo una determinada perspectiva. La perspectiva es uno de los componentes de la realidad. Lejos de ser su deformación, es su organización.",
+      "opciones": {
+        "a": "Existe un paisaje verdadero que no depende de ningún punto de vista. La perspectiva de cada persona es una deformación de ese paisaje que debemos superar.",
+        "b": "No existe un paisaje auténtico independiente de todos los puntos de vista. Cada perspectiva organiza de una manera real el paisaje que tenemos delante de nosotros.",
+        "c": "Ortega piensa que vivimos en un lugar y un momento que no hemos elegido. Aun así, podemos decidir qué hacemos ante muchas de las situaciones que encontramos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Todo conocimiento es desde un punto de vista determinado. La species aeternitatis, de Spinoza, el punto de vista ubicuo, absoluto, no existe propiamente: es un punto de vista ficticio y abstracto.",
+      "opciones": {
+        "a": "La razón pura permite adoptar un punto de vista válido desde cualquier lugar. Ortega cree que podemos conocer la realidad prescindiendo de nuestra situación en el mundo.",
+        "b": "El perspectivismo afirma que conocemos siempre desde un punto de vista concreto. La perspectiva absoluta que imagina el racionalismo es una construcción abstracta, no una posición real.",
+        "c": "La circunstancia es el conjunto de lo que nos afecta al vivir. Ortega no la reduce a los cuerpos físicos que existen en el lugar donde estamos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La individualidad de cada sujeto era el indominable estorbo que la tradición intelectual de los últimos tiempos encontraba para que el conocimiento pudiese justificar su pretensión de conseguir la verdad. Dos sujetos diferentes —se pensaba— llegarán a verdades divergentes. Ahora vemos que la divergencia entre los mundos de dos sujetos no implica la falsedad de uno de ellos.",
+      "opciones": {
+        "a": "El perspectivismo afirma que dos visiones diferentes de la realidad no pueden ser verdaderas. Al menos una debe ser falsa si no coinciden en todos sus detalles.",
+        "b": "El perspectivismo permite comprender por qué dos personas pueden captar aspectos distintos de una realidad. Sus puntos de vista pueden completarse sin que uno sea necesariamente falso.",
+        "c": "El raciovitalismo se opone a separar la razón de la vida. Ortega considera que la razón debe servirnos para orientarnos en el mundo en que vivimos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Cada individuo —persona, pueblo, época— es un órgano insustituible para la conquista de la verdad. He aquí cómo ésta, que por sí misma es ajena a las variaciones históricas, adquiere una dimensión vital.",
+      "opciones": {
+        "a": "La verdad nace de las opiniones de cada época y cambia con ellas. La historia demuestra que no hay verdades que sean independientes de nuestra forma de vivir.",
+        "b": "Aunque la verdad no cambie, solo la conocemos desde nuestra situación histórica. Cada persona y cada época aportan algo propio e insustituible al conocimiento de la realidad.",
+        "c": "Ortega no cree que la vida humana pueda reducirse a la materia o al espíritu. Esas dos ideas tradicionales no explican directamente nuestra experiencia de vivir."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La sola perspectiva falsa es ésa que pretende ser la única. Dicho de otra manera: lo falso es la utopía, la verdad no localizada, vista desde «lugar ninguno». El utopista —y esto ha sido en esencia el racionalismo— es el que más yerra, porque es el hombre que no se conserva fiel a su punto de vista, que deserta de su puesto*.",
+      "opciones": {
+        "a": "Una perspectiva solo es verdadera si puede sustituir a todas las demás. El racionalismo acierta al buscar un punto de vista situado fuera de la historia humana.",
+        "b": "Una perspectiva se vuelve falsa cuando pretende ser la única válida. Ortega critica al racionalismo por querer conocer desde ningún lugar, olvidando la situación concreta del sujeto.",
+        "c": "La vida es la realidad radical porque en ella aparecen el yo y su mundo. No podemos comprender nuestra existencia estudiando únicamente uno de esos dos elementos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La razón pura tiene que ser sustituida por una razón vital, donde aquélla se localice y adquiera movilidad y fuerza de transformación.",
+      "opciones": {
+        "a": "La razón vital exige dejar de razonar para seguir nuestros impulsos. Ortega considera que la razón no puede contribuir de ninguna forma al desarrollo de nuestra vida.",
+        "b": "Ortega propone sustituir la razón pura por la razón vital. No quiere eliminar la capacidad de razonar, sino situarla dentro de nuestra vida concreta y cambiante.",
+        "c": "El relativismo sostiene que no hay una verdad independiente de los sujetos. Ortega rechaza esta doctrina porque no puede defender su propia tesis como una verdad."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Ahora bien: la reducción o conversión del mundo a horizonte no resta lo más mínimo de realidad a aquél; simplemente lo refiere al sujeto viviente,",
+      "opciones": {
+        "a": "El horizonte que cada persona tiene convierte el mundo en una creación de su mente. Por eso Ortega niega que exista una realidad más allá del pensamiento.",
+        "b": "Decir que el mundo es un horizonte no significa que sea menos real. Significa que lo vemos siempre desde la posición concreta de un ser que vive.",
+        "c": "La razón vital supera la oposición entre racionalismo y relativismo. Permite conservar el valor de la verdad sin tener que separar el pensamiento de la vida humana."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La verdad integral sólo se obtiene articulando lo que el prójimo ve con lo que yo veo; y así sucesivamente.",
+      "opciones": {
+        "a": "La verdad integral se alcanza cuando una persona abandona su perspectiva y adopta una visión absoluta. Las demás perspectivas dejan entonces de tener valor para el conocimiento.",
+        "b": "Para acercarnos a la verdad integral debemos reunir las perspectivas de distintas personas. Lo que cada una conoce puede completar lo que las otras no llegan a conocer.",
+        "c": "El mundo de la física es una interpretación del auténtico mundo en que vivimos. Nuestra circunstancia incluye incluso aquello que nos falta y cuya ausencia nos afecta."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Ahora bien: esta suma de las perspectivas individuales, este conocimiento de lo que todos y cada uno han visto y saben, esta omnisciencia, esta verdadera «razón absoluta», es el sublime oficio que atribuimos a Dios.",
+      "opciones": {
+        "a": "Dios representa una perspectiva situada fuera de todas las demás perspectivas humanas. Ortega cree que solo desde ese punto de vista privilegiado podemos conocer la verdad completa.",
+        "b": "Ortega presenta a Dios como la unión de todos los puntos de vista. La verdad integral reuniría lo que cada persona conoce desde su propia posición.",
+        "c": "No hace falta que algo esté físicamente presente para que forme parte de nuestro mundo. También nos afectan las ausencias y aquello que necesitamos pero no tenemos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Dios es el símbolo del torrente vital, al través de cuyas infinitas retículas va pasando poco a poco el universo, que queda así impregnado de vida, consagrado, es decir, visto, amado, odiado, sufrido y gozado.",
+      "opciones": {
+        "a": "Dios conoce el universo sin necesidad de los puntos de vista de los hombres. Ortega defiende que el conocimiento divino es un ejemplo de la razón pura.",
+        "b": "Dios simboliza la vida que reúne las infinitas perspectivas desde las que conocemos el universo. La realidad se va mostrando poco a poco a través de ellas.",
+        "c": "Ortega critica el idealismo subjetivista porque convierte los objetos en contenidos de la conciencia. Ver una flor no significa estar viendo solo una imagen de nuestra mente."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Para el hombre existir es encontrarse teniendo que ser aquí y ahora. Aquí y ahora, a su vez, son meras abreviaturas simbólicas que designan el mundo en que vivimos, el cual no es cualquiera, no nos es dado elegirlo, sino que es precisamente este de aquí y de ahora.",
+      "opciones": {
+        "a": "La circunstancia depende por completo de las decisiones del individuo. Ortega cree que cada persona puede elegir tanto el lugar como el momento histórico en que nace.",
+        "b": "Vivir significa encontrarnos en una circunstancia concreta que no hemos elegido por completo. Cada persona debe realizar su vida en un lugar y un momento determinados.",
+        "c": "El racionalismo imagina una razón que no cambia con el paso del tiempo. Ortega critica que esta forma de pensar deje fuera la historia de las personas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El «aquí» manifiesta cierta holgura dentro de la cual podemos movilizarnos a capricho, pero siempre tendremos que estar en algún preciso «aquí» del más amplio pero no menos preciso «aquí» que es este mundo. Este mundo no se compone de cuerpos físicos. La física es una ciencia maravillosa, pero no es más que una ciencia, y el «mundo» que nos define es solo una interpretación del auténtico mundo, que es ese en que vivimos y que, por ello, nos induce a hacer física. El mundo se compone de todo y solo lo que nos afecta o importa positiva o negativamente.",
+      "opciones": {
+        "a": "El mundo que estudia la física es la única realidad verdadera para Ortega. Todo lo que nos importa pero no es físico queda fuera de nuestro mundo.",
+        "b": "El mundo en que vivimos incluye todo aquello que nos afecta o nos importa. La física ofrece una interpretación de ese mundo, pero no lo agota.",
+        "c": "La doctrina del punto de vista rechaza que una persona pueda conocer toda la realidad. Cada perspectiva permite acceder a una parte que puede completar las demás."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Es tan distinto del que la física nos describe, que nuestro mundo se compone en gran parte de cosas que no hay, de las cuales hay solo su falta, su defectividad, su deplorable hueco y que, precisamente por ser todo esto, nos afectan o importan.",
+      "opciones": {
+        "a": "Nuestro mundo se limita a las cosas que existen físicamente en nuestro entorno. Para Ortega, aquello que nos falta no puede formar parte de nuestra circunstancia.",
+        "b": "También lo que nos falta forma parte del mundo en que vivimos. Por ejemplo, la ausencia de algo necesario nos afecta aunque ese objeto no esté presente.",
+        "c": "La doctrina del punto de vista sostiene que nuestra posición permite conocer aspectos reales. No necesitamos eliminar nuestras características personales para alcanzar una parte de la verdad."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El mundo se compone solo de lo que nos es. El «ser en sí y por sí» del mundo, aparte de nosotros, sin relación al cada cual que uno es, significa ya un ser secundario, derivado, interpretativo e hipotético. El sentido primordial de ser es ser-nos.",
+      "opciones": {
+        "a": "El realismo tradicional acierta al considerar que lo más real son las cosas independientes de nosotros. Para Ortega, el mundo de nuestra vida tiene un valor secundario.",
+        "b": "El mundo que vivimos y que nos afecta es lo primero para Ortega. Pensarlo como algo independiente del yo y su circunstancia es una interpretación posterior.",
+        "c": "La razón histórica permite comprender la vida humana a través de su desarrollo. Ortega se opone a explicar al ser humano como si nunca cambiara con el tiempo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "También cada cual se-es, quiera o no, a sí mismo. No se trata, como creía el idealismo subjetivista, de que esta flor nos es porque la vemos ahora o porque ayer pensamos en ella. En tal caso no sería flor, sino «visión-de-flor», «pensamiento-de-flor». Mas la verdad es lo contrario: percibir la flor o pensar en ella es estarnos siendo esta flor efectivamente esta flor,",
+      "opciones": {
+        "a": "Ortega acepta el idealismo subjetivista: la flor que vemos existe únicamente como imagen mental. No podemos afirmar que nos relacionemos con una flor que sea real.",
+        "b": "Ver o pensar en una flor no significa que esta se reduzca a una idea. Ortega rechaza el idealismo subjetivista, que reduce los objetos a contenidos mentales.",
+        "c": "El relativismo se contradice porque niega la existencia de la verdad y pretende que esa negación sea verdadera. Ortega rechaza esta forma de resolver el problema del conocimiento."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Esta flor nos es o nos flor-és. Su ser es su «florear-nos», su «florecer-nos». Esto implica que, viceversa, yo soy a esta flor cuando la veo, la huelo, la imagino, pienso en ella, la echo de menos.",
+      "opciones": {
+        "a": "La flor es una realidad completamente separada de nuestra vida. Para Ortega, comprender su ser exige olvidar cualquier relación que podamos tener con ella al percibirla.",
+        "b": "El ser de la flor se expresa en su relación con nuestra vida. Ortega utiliza esas palabras nuevas para mostrar que la flor se nos da directamente.",
+        "c": "No podemos conocer todos los aspectos del mundo al mismo tiempo. Otras personas pueden conocer aspectos que desde nuestra posición concreta no llegan a mostrarse ante nosotros."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El mundo nos es y nosotros somos al mundo —queramos o no.",
+      "opciones": {
+        "a": "La realidad radical es un yo que puede existir sin relacionarse con el mundo. Ortega considera que nuestra vida interior basta para explicar toda nuestra existencia.",
+        "b": "La vida es la realidad radical en la que se encuentran unidos el yo y el mundo. No podemos comprender uno sin tener en cuenta el otro.",
+        "c": "El perspectivismo no niega que existan verdades objetivas. Ortega considera que cada persona puede captar aspectos reales del universo desde el punto de vista que le corresponde."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Este carácter en que, por lo pronto, consiste el mundo —su ser-me— y, consecuentemente, el estar radicalmente referido a mí, me llevó, hace más de treinta años, a buscar otro término con que designarlo, ya que el vocablo «mundo» había significado siempre en filosofía «lo que no consiste en referencia a mí (o Yo)». Le llamé circunstancia.",
+      "opciones": {
+        "a": "La circunstancia es para Ortega un mundo externo que no tiene relación con el yo. Lo fundamental es conocer cómo es ese mundo con independencia de nuestra vida.",
+        "b": "Ortega llama circunstancia al mundo que está referido a cada uno de nosotros. Con esta palabra quiere destacar que nuestro mundo no puede separarse de nuestra vida.",
+        "c": "Las distintas perspectivas de un paisaje no tienen por qué excluirse entre sí. Cada una muestra aspectos que pueden resultar invisibles para quien ocupa otra posición."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Invertimos de esta suerte la concepción tradicional que es falsa, que es ingenua. Antes las circunstancias parecían darse en el mundo («se da la circunstancia...»); ahora es el mundo quien se da en la circunstancia, quien consiste en circunstancias*.",
+      "opciones": {
+        "a": "Para Ortega, la circunstancia es un añadido al mundo que existe por sí mismo. Nuestra relación con ese mundo no afecta a lo que este es.",
+        "b": "Ortega invierte la visión tradicional: las circunstancias no son algo añadido al mundo. El mundo auténtico es el conjunto de circunstancias concretas en que vivimos cada día.",
+        "c": "Ortega cree que la cultura no puede existir separada de las personas. La justicia, la belleza y la verdad necesitan de la vida humana como soporte."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Ello nos obliga a prescindir del término «cosas», que, más que ningún otro, intercepta nuestra visión de la realidad. El mundo en que vivimos no se compone tampoco de «cosas», ni materiales ni espirituales.",
+      "opciones": {
+        "a": "La palabra «cosas» muestra que el mundo está formado por objetos independientes del yo. Ortega considera que este es el mejor modo de entender nuestra realidad cotidiana.",
+        "b": "Ortega critica la palabra «cosas» porque nos lleva a pensar en objetos separados de nuestra vida. Así nos impide comprender el mundo como nuestra propia circunstancia.",
+        "c": "La verdad integral reuniría lo que conocen todas las personas desde sus propios puntos de vista. Ninguna perspectiva humana individual puede sustituir por sí sola a las demás."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Afortunadamente ha llegado el pensamiento occidental a descubrir que no sabe lo que es materia ni lo que es espíritu y que no lo sabe por la sencilla razón de que no hay materia ni hay espíritu*. Ahora vemos que se trata de dos «mitos»",
+      "opciones": {
+        "a": "Ortega cree que la materia y el espíritu son las dos realidades básicas del universo. Su filosofía parte de esta división para explicar la vida humana.",
+        "b": "Ortega critica la división tradicional de la realidad en materia y espíritu. Considera que son ideas que no sirven para describir directamente el mundo en que vivimos.",
+        "c": "Dos personas que miran el mismo paisaje pueden ver cosas diferentes. Eso no significa que una de ellas tenga que estar equivocada en lo que ve."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Si no se entiende «cosa» como sinónimo de «algo» —que es un concepto vacío o formal, simple hueco mental preparado para que lo ocupe cualquier objeto—, o como mera noción práctica que no pretende representar realidades sino orientar nuestras manipulaciones gruesas, es inevitable la eliminación de este vocablo en cuanto término para calificar —y así denominar— componentes de nuestra auténtica circunstancia.",
+      "opciones": {
+        "a": "La palabra «cosa» permite conocer la realidad tal como es en sí misma. Ortega cree que debemos emplearla como concepto principal para explicar el mundo que vivimos.",
+        "b": "Ortega admite que «cosa» puede servir como palabra general o para fines prácticos. Pero no cree que sirva para explicar qué es realmente nuestra circunstancia vital.",
+        "c": "La razón vital permite comprender la relación entre cultura y vida. Ortega defiende que los valores de la cultura necesitan apoyarse en la vida de las personas."
+      },
+      "respuesta": "b"
+    }
+  ]
+};
 
     let preguntas = data.preguntas;
     let preguntasElegidas = [];
@@ -419,13 +525,15 @@
     const startButton = document.getElementById('start-btn');
     const infoContainer = document.getElementById('info-container');
 
+    // Mostrar información inicial y habilitar el botón de inicio
     infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas. Podrás elegir cuántas usar.</p>`;
     startButton.style.display = 'block';
 
     startButton.addEventListener('click', function() {
       let numPreguntas = prompt(`El test tiene ${preguntas.length} preguntas. ¿Cuántas deseas jugar?`, preguntas.length);
-      numPreguntas = parseInt(numPreguntas);
-      if (isNaN(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
+      if (numPreguntas === null) return;
+      numPreguntas = Number(numPreguntas);
+      if (!Number.isInteger(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
         alert('Número no válido. Se jugarán todas las preguntas.');
         numPreguntas = preguntas.length;
       }
@@ -443,6 +551,7 @@
     function mostrarPregunta() {
       if (preguntaActual < preguntasElegidas.length) {
         quizContainer.innerHTML = '';
+        quizContainer.classList.remove('finished');
         // Actualizar el contador de preguntas
         document.getElementById('question-counter').textContent = `Pregunta ${preguntaActual + 1} de ${preguntasElegidas.length}`;
         quizContainer.style.display = 'block';
@@ -459,7 +568,8 @@
         opcionesArray = shuffle(opcionesArray);
 
         opcionesArray.forEach(opcionObj => {
-          let opcion = document.createElement('div');
+          let opcion = document.createElement('button');
+          opcion.type = 'button';
           opcion.classList.add('option');
           opcion.textContent = opcionObj.texto;
           opcion.dataset.valor = opcionObj.key;
@@ -469,15 +579,18 @@
           quizContainer.appendChild(opcion);
         });
       } else {
+        quizContainer.classList.add('finished');
+        document.getElementById('question-counter').textContent = '';
         quizContainer.innerHTML = `<h2>¡Test finalizado!</h2><p>Has acertado ${correctas} de ${preguntasElegidas.length} preguntas.</p>`;
         nextButton.style.display = 'none';
         restartButton.style.display = 'block';
       }
+      window.scrollTo(0, 0);
     }
 
     function validarRespuesta(elemento, respuestaCorrecta) {
       let opciones = document.querySelectorAll('.option');
-      opciones.forEach(op => op.style.pointerEvents = 'none');
+      opciones.forEach(op => op.disabled = true);
 
       if (elemento.dataset.valor === respuestaCorrecta) {
         elemento.classList.add('correct');
@@ -501,13 +614,14 @@
       preguntaActual = 0;
       correctas = 0;
       infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas.</p>`;
-      // Limpiar el contador al reiniciar
       document.getElementById('question-counter').textContent = '';
-      // Volver a mostrar el botón de inicio y los enlaces extra
       startButton.style.display = 'block';
+      // Volver a mostrar los enlaces extra al reiniciar
       document.getElementById('extra-links').style.display = 'block';
       quizContainer.innerHTML = '';
       quizContainer.style.display = 'none';
+      quizContainer.classList.remove('finished');
+      window.scrollTo(0, 0);
     });
   </script>
 </body>

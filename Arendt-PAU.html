@@ -3,118 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Textos de Arendt para la PAU. Andalucía 2026</title>
+  <!-- tomcue@iesjuandelacierva.com -->
+  <title>Textos de Hannah Arendt para la PAU. Andalucía 2027</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
-      margin: 20px;
+      margin: 0;
+      padding: 18px 16px 32px;
       text-align: center;
       background-color: #f5f8ff;
+      color: #202936;
+      line-height: 1.5;
     }
-    .question-container {
-      display: none;
-      padding: 20px;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      max-width: 600px;
-      margin: 20px auto;
-      background: #ffffff;
-      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    }
-    .option {
-      display: block;
-      padding: 10px;
-      margin: 10px 0;
-      border: 2px solid #ddd;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: background 0.3s, transform 0.2s;
-    }
-    .option:hover {
-      background: #e0ebff;
-      transform: scale(1.05);
-    }
-    .correct {
-      background: #c8e6c9;
-      border-color: green;
-    }
-    .incorrect {
-      background: #ffcdd2;
-      border-color: red;
-    }
-    #start-btn, #restart-btn {
-      margin-top: 20px;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-    }
-    #restart-btn {
-      display: none;
-      background: #28a745;
-    }
-    #next-btn {
-      position: fixed;
-      right: 20px;
-      top: 30%;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-      display: none;
-    }
-    #question-counter {
-      position: fixed;
-      right: 20px;
-      top: 37%;
-      font-size: 1.2em;
-      font-weight: bold;
-      color: #333;
-    }
-    #info-container {
-      margin-top: 20px;
-      font-size: 1.2em;
-    }
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 1.25; margin: 16px 0 6px; }
+    .author { font-size: .78rem; color: #555; margin: 0 0 14px; }
     #extra-links {
       display: block;
-      margin-top: 20px;
-      font-size: 0.9em;
-      color: #444;
-      text-align: center;
+      font-size: .78rem;
+      color: #555;
+      line-height: 1.4;
+      padding: 5px 0 12px;
+      border-bottom: 1px solid #dce3ed;
     }
-    #extra-links a {
-      color: #007BFF;
-      text-decoration: none;
+    #extra-links p { margin: 0 0 2px; }
+    .manual-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+    #extra-links a { color: #145da0; text-decoration: underline; text-underline-offset: 2px; padding: 8px 0; }
+    #info-container { margin-top: 40px; font-size: 1.05rem; }
+    #info-container:empty { display: none; }
+    #info-container p { margin: 0 0 18px; }
+    .question-container {
+      display: none;
+      padding: 24px;
+      border: 1px solid #d5deeb;
+      border-radius: 12px;
+      max-width: 700px;
+      margin: 12px auto 0;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+      text-align: left;
+      overflow-wrap: break-word;
     }
-    #extra-links a:hover {
-      text-decoration: underline;
+    .question-container h2 { font-size: 1.13rem; line-height: 1.55; margin: 0 0 20px; font-weight: 600; }
+    .option {
+      display: block;
+      width: 100%;
+      padding: 14px 15px;
+      margin: 12px 0 0;
+      border: 2px solid #dbe1e9;
+      border-radius: 9px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .option:not(:disabled):hover { background: #eaf1ff; border-color: #8eacd5; }
+      #start-btn:hover, #next-btn:hover { background: #0756ac; }
+      #restart-btn:hover { background: #176631; }
+    }
+    .option:disabled { cursor: default; opacity: 1; }
+    .option.correct { background: #c8e6c9; border-color: #287c36; }
+    .option.incorrect { background: #ffcdd2; border-color: #b4232d; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #174b93; outline-offset: 3px; }
+    #start-btn, #restart-btn, #next-btn {
+      display: none;
+      margin: 18px auto 0;
+      padding: 13px 24px;
+      min-height: 48px;
+      background: #0867c6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #start-btn { width: min(100%, 300px); font-size: 1.15rem; min-height: 56px; }
+    #restart-btn { background: #237b3e; }
+    #next-btn, #restart-btn { width: min(100%, 700px); }
+    #question-counter { margin: 18px auto 0; font-size: .95rem; font-weight: 700; color: #43536b; }
+    #question-counter:empty { display: none; }
+    .question-container.finished { text-align: center; }
+    @media (max-width: 600px) {
+      body { padding: 10px 12px 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+      h1 { margin-top: 14px; }
+      #info-container { margin-top: 36px; }
+      .question-container { padding: 16px 12px; margin-top: 8px; }
+      .question-container h2 { font-size: 1.05rem; line-height: 1.5; margin-bottom: 16px; }
+      .option { padding: 12px; margin-top: 10px; font-size: 1rem; }
+      #next-btn, #restart-btn { width: 100%; margin-top: 12px; }
+      #question-counter { margin-top: 12px; }
     }
   </style>
 </head>
 <body>
-  <h1>Comprensión lectora: textos de Arendt para la PAU. Andalucía 2026</h1>
-  <h2 style="font-size: 0.6em; color: #555;">Tomás Cuesta. IES Juan de la Cierva</h2>
-
-  <div id="info-container"></div>
-
-  <button id="start-btn" style="display:block;">Comenzar</button>
-
-  <div id="extra-links">
-    <p><strong>Manuales para el alumnado (Amazon)</strong></p>
-    <p><a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank">Itinerario Ético-Político</a></p>
-    <p><a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank">Itinerario Ontológico-Epistemológico</a></p>
-  </div>
-
-  <div id="quiz-container" class="question-container"></div>
-  <button id="next-btn">Siguiente</button>
-  <div id="question-counter"></div>
-  <button id="restart-btn">Reiniciar</button>
+  <main>
+    <div id="extra-links">
+      <p>Manuales para el alumnado (Amazon)</p>
+      <div class="manual-links">
+        <a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank" rel="noopener noreferrer">Itinerario Ético-Político</a>
+        <a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank" rel="noopener noreferrer">Itinerario Ontológico-Epistemológico</a>
+      </div>
+    </div>
+    <h1>Comprensión lectora: textos de Hannah Arendt para la PAU. Andalucía 2027</h1>
+    <p class="author">Tomás Cuesta. IES Juan de la Cierva</p>
+    <div id="info-container"></div>
+    <button id="start-btn" type="button">Comenzar</button>
+    <div id="question-counter" aria-live="polite"></div>
+    <div id="quiz-container" class="question-container"></div>
+    <button id="next-btn" type="button">Siguiente</button>
+    <button id="restart-btn" type="button">Reiniciar</button>
+  </main>
 
   <script>
+    // Función para barajar un array usando el algoritmo de Fisher–Yates
     function shuffle(array) {
       for (let i = array.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -123,406 +130,407 @@
       return array;
     }
 
+    // JSON integrado con todas las preguntas de Hannah Arendt
     const data = {
-      "preguntas": [
-        {
-          "texto": "«El agente no era un monstruo ni un demonio, y la única característica específica que se podía detectar en su pasado fue algo enteramente negativo: no era estupidez, sino una curiosa y absolutamente auténtica incapacidad para pensar.»",
-          "opciones": {
-            "a": "Lo que Arendt descubre en Eichmann no es maldad ni locura, sino la ausencia de reflexión: un hombre que actúa sin examinar lo que hace.",
-            "b": "La incapacidad de pensar de Eichmann era una forma de maldad encubierta que la burocracia nazi había sabido canalizar hacia fines criminales.",
-            "c": "La acción política requiere que el agente sea capaz de iniciar algo nuevo en el espacio público compartido con sus iguales."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Con esta expresión [la banalidad del mal] no aludía a una teoría o una doctrina, sino a algo absolutamente fáctico, al fenómeno de los actos criminales cometidos a gran escala, que no podían ser imputados a ninguna particularidad de maldad, patología o convicción ideológica.»",
-          "opciones": {
-            "a": "La banalidad del mal demuestra que la ideología totalitaria transforma a personas comunes en criminales convencidos de la justicia de sus actos.",
-            "b": "La banalidad del mal no es una tesis filosófica abstracta, sino la constatación de que crímenes masivos pueden cometerse sin que el autor tenga motivos perversos reconocibles.",
-            "c": "El pensamiento, cuando se ejerce como diálogo interior, permite al individuo examinar sus propios actos y constituye la única defensa frente al mal."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«Funcionaba en su papel de prominente criminal de guerra del mismo modo que lo había hecho bajo el régimen nazi: no tenía ni la más mínima dificultad en aceptar un conjunto enteramente distinto de reglas.»",
-          "opciones": {
-            "a": "La adaptabilidad de Eichmann a distintos marcos normativos muestra que era un cínico calculador que fingía obediencia para protegerse durante el juicio.",
-            "b": "El espacio público es el lugar donde los ciudadanos se relacionan entre iguales mediante la palabra y la persuasión, más allá de la coacción.",
-            "c": "La facilidad con que Eichmann adoptaba normas opuestas revela que no evaluaba su contenido moral, sino que simplemente se adaptaba al código vigente."
-          },
-          "respuesta": "c"
-        },
-        {
-          "texto": "«Tópicos, frases hechas, adhesiones a lo convencional, códigos estandarizados de conducta cumplen la función socialmente reconocida de protegernos frente a la realidad.»",
-          "opciones": {
-            "a": "El uso de tópicos y convenciones no es en sí mismo patológico: todos recurrimos a ellos para no quedar agotados por la presión de la realidad. El problema de Eichmann es haberlos usado como sustituto total del pensamiento.",
-            "b": "Los tópicos y frases hechas son el síntoma de una ideología totalitaria que coloniza el lenguaje para suprimir la capacidad crítica de los ciudadanos.",
-            "c": "El trabajo, a diferencia de la labor, construye un mundo artificial de objetos duraderos que nos protege de la fugacidad del proceso biológico."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«No se le había ocurrido pensar en cómo deberían ser sus últimas palabras, en caso de una sentencia de muerte que siempre había esperado.»",
-          "opciones": {
-            "a": "La natalidad es la condición que hace posible la acción: cada ser humano que llega al mundo tiene la capacidad de iniciar algo radicalmente nuevo.",
-            "b": "El discurso bajo el patíbulo revela el cinismo de Eichmann: recurrió a lugares comunes para evitar cualquier responsabilidad ante los jueces.",
-            "c": "El episodio del patíbulo muestra que la incapacidad de pensar de Eichmann era tan radical que ni siquiera ante su propia muerte produjo pensamiento propio."
-          },
-          "respuesta": "c"
-        },
-        {
-          "texto": "«¿Es posible hacer el mal cuando faltan no ya sólo los motivos reprensibles, sino también cualquier otro tipo de motivo, el más mínimo destello de interés o volición?»",
-          "opciones": {
-            "a": "Arendt se pregunta si es posible causar daño sin intención real de hacerlo, sin odio ni interés propio, lo que pondría en cuestión la idea tradicional de que el mal exige una voluntad perversa.",
-            "b": "La pregunta de Arendt apunta a que el mal solo puede cometerse cuando el agente ha renunciado completamente a su pertenencia a la comunidad política.",
-            "c": "La libertad política se realiza en el espacio público donde los ciudadanos pueden actuar y hablar como iguales, sin estar sometidos a la necesidad ni a la coacción."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«La actividad de pensar, en sí misma, el hábito de examinar y de reflexionar acerca de todo lo que acontezca, ¿puede ser una actividad de tal naturaleza que \"condicione\" a los hombres contra el mal?»",
-          "opciones": {
-            "a": "El pensamiento, al condicionarnos contra el mal, actúa como una forma de conciencia colectiva que refuerza las normas morales de la comunidad política.",
-            "b": "La labor es la actividad que corresponde al proceso biológico del cuerpo humano y asegura tanto la supervivencia individual como la continuidad de la especie.",
-            "c": "Arendt sugiere que el hábito de reflexionar puede funcionar como un freno interior frente a la acción irreflexiva y, en ese sentido, proteger al individuo frente al mal."
-          },
-          "respuesta": "c"
-        },
-        {
-          "texto": "«La incapacidad de pensar no es estupidez; la podemos hallar en gente muy inteligente, y la maldad difícilmente es su causa.»",
-          "opciones": {
-            "a": "La incapacidad de pensar no implica falta de inteligencia ni maldad: es un fenómeno distinto y más extendido que ambos, lo que lo hace especialmente peligroso.",
-            "b": "La incapacidad de pensar es una forma de estupidez moral que la educación filosófica podría corregir si se generalizara entre la población.",
-            "c": "La pluralidad humana implica que todos somos distintos entre sí, y esta diversidad es la condición específica que hace posible la acción política."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«La característica principal del pensar es que interrumpe toda acción, toda actividad ordinaria, cualquiera que ésta sea.»",
-          "opciones": {
-            "a": "La interrupción de la acción por el pensamiento muestra que la vita contemplativa es superior a la vita activa en la tradición filosófica occidental.",
-            "b": "Pensar exige detenerse: no se puede reflexionar con profundidad mientras se está inmerso en la acción, porque ambas actividades se interrumpen mutuamente.",
-            "c": "El trabajo produce un mundo artificial de objetos duraderos que trasciende la vida individual y garantiza la permanencia del mundo humano frente a la fugacidad biológica."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«Actuar y vivir en su sentido más general de inter homines esse, \"ser entre mis semejantes\", impide realmente pensar. Como lo expresó Valéry: \"Unas veces pienso y otras soy\".»",
-          "opciones": {
-            "a": "Estar inmerso en la vida con otros y reflexionar en profundidad se excluyen parcialmente: la vida activa tiende a desplazar el pensamiento, lo que explica su fragilidad.",
-            "b": "La frase de Valéry confirma que solo quienes se retiran de la vida pública pueden alcanzar la verdadera libertad del espíritu, como mostraba la tradición contemplativa.",
-            "c": "La isonomía no significa igualdad ante la ley, sino el mismo derecho de todos a participar en la actividad política, cuyo centro era hablar los unos con los otros."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Sólo la buena gente es capaz de tener mala conciencia, mientras que ésta es un fenómeno muy extraño entre los auténticos criminales.»",
-          "opciones": {
-            "a": "La acción es la única actividad que se da directamente entre hombres, sin mediación de objetos, y corresponde a la condición de la pluralidad humana.",
-            "b": "La ausencia de mala conciencia en los grandes criminales demuestra que han desarrollado una ideología que justifica sus actos como necesarios o beneficiosos.",
-            "c": "La mala conciencia presupone que el individuo aún mantiene activa la relación consigo mismo que permite examinar los propios actos; quien ha perdido esa capacidad no la experimenta."
-          },
-          "respuesta": "c"
-        },
-        {
-          "texto": "«Un objeto de pensamiento es siempre una re-presentación, es decir, algo o alguien que en realidad está ausente y sólo está presente a la mente que, en virtud de la imaginación, lo puede hacer presente en forma de imagen.»",
-          "opciones": {
-            "a": "El pensamiento trabaja con representaciones: trae a la mente, mediante la imaginación, lo que no está presente ante los sentidos, exigiendo distancia respecto a lo inmediato.",
-            "b": "La re-presentación muestra que el pensamiento es una actividad meramente subjetiva que no puede alcanzar la realidad exterior, al contrario que el conocimiento científico.",
-            "c": "El déspota, aunque domine a otros, no es libre en sentido político porque no tiene iguales con quienes actuar y hablar en el espacio común."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Cuando pienso me muevo fuera del mundo de las apariencias, incluso si mi pensar tiene que ver con objetos ordinarios dados a los sentidos.»",
-          "opciones": {
-            "a": "Al moverse fuera del mundo de las apariencias, el pensamiento demuestra su superioridad respecto a la acción, que queda encadenada al mundo sensible.",
-            "b": "La liberación prepolítica es la condición necesaria para acceder a la libertad política: quedar libre de las necesidades materiales para poder participar en la polis.",
-            "c": "Pensar, incluso sobre cosas cotidianas, implica salir del mundo de lo inmediatamente percibido: la reflexión nos traslada a otro plano distinto al de la percepción directa."
-          },
-          "respuesta": "c"
-        },
-        {
-          "texto": "«El pensar como tal, cualquier reflexión que no sirva al conocimiento y no esté guiada por fines prácticos, está \"fuera del orden\".»",
-          "opciones": {
-            "a": "El pensamiento que busca sentido, sin propósito práctico ni resultado cognitivo inmediato, no encaja bien en la vida ordinaria: es una actividad extraña al ritmo habitual de la existencia.",
-            "b": "Estar \"fuera del orden\" significa que el pensamiento es una actividad peligrosa que el poder totalitario debe eliminar para garantizar la obediencia de los ciudadanos.",
-            "c": "La vita activa comprende tres actividades fundamentales: labor, trabajo y acción, cada una correspondiente a una condición básica de la existencia humana en la Tierra."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Pensar, en su sentido no cognitivo y no especializado, no es una prerrogativa de unos pocos sino una facultad siempre presente en todos los hombres.»",
-          "opciones": {
-            "a": "Al ser una facultad universal, el pensamiento garantiza que cualquier persona que lo ejercite será capaz de resistir la manipulación ideológica y el mal colectivo.",
-            "b": "El pensamiento como búsqueda de sentido no está reservado a filósofos o personas cultas: es una capacidad que pertenece a cualquier ser humano, independientemente de su formación.",
-            "c": "La banalidad del mal no alude a la trivialidad del crimen, sino al hecho de que puede surgir de la simple ausencia de reflexión en personas aparentemente normales."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«Aquí no nos ocupábamos de la maldad, sino del mal; no del pecado y los grandes villanos, sino de la persona normal, no mala, que no tiene especiales motivos y que por esta razón es capaz de infinito mal.»",
-          "opciones": {
-            "a": "Arendt distingue entre maldad —propia de los grandes villanos con motivaciones fuertes— y el mal moderno, que puede surgir de personas corrientes que simplemente no examinan lo que hacen.",
-            "b": "La persona normal es capaz de mal porque ha sido despojada de su identidad política por el régimen totalitario, que destruye la pluralidad y la acción libre.",
-            "c": "El trabajo concede permanencia al mundo humano construyendo objetos duraderos que trascienden la existencia individual y crean un entorno artificial estable."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«El pensar no crea valores, no descubrirá, de una vez por todas, lo que es \"el bien\", y no confirma, más bien disuelve, las reglas establecidas de conducta.»",
-          "opciones": {
-            "a": "Al disolver las reglas establecidas, el pensamiento puede volverse políticamente destructivo si no está orientado por principios de justicia que lo encaucen hacia el bien común.",
-            "b": "El pensamiento no produce certezas morales definitivas: su función es poner en cuestión lo dado por supuesto, disolviendo hábitos y convicciones no examinadas, no fundando una nueva ética.",
-            "c": "La condición humana de la natalidad conecta directamente con la acción, porque cada recién llegado al mundo tiene la capacidad de empezar algo nuevo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«Cuando todo el mundo se deja llevar irreflexivamente por lo que todos los demás hacen o creen, aquellos que piensan son arrancados de su escondite porque su rechazo a participar llama la atención.»",
-          "opciones": {
-            "a": "En momentos de crisis colectiva, el simple hecho de detenerse a pensar y no seguir la corriente puede convertirse en sí mismo en una forma de acción política.",
-            "b": "La resistencia de los que piensan frente a la mayoría irreflexiva demuestra que la vita contemplativa es la verdadera forma de libertad política en momentos de totalitarismo.",
-            "c": "En la polis griega, los ciudadanos regulaban sus asuntos hablando y persuadiéndose entre sí, salvo en situaciones de guerra donde era necesario el mando."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«El elemento de purgación contenido en el pensamiento, la mayéutica socrática, que saca a la luz las implicaciones de las opiniones no examinadas, y por lo tanto las destruye, es implícitamente político.»",
-          "opciones": {
-            "a": "La conciencia moral es el subproducto del pensamiento entendido como diálogo interior, el \"dos en uno\" que permite al individuo examinarse a sí mismo.",
-            "b": "La mayéutica socrática es política porque permite al filósofo guiar a los ciudadanos hacia la verdad, ejerciendo así un liderazgo legítimo en la vida de la polis.",
-            "c": "El pensamiento socrático tiene un efecto político porque al examinar y disolver las opiniones no cuestionadas libera la capacidad de juzgar de forma autónoma."
-          },
-          "respuesta": "c"
-        },
-        {
-          "texto": "«La facultad de juzgar particulares, la capacidad de decir \"esto está mal\", \"esto es bello\", no coincide con la facultad de pensar. El pensar opera con lo invisible; el juzgar siempre se ocupa de particulares y cosas que están a mano.»",
-          "opciones": {
-            "a": "La distinción entre pensar y juzgar implica que solo los filósofos pueden pensar bien, mientras que el juicio, por ser más inmediato, está al alcance de cualquier ciudadano.",
-            "b": "Pensar y juzgar son facultades distintas: la primera trabaja con lo ausente en un plano interior, la segunda evalúa situaciones concretas presentes. Pero ambas se necesitan mutuamente.",
-            "c": "La isonomía es la igualdad de los ciudadanos ante la ley, mientras que la isegoría garantiza la libertad de expresión en el espacio público de la polis griega."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«Si el pensar, el dos en uno del diálogo silencioso, actualiza la diferencia dentro de nuestra identidad, entonces el juzgar realiza el pensamiento, lo hace manifiesto en el mundo de las apariencias.»",
-          "opciones": {
-            "a": "El \"dos en uno\" del pensamiento permite al individuo separarse completamente del mundo exterior y alcanzar una forma de libertad que la acción política nunca puede proporcionar.",
-            "b": "El pensamiento elabora en el interior; el juicio hace visible ese trabajo interior en el mundo. Son dos momentos de un mismo proceso: el pensamiento libera el juicio y el juicio realiza el pensamiento.",
-            "c": "La acción política es la única actividad que se da entre hombres sin mediación de cosas y corresponde a la condición de la pluralidad: que los hombres viven juntos pero son distintos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«La manifestación del viento del pensar no es el conocimiento; es la capacidad de distinguir lo bueno de lo malo, lo bello de lo feo. Y esto puede prevenir catástrofes, al menos para mí.»",
-          "opciones": {
-            "a": "La capacidad de distinguir lo bueno de lo malo es una facultad innata que todos poseemos, independientemente de si pensamos o no, porque forma parte de la naturaleza humana.",
-            "b": "La libertad política griega se define negativamente como no ser dominado y no dominar, y positivamente como participar en un espacio que solo existe entre iguales.",
-            "c": "El pensamiento no produce verdades científicas sino capacidad de discernimiento moral; y en momentos críticos, ese discernimiento puede evitar que uno contribuya a la catástrofe."
-          },
-          "respuesta": "c"
-        },
-        {
-          "texto": "«La pregunta por el sentido de la política y la desconfianza frente a ella son muy antiguas, tanto como la tradición de la filosofía política. Se remontan a Platón y quizá incluso a Parménides.»",
-          "opciones": {
-            "a": "La desconfianza filosófica hacia la política no es moderna: nace con la propia tradición filosófica, desde sus orígenes en la experiencia concreta de los filósofos con la polis.",
-            "b": "La desconfianza de Platón hacia la política se debe a que el filósofo, por su acceso a la verdad, es naturalmente superior al ciudadano ordinario que solo maneja opiniones.",
-            "c": "La conciencia moral, subproducto del pensamiento, es el freno interior que puede impedir que el individuo colabore con el mal en momentos de crisis colectiva."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Casi todas las determinaciones o definiciones de lo político que hallamos en nuestra tradición son, por su auténtico contenido, justificaciones. Todas vienen a designar la política como un medio para un fin más elevado.»",
-          "opciones": {
-            "a": "Definir la política como medio para un fin superior es correcto, porque la política solo cobra sentido cuando sirve a valores que la trascienden, como la justicia o el bien común.",
-            "b": "La tradición filosófica no ha pensado la política desde sí misma, sino como instrumento al servicio de algo superior: la seguridad, la felicidad, la justicia o la posibilidad de contemplación.",
-            "c": "El trabajo es la actividad que construye un mundo artificial de objetos duraderos, distinto del ciclo natural repetitivo en que se inscribe la labor."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«La política, se dice, es una necesidad ineludible para la vida humana. Puesto que el hombre no es autárquico sino que depende en su existencia de otros, el cuidado de ésta debe concernir a todos.»",
-          "opciones": {
-            "a": "La visión dominante reduce la política a una función de gestión colectiva: como los seres humanos dependen unos de otros para sobrevivir, la política sería el mecanismo que organiza esa dependencia.",
-            "b": "La dependencia mutua de los seres humanos justifica plenamente que la política sea entendida como una necesidad ineludible, porque sin ella la convivencia sería imposible.",
-            "c": "La vita activa designa tres actividades fundamentales: labor, trabajo y acción, que corresponden a las condiciones básicas bajo las que el ser humano vive en la Tierra."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Aristóteles no se refería de ninguna manera a que todos los hombres fueran políticos o a que en cualquier parte donde viviesen hombres hubiera política. De su definición quedaban excluidos no sólo los esclavos sino también los bárbaros de reinos asiáticos regidos despóticamente.»",
-          "opciones": {
-            "a": "La interpretación errónea de Aristóteles es comprensible porque en la filosofía moderna se identificó la política con cualquier forma de organización social estable.",
-            "b": "El pensamiento, al interrumpir la acción ordinaria, crea el espacio interior necesario para el juicio, que es la facultad más política de todas las capacidades mentales.",
-            "c": "Arendt corrige un malentendido extendido: cuando Aristóteles llamó al ser humano animal político no estaba diciendo que toda convivencia es política, sino que el ser humano tiene la capacidad específica de vivir en la polis."
-          },
-          "respuesta": "c"
-        },
-        {
-          "texto": "«La política, en el sentido de Aristóteles, no es en absoluto una obviedad ni se encuentra dondequiera que los hombres convivan. Según los griegos, sólo hubo política en Grecia, e incluso allí por un espacio de tiempo relativamente corto.»",
-          "opciones": {
-            "a": "Para los griegos, la política no era una realidad universal y permanente, sino una experiencia histórica excepcional: apareció solo en la polis y durante un período limitado.",
-            "b": "Que la política solo existiera en Grecia durante un tiempo breve demuestra que es una realidad frágil que debe ser continuamente renovada por cada generación de ciudadanos.",
-            "c": "La condición humana no equivale a la naturaleza humana: las condiciones de la existencia influyen sobre el ser humano, pero no determinan por completo su identidad."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Lo que distinguía la convivencia humana en la polis de otras formas de convivencia era la libertad. Pero esto no significa que lo político se entendiera como un medio para posibilitar la libertad.»",
-          "opciones": {
-            "a": "Que la libertad sea el contenido de la política griega confirma que la vita contemplativa fue siempre subordinada a la vita activa en el pensamiento griego clásico.",
-            "b": "En la polis, la libertad no era el resultado externo de la política, sino su contenido mismo: ser libre y participar en la vida política eran, en cierto sentido, una misma cosa.",
-            "c": "La labor asegura la supervivencia individual y la continuidad de la especie porque corresponde al proceso biológico del cuerpo: su crecimiento, metabolismo y decadencia."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«Para poder vivir en una polis, el hombre ya debía ser libre en otro aspecto: como esclavo, no podía estar sometido a la coacción de ningún otro ni, como laborante, a la necesidad de ganarse el pan diario.»",
-          "opciones": {
-            "a": "La participación política exigía una condición previa: quedar liberado de las obligaciones materiales de la supervivencia. Quien debía trabajar para vivir o era esclavo no podía acceder a la libertad política.",
-            "b": "La exigencia de liberación previa para participar en la polis muestra que la libertad política griega era compatible con la esclavitud porque se basaba en una concepción elitista del ser humano.",
-            "c": "El juicio es la facultad que hace manifiesto en el mundo de las apariencias el trabajo interior del pensamiento, permitiendo decir en situaciones concretas qué está bien o mal."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«A diferencia de toda forma de explotación capitalista, los Antiguos explotaban a los esclavos para liberar completamente a los señores de la labor, de manera que éstos pudieran entregarse a la libertad de lo político.»",
-          "opciones": {
-            "a": "La esclavitud antigua no buscaba acumular riqueza sino liberar a los ciudadanos de la necesidad material para que pudieran participar en la vida política.",
-            "b": "La descripción de la esclavitud antigua revela que Arendt considera la explotación un mal menor cuando sirve a fines políticos más elevados como la libertad de los ciudadanos.",
-            "c": "La banalidad del mal muestra que los crímenes masivos no requieren motivaciones fuertes ni ideología fanática: basta con que el pensamiento esté ausente en personas comunes."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«En la polis, el sentido de lo político era que los hombres se relacionaran entre ellos en libertad, más allá de la violencia, la coacción y el dominio, iguales con iguales.»",
-          "opciones": {
-            "a": "El sentido de la política en la polis no era gestionar necesidades sino posibilitar relaciones libres entre iguales, sin coacción ni jerarquía permanente.",
-            "b": "La igualdad política de la polis era un ideal que Arendt propone recuperar hoy mediante instituciones democráticas que garanticen la participación de todos los ciudadanos.",
-            "c": "El pensar opera siempre con representaciones de lo ausente y por eso exige distanciarse del mundo de las apariencias, aunque esa distancia pueda producirse mentalmente."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Sin los demás, que son mis iguales, no hay libertad. Por eso quien domina sobre los demás puede que sea más feliz y digno de envidia que aquellos a los que domina, pero no más libre.»",
-          "opciones": {
-            "a": "Que quien domina no sea libre demuestra que el poder político corrompe siempre al que lo ejerce y que la única forma de preservar la libertad es renunciar a cualquier forma de autoridad.",
-            "b": "La libertad política no pertenece al individuo solo, sino al espacio entre iguales: quien domina a otros puede ser más poderoso, pero ha salido del único espacio donde la libertad existe.",
-            "c": "La acción humana corresponde a la condición de la pluralidad y es la única actividad que se da directamente entre hombres, sin mediación de objetos ni de procesos biológicos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«Isonomía no significa que todos sean iguales ante la ley, sino simplemente que todos tienen el mismo derecho a la actividad política, que era preferentemente la de hablar los unos con los otros.»",
-          "opciones": {
-            "a": "La isonomía griega no es igualdad jurídica en sentido moderno sino igualdad en el acceso a la participación política, cuya forma central era hablar y ser escuchado entre iguales.",
-            "b": "La diferencia entre la isonomía griega y la igualdad moderna es solo de alcance: los griegos la restringían a los ciudadanos libres, mientras que hoy la extendemos a todos los seres humanos.",
-            "c": "La incapacidad de pensar no es estupidez ni maldad: es un fenómeno mucho más frecuente que ambas, lo que la convierte en la fuente más peligrosa del mal moderno."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Hablar en la forma de ordenar, y escuchar en la forma de obedecer no eran libertad de palabra porque estaban vinculados a un proceso determinado no por el hablar sino por el hacer o el laborar.»",
-          "opciones": {
-            "a": "La distinción entre mandar y hablar muestra que Arendt rechaza toda forma de autoridad en la política, incluidas las que se legitiman mediante el consenso democrático.",
-            "b": "El trabajo crea un mundo artificial que trasciende la existencia individual: sus objetos son duraderos y constituyen el entorno estable dentro del cual transcurre la vida humana.",
-            "c": "Mandar y obedecer no son formas auténticas de la palabra política: pertenecen al ámbito de la necesidad y la jerarquía. Solo el diálogo entre iguales constituye verdadera acción política."
-          },
-          "respuesta": "c"
-        },
-        {
-          "texto": "«Para la libertad no es necesaria una democracia igualitaria en el sentido moderno sino una esfera restringida, en la que al menos unos pocos se relacionen los unos con los otros como iguales entre iguales. Esta igualdad no tiene nada que ver con la justicia.»",
-          "opciones": {
-            "a": "Al afirmar que la libertad no necesita democracia universal, Arendt defiende implícitamente un modelo aristocrático de política que excluye a las mayorías de la participación.",
-            "b": "Arendt distingue libertad política de justicia social: la libertad política solo exige que exista un espacio donde algunos puedan actuar como iguales, lo que no implica que ese espacio sea justo en sentido moderno.",
-            "c": "La labor corresponde al proceso biológico del cuerpo y asegura la supervivencia de la especie, mientras que el trabajo produce el mundo artificial de objetos que da estabilidad a la existencia."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«Lo decisivo de esta libertad política es su vínculo a un espacio. Quien abandona su polis o es desterrado pierde no sólo su hogar o su patria sino también el único espacio en que podía ser libre.»",
-          "opciones": {
-            "a": "La libertad política no es una propiedad interior del individuo: depende de la existencia efectiva de un espacio público compartido. Quien pierde ese espacio pierde también la libertad.",
-            "b": "El vínculo entre libertad y espacio muestra que la patria y la identidad cultural son condiciones necesarias de la libertad política, sin las cuales el individuo queda desamparado.",
-            "c": "El pensamiento se ocupa siempre de objetos ausentes: para pensar en alguien es necesario que no esté presente ante los sentidos, porque la presencia directa impide la reflexión."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Los griegos sabían por propia experiencia que un tirano razonable era una gran ventaja para la prosperidad de la ciudad y el florecimiento de las artes. Sólo que así se acababa con la libertad.»",
-          "opciones": {
-            "a": "El tirano razonable demuestra que la libertad política es un lujo que las ciudades solo pueden permitirse cuando han alcanzado un nivel suficiente de prosperidad y seguridad.",
-            "b": "Un gobierno eficaz y benevolente puede garantizar prosperidad y cultura, pero si suprime el trato libre entre iguales elimina la libertad política aunque la ciudad florezca materialmente.",
-            "c": "La mala conciencia presupone mantener activa la relación del individuo consigo mismo; quienes cometen grandes crímenes raramente la experimentan porque han perdido esa capacidad reflexiva."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«Se expulsaba a los ciudadanos a sus hogares y el espacio en que se daba el trato libre entre iguales, el ágora, quedaba desierto. La libertad ya no tenía espacio y esto significaba que ya no había libertad política.»",
-          "opciones": {
-            "a": "La imagen del ágora vacía es la imagen de la pérdida de la política: cuando los ciudadanos son recluidos en el ámbito privado, el espacio público donde se ejercía la libertad desaparece.",
-            "b": "El ágora desierto ilustra cómo el totalitarismo destruye la vita activa en su conjunto, eliminando no solo la acción sino también el trabajo y la labor como formas de resistencia.",
-            "c": "La pluralidad es la condición específica de la política: que los seres humanos viven juntos pero son distintos entre sí, lo que hace posible la acción y la novedad en el mundo común."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Precisamente necesario lo político no lo es, puesto que sólo empieza donde acaba el reino de las necesidades materiales y la violencia física.»",
-          "opciones": {
-            "a": "Que lo político no sea necesario significa que las sociedades pueden renunciar a él sin grandes pérdidas, siempre que existan instituciones eficaces para garantizar el orden y el bienestar.",
-            "b": "El pensamiento disuelve las reglas establecidas de conducta sin crear valores nuevos, lo que en momentos de crisis libera la capacidad de juzgar de forma autónoma y responsable.",
-            "c": "La política no es una necesidad natural como el hambre o la reproducción: solo puede aparecer cuando la necesidad y la violencia han dejado de regir como principio ordenador de la vida colectiva."
-          },
-          "respuesta": "c"
-        },
-        {
-          "texto": "«Desde un punto de vista histórico, solamente unas pocas grandes épocas han conocido y hecho realidad lo político. Sin embargo, estos pocos grandes casos afortunados de la historia son decisivos.»",
-          "opciones": {
-            "a": "La política en sentido pleno ha existido muy pocas veces en la historia, pero esos escasos momentos son referencias conceptuales decisivas porque son los únicos donde se muestra qué puede ser la política cuando se realiza de verdad.",
-            "b": "Que solo unas pocas épocas hayan conocido la política demuestra que el ideal político de Arendt es utópico y difícilmente aplicable a las condiciones de las sociedades modernas.",
-            "c": "La conciencia es el subproducto del pensamiento como diálogo interior: la relación del individuo consigo mismo que Sócrates fue el primero en descubrir y hacer filosóficamente relevante."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "«Estos pocos grandes casos son modélicos, no porque puedan copiarse sino porque ciertas ideas y conceptos que durante un breve período fueron plena realidad son determinantes también para las épocas a las que una plena experiencia de lo político les es negada.»",
-          "opciones": {
-            "a": "Que los modelos históricos no puedan copiarse significa que Arendt renuncia a cualquier proyecto político concreto y limita su filosofía a un análisis puramente retrospectivo.",
-            "b": "Las experiencias históricas de política libre son modelos no para ser imitados, sino como referencias conceptuales que permiten comprender qué es la política incluso en épocas que ya no pueden vivirla directamente.",
-            "c": "El juicio es la facultad más política de las capacidades mentales: permite evaluar situaciones particulares sin limitarse a aplicar reglas generales aprendidas de antemano."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«Una breve retrospectiva sobre aquello que en origen se vinculaba al concepto de lo político nos proteja del prejuicio moderno de que la política es una necesidad ineludible y de que la ha habido siempre y por doquier.»",
-          "opciones": {
-            "a": "Arendt critica el prejuicio moderno sobre la política porque quiere demostrar que en las sociedades contemporáneas la auténtica política ha sido sustituida por la administración burocrática.",
-            "b": "La vita activa fue subordinada a la vita contemplativa en toda la tradición filosófica occidental, incluyendo los intentos de Marx y Nietzsche por invertir esa jerarquía.",
-            "c": "El objetivo del recorrido histórico de Arendt no es nostalgia por el pasado, sino liberar al pensamiento político del prejuicio de que la política es algo universal y permanente en toda convivencia humana."
-          },
-          "respuesta": "c"
-        },
-        {
-          "texto": "«Con-ciencia [...] significa \"conocer conmigo y por mí mismo\", un tipo de conocimiento que se actualiza en cada proceso de pensamiento.»",
-          "opciones": {
-            "a": "La conciencia moral es la voz de la comunidad política interiorizada por el individuo, y por eso desaparece cuando el régimen totalitario destruye el espacio público compartido.",
-            "b": "La conciencia moral no es un código externo de normas, sino un saber interior que se activa cuando uno reflexiona sobre sus propios actos: es el producto del pensamiento entendido como diálogo consigo mismo.",
-            "c": "La libertad política en el sentido griego requiere un espacio concreto: quien abandona la polis o es desterrado pierde el único lugar donde podía ejercerla entre iguales."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "«Hay que distinguir entre la liberación prepolítica, que es un fin que puede conseguirse mediante medios, y la libertad que se realiza en la polis, que es el sentido de lo político y no su fin.»",
-          "opciones": {
-            "a": "La liberación prepolítica y la libertad política son en realidad dos aspectos del mismo proceso: solo quien ha sido liberado de la necesidad puede comprender verdaderamente qué es la libertad.",
-            "b": "Arendt separa dos cosas distintas: quedar libre de la necesidad (liberación, condición previa) y la libertad que se ejerce en el espacio político (que no es el resultado de la política sino su propio contenido).",
-            "c": "La acción es la actividad más cercana a la natalidad porque el recién llegado al mundo aporta la capacidad de comenzar algo nuevo, constituyendo la condición de la novedad en la historia."
-          },
-          "respuesta": "b"
-        }
-      ]
-    };
+  "preguntas": [
+    {
+      "texto": "Sin embargo, a pesar de lo monstruoso de los actos, el agente no era un monstruo ni un demonio, y la única característica específica que se podía detectar en su pasado, así como en su conducta a lo largo del juicio y del examen policial previo fue algo enteramente negativo: no era estupidez, sino una curiosa y absolutamente auténtica incapacidad para pensar.",
+      "opciones": {
+        "a": "La banalidad del mal consiste en que personas con una gran maldad consiguen ocultarla. Su capacidad de pensar les permite disimular sus verdaderas intenciones.",
+        "b": "Arendt observa en Eichmann un caso de banalidad del mal. Sus crímenes son enormes, pero lo que distingue al agente es su incapacidad para pensar.",
+        "c": "La natalidad significa que cada persona puede iniciar algo nuevo en el mundo. Por eso el nacimiento está relacionado con la capacidad humana de actuar."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Hace algunos años, en mi reportaje sobre el proceso de Eichmann en Jerusalén, hablé de «la banalidad del mal», y con esta expresión no aludía a una teoría o una doctrina, sino a algo absolutamente fáctico, al fenómeno de los actos criminales, cometidos a gran escala, que no podían ser imputados a ninguna particularidad de maldad, patología o convicción ideológica de la gente, cuya única nota distintiva personal era quizás una extraordinaria superficialidad.",
+      "opciones": {
+        "a": "La banalidad del mal es una doctrina según la cual los crímenes dejan de ser graves cuando sus autores se limitan a seguir las órdenes recibidas.",
+        "b": "La banalidad del mal describe un hecho observado por Arendt. Se pueden cometer crímenes enormes sin que sus autores tengan una maldad excepcional o motivos perversos.",
+        "c": "El trabajo construye el mundo humano mediante objetos que perduran. Se diferencia de la labor porque sus productos no se consumen necesariamente en cuanto se producen."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Funcionaba en su papel de prominente criminal de guerra, del mismo modo que lo había hecho bajo el régimen nazi: no tenía ni la más mínima dificultad en aceptar un conjunto enteramente distinto de reglas. Sabía que lo que antes consideraba su deber, ahora era definido como un crimen, y aceptó este nuevo código de juicio como si no fuera más que otra regla de lenguaje distinta.",
+      "opciones": {
+        "a": "Eichmann conservó siempre las mismas reglas de conducta porque había examinado sus motivos. Su juicio moral le impedía aceptar normas que contradijeran las que conocía anteriormente.",
+        "b": "Eichmann aceptó las nuevas normas con la misma facilidad que las anteriores. No ejercía su juicio moral, sino que se adaptaba a las reglas vigentes.",
+        "c": "El terror totalitario destruye los vínculos entre las personas. Al aislarlas y dificultar que actúen juntas, contribuye a eliminar las condiciones de la libertad política."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Tópicos, frases hechas, adhesiones a lo convencional, códigos estandarizados de conducta y de expresión cumplen la función socialmente reconocida de protegernos frente a la realidad, es decir, frente a los requerimientos que sobre nuestra atención pensante ejercen todos los acontecimientos y hechos en virtud de su misma existencia. Si siempre fuéramos sensibles a este requerimiento, pronto estaríamos exhaustos; Eichmann se distinguía únicamente en que pasó por alto todas estas solicitudes.",
+      "opciones": {
+        "a": "Las frases hechas son siempre una prueba de incapacidad para pensar. Cualquier persona que recurra a expresiones habituales deja por completo de examinar la realidad.",
+        "b": "Todos utilizamos expresiones habituales para evitar tener que reflexionar sobre cada hecho. Eichmann se distinguía porque no atendía a ninguna de las exigencias de la realidad.",
+        "c": "Una casa construida por una persona puede seguir siendo utilizada por otras muchas. El mundo que fabricamos puede durar más que la vida de sus creadores."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "No se le había ocurrido pensar en cómo deberían ser sus últimas palabras, en caso de una sentencia de muerte que siempre había esperado, del mismo modo que sus incoherencias y flagrantes contradicciones a lo largo del juicio no lo habían incomodado.",
+      "opciones": {
+        "a": "Eichmann preparó cuidadosamente sus últimas palabras para explicar sus decisiones. Su conducta muestra que había examinado sus actos y comprendía perfectamente las contradicciones de sus declaraciones.",
+        "b": "Eichmann no había reflexionado siquiera sobre lo que diría al morir. Tampoco le preocupaban las contradicciones que aparecían en sus declaraciones durante el juicio.",
+        "c": "Una persona puede llegar a dominar a muchas otras sin ser por ello más libre. La libertad exige relacionarse con quienes tienen la misma condición que ella."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "¿Es posible hacer el mal, los pecados de omisión y también los de comisión, cuando faltan no ya sólo los «motivos reprensibles» (como los denomina la ley), sino también cualquier otro tipo de motivo, el más mínimo destello de interés o volición? La maldad, comoquiera que la definamos, «este estar resuelto a ser un villano», ¿no es una condición necesaria para hacer el mal?",
+      "opciones": {
+        "a": "Para Arendt, los crímenes graves siempre requieren una voluntad malvada. Si alguien no desea causar daño a otras personas, es imposible que cometa un gran mal.",
+        "b": "Arendt se pregunta si alguien puede hacer el mal sin tener motivos perversos ni otros intereses personales. Cuestiona que sea necesario querer ser una persona malvada.",
+        "c": "Para los antiguos griegos, no bastaba con vivir juntos para hacer política. Había formas de convivencia en las que unos mandaban y los demás obedecían."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Se imponía la siguiente pregunta: la actividad de pensar, en sí misma, el hábito de examinar y de reflexionar acerca de todo lo que acontezca o llame la atención, independientemente de su contenido específico o de sus resultados, ¿puede ser una actividad de tal naturaleza que «condicione» a los hombres contra el mal […]",
+      "opciones": {
+        "a": "El pensamiento garantiza una conducta buena porque nos proporciona reglas morales definitivas. Una vez conocidas esas reglas, podemos aplicarlas a cualquier situación sin volver a examinarlas.",
+        "b": "Arendt pregunta si el hábito de pensar puede ayudarnos a no hacer el mal. Lo importante aquí es el ejercicio de la reflexión, no su resultado concreto.",
+        "c": "Fabricar una mesa es distinto de preparar una comida. En el primer caso, el resultado puede durar muchos años; en el segundo, se consume al utilizarlo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La incapacidad de pensar no es estupidez; la podemos hallar en gente muy inteligente, y la maldad difícilmente es su causa, aunque sólo sea porque la ausencia de pensamiento y la estupidez son fenómenos mucho más frecuentes que la maldad. El problema radica precisamente en el hecho de que para causar un gran mal no es necesario un mal corazón, fenómeno relativamente raro.",
+      "opciones": {
+        "a": "La incapacidad de pensar es una forma de estupidez que solo aparece en personas poco inteligentes. Los individuos cultos quedan protegidos de ella por su formación.",
+        "b": "Una persona inteligente también puede dejar de pensar. Para causar un gran mal no hace falta ser una persona malvada ni tener una capacidad intelectual escasa.",
+        "c": "El hecho de que una ciudad sea rica y próspera no significa que sus habitantes sean libres. Pueden vivir cómodamente bajo el dominio de un tirano."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La característica principal del pensar es que interrumpe toda acción, toda actividad ordinaria, cualquiera que ésta sea.",
+      "opciones": {
+        "a": "El pensamiento se realiza mejor cuando estamos ocupados en una actividad. Para reflexionar sobre nuestras acciones necesitamos seguir realizándolas, sin separarnos en ningún momento de ellas.",
+        "b": "Pensar exige interrumpir lo que estamos haciendo. Aunque la actividad que realizamos sea una tarea cotidiana, debemos dejarla momentáneamente para poder concentrarnos en nuestra reflexión.",
+        "c": "Los griegos consideraban que hablar con otros ciudadanos era distinto de dar órdenes. Al dar órdenes no se trata al destinatario como a un interlocutor igual."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Actuar y vivir en su sentido más general de inter homines esse, «ser entre mis semejantes» -el equivalente latino de estar vivo-, impide realmente pensar. Como lo expresó en una ocasión Valéry: «Unas veces pienso y otras soy».",
+      "opciones": {
+        "a": "La vida del espíritu solo es posible mientras estamos hablando con los demás. El diálogo interior no puede desarrollarse cuando nos retiramos de la vida cotidiana.",
+        "b": "Arendt distingue la vida activa y el pensamiento. Mientras estamos absorbidos por nuestras actividades entre otras personas, no podemos dedicarnos al mismo tiempo a reflexionar.",
+        "c": "La burocracia puede separar la ejecución de las órdenes de la responsabilidad personal. Quien actúa dentro de ella puede verse como una pieza de una organización."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por último, ¿no se refuerza la urgencia de estas cuestiones por el hecho bien conocido y alarmante de que sólo la buena gente es capaz de tener mala conciencia, mientras que ésta es un fenómeno muy extraño entre los auténticos criminales? Una buena conciencia no existe sino como ausencia de una mala.",
+      "opciones": {
+        "a": "La mala conciencia aparece sobre todo en quienes cometen grandes crímenes. Arendt considera que cuanto más grave es una acción, mayor es necesariamente el remordimiento posterior.",
+        "b": "Arendt señala un hecho sorprendente sobre la conciencia moral. Las personas buenas pueden sentir remordimientos, mientras que entre los grandes criminales esta experiencia resulta poco frecuente.",
+        "c": "Quien era expulsado de su ciudad en la Grecia antigua perdía más que su hogar. Perdía también la compañía de las personas con quienes podía actuar libremente."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Un objeto de pensamiento es siempre una re-presentación, es decir, algo o alguien que en realidad está ausente y sólo está presente a la mente que, en virtud de la imaginación, lo puede hacer presente en forma de imagen.",
+      "opciones": {
+        "a": "El pensamiento necesita tener delante los objetos sobre los que reflexiona. La imaginación impide pensar correctamente porque sustituye esos objetos por imágenes de una realidad inexistente.",
+        "b": "La imaginación permite hacer presente en nuestra mente algo que está ausente. El pensamiento no necesita que el objeto sobre el que reflexionamos esté ante nosotros.",
+        "c": "Para Arendt, ninguna persona queda libre de responder por sus actos solo porque otra se los haya ordenado. Cumplir una orden no justifica cualquier conducta."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "En otras palabras, cuando pienso me muevo fuera del mundo de las apariencias, incluso si mi pensar tiene que ver con objetos ordinarios dados a los sentidos y no con objetos invisibles como, por ejemplo, conceptos o ideas, el viejo dominio del pensamiento metafísico.",
+      "opciones": {
+        "a": "La vida del espíritu exige abandonar definitivamente los objetos cotidianos. Solo podemos pensar sobre ideas abstractas que no tengan ninguna relación con las experiencias de nuestros sentidos.",
+        "b": "La vida del espíritu exige alejarnos de lo que percibimos directamente. Esto ocurre incluso cuando reflexionamos sobre personas o cosas que conocemos de nuestra vida diaria.",
+        "c": "En la acción, la natalidad se manifiesta como capacidad de comenzar algo nuevo. No se limita al nacimiento biológico de los seres humanos en el mundo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El pensar como tal, no sólo el pensamiento acerca de los eventos o fenómenos extraordinarios o acerca de las viejas cuestiones de la metafísica, sino también cualquier reflexión que hagamos que no sirva al conocimiento y que no esté guiada por fines prácticos, está, como ya señalara Heidegger, «fuera del orden».",
+      "opciones": {
+        "a": "En la vida del espíritu, pensar y conocer son para Arendt la misma actividad. Toda reflexión sirve para obtener conocimientos comprobables o para alcanzar fines prácticos.",
+        "b": "Arendt considera que una reflexión sin finalidad práctica ni búsqueda de conocimiento se aparta de las actividades habituales. El pensamiento busca sentido, no un resultado útil.",
+        "c": "Quienes se reúnen para tratar asuntos comunes pueden iniciar algo que no existía antes. Esa posibilidad no depende exclusivamente de las instituciones que ya han recibido."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pensar, en su sentido no cognitivo y no especializado, concebido como una necesidad natural de la vida humana, como la actualización de la diferencia dada en la conciencia, no es una prerrogativa de unos pocos sino una facultad siempre presente en todos los hombres; por lo mismo, la incapacidad de pensar no es la «prerrogativa» de los que carecen de potencia cerebral, sino una posibilidad siempre presente para todos -incluidos los científicos, investigadores y otros especialistas en actividades mentales- de evitar aquella relación consigo mismo cuya posibilidad e importancia Sócrates fue el primero en descubrir.",
+      "opciones": {
+        "a": "El diálogo interior está reservado a personas con una formación filosófica avanzada. Los demás seres humanos pueden adquirir conocimientos, pero no son capaces de reflexionar por sí mismos.",
+        "b": "El pensamiento es una facultad que todos poseemos, no solo los especialistas. También una persona muy inteligente puede renunciar a mantener el diálogo interior consigo misma.",
+        "c": "El espacio público permite que personas diferentes actúen y hablen entre iguales. Por eso Arendt vincula la libertad política con la existencia de un mundo compartido."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Aquí no nos ocupábamos de la maldad, a la que la religión y la literatura han intentado pasar cuentas, sino del mal; no del pecado y los grandes villanos, que se convirtieron en héroes negativos en la literatura y que habitualmente actuaban por envidia o resentimiento, sino de la persona normal, no mala, que no tiene especiales motivos y que por esta razón es capaz de infinito mal; a diferencia del villano, no encuentra nunca su catástrofe de medianoche.",
+      "opciones": {
+        "a": "La banalidad del mal se explica por sentimientos de odio y deseos de venganza. Las personas corrientes solo pueden cometer grandes crímenes si experimentan esas emociones.",
+        "b": "La banalidad del mal se refiere aquí al daño que puede realizar una persona corriente sin motivos especiales. Arendt lo distingue del causado por villanos resentidos.",
+        "c": "La condición humana no es una naturaleza fija que determine por completo nuestra existencia. Comprende las circunstancias en las que vivimos y podemos actuar junto a otros."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Ya que el pensar, como tal, beneficia poco a la sociedad, mucho menos que la sed de conocimiento en que es usado como instrumento para otros propósitos. No crea valores, no descubrirá, de una vez por todas, lo que es «el bien», y no confirma, más bien disuelve, las reglas establecidas de conducta.",
+      "opciones": {
+        "a": "La función del pensamiento es establecer un conjunto definitivo de valores. Cuando hemos descubierto esas reglas de conducta, ya no hace falta que volvamos a cuestionarlas.",
+        "b": "Pensar no nos proporciona reglas morales definitivas ni una definición fija del bien. Su función es poner en cuestión las normas que habitualmente aceptamos sin examinarlas.",
+        "c": "En la ciudad griega, los ciudadanos no entendían la libertad como una recompensa por participar en política. Eran libres mientras trataban sus asuntos comunes entre iguales."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Cuando todo el mundo se deja llevar irreflexivamente por lo que todos los demás hacen o creen, aquellos que piensan son arrancados de su escondite porque su rechazo a participar llama la atención y, por ello, se convierte en una especie de acción.",
+      "opciones": {
+        "a": "En los momentos de crisis, quien piensa debe limitarse a su vida interior. Su negativa a seguir la conducta de los demás nunca tiene importancia política.",
+        "b": "Cuando todos siguen al grupo sin reflexionar, quien se niega a hacerlo destaca. En esa situación, el rechazo a participar puede adquirir el sentido de una acción política.",
+        "c": "Arendt distingue las actividades necesarias para vivir de las que producen objetos duraderos. Satisfacer el hambre no tiene el mismo resultado que fabricar una herramienta útil."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El elemento de purgación contenido en el pensamiento, la mayéutica socrática, que saca a la luz las implicaciones de las opiniones no examinadas, y por lo tanto las destruye -valores, doctrinas, teorías e incluso convicciones-, es implícitamente político. Pues esta destrucción tiene un efecto liberador sobre otra facultad humana, la facultad del juicio, que se puede denominar, con algún fundamento, la más política de las capacidades mentales del hombre.",
+      "opciones": {
+        "a": "La mayéutica socrática sirve para enseñar a los ciudadanos normas morales que nunca deben cuestionar. De ese modo, elimina la necesidad de juzgar las situaciones particulares.",
+        "b": "La mayéutica socrática examina las opiniones aceptadas sin reflexión y las pone en cuestión. Así, el pensamiento libera la capacidad de juzgar, que tiene importancia política.",
+        "c": "La liberación prepolítica permite dejar atrás ciertas necesidades que impiden participar en política. Es una condición previa de la libertad que se ejerce entre personas iguales."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La facultad de juzgar particulares (descubierta por Kant), la capacidad de decir «esto está mal», «esto es bello», etc., no coincide con la facultad de pensar. El pensar opera con lo invisible, con representaciones de cosas que están ausentes; el juzgar siempre se ocupa de particulares y cosas que están a mano.",
+      "opciones": {
+        "a": "El juicio y el pensamiento son una sola facultad. Ambos consisten en aplicar reglas generales a los hechos sin necesidad de examinar cada situación de manera particular.",
+        "b": "El juicio y el pensamiento son actividades distintas. Pensar nos permite reflexionar sobre lo ausente, mientras que juzgar nos permite valorar personas, hechos o situaciones concretas.",
+        "c": "Un gobierno puede aumentar la prosperidad de una ciudad sin permitir que sus habitantes intervengan libremente en los asuntos comunes. Bienestar y libertad no son equivalentes."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Si el pensar, el dos en uno del diálogo silencioso, actualiza la diferencia dentro de nuestra identidad, dada en la conciencia, y por ello produce la conciencia como su subproducto, entonces el juzgar, el subproducto del efecto liberador del pensar, realiza el pensamiento, lo hace manifiesto en el mundo de las apariencias, donde nunca estoy solo y siempre demasiado ocupado para pensar.",
+      "opciones": {
+        "a": "El diálogo del dos en uno nos proporciona conocimientos científicos. El juicio se limita a conservar esos conocimientos en nuestra mente, sin relacionarlos con el mundo exterior.",
+        "b": "El pensamiento es un diálogo silencioso con nosotros mismos que da lugar a la conciencia moral. El juicio permite llevar los efectos de esa reflexión al mundo.",
+        "c": "La isegoría es la libertad de palabra entre iguales en la polis. No consiste en que unos ciudadanos puedan dar órdenes y otros deban limitarse a obedecer."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La manifestación del viento del pensar no es el conocimiento; es la capacidad de distinguir lo bueno de lo malo, lo bello de lo feo. Y esto, en los raros momentos en que se ha llegado a un punto crítico, puede prevenir catástrofes, al menos para mí.",
+      "opciones": {
+        "a": "El juicio tiene valor moral porque aplica conocimientos definitivos sobre lo bueno y lo malo. Quien posee esos conocimientos queda necesariamente protegido de cualquier conducta injusta.",
+        "b": "El pensamiento favorece el juicio moral, no la adquisición de conocimientos. En situaciones críticas, distinguir lo bueno de lo malo puede impedir que contribuyamos a una catástrofe.",
+        "c": "El trabajo construye un mundo de objetos relativamente duraderos. La acción, en cambio, se desarrolla directamente entre personas y está vinculada a la palabra y la pluralidad."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La pregunta por el sentido de la política y la desconfianza frente a ella son muy antiguas, tanto como la tradición de la filosofía política. Se remontan a Platón y quizá incluso a Parménides, y se originan en experiencias sumamente reales vividas por los filósofos en la polis […]",
+      "opciones": {
+        "a": "La tradición filosófica siempre ha considerado la acción política como la forma superior de vida. La desconfianza hacia ella es un fenómeno completamente nuevo del siglo XX.",
+        "b": "La desconfianza hacia la política se remonta a los comienzos de la filosofía política. Surgió de experiencias reales que los filósofos vivieron en las ciudades griegas.",
+        "c": "Una persona puede ser muy inteligente y carecer de la costumbre de examinar lo que hace. La formación intelectual no garantiza que alguien piense por sí mismo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Tan antiguas como la pregunta por el sentido de la política son las respuestas que justifican la política, y casi todas las determinaciones o definiciones de lo político que hallamos en nuestra tradición son, por su auténtico contenido, justificaciones. Hablando en general, todas estas justificaciones y definiciones vienen a designar la política como un medio para un fin más elevado, fin último, por cierto, cuya determinación ha sido muy diversa a través de los siglos.",
+      "opciones": {
+        "a": "Arendt comparte la idea de que la política solo tiene valor como instrumento. Su sentido depende de que consiga un objetivo superior, como la seguridad material.",
+        "b": "La tradición ha justificado la política presentándola como un medio para alcanzar otros fines. Aunque esos fines hayan cambiado, se ha mantenido esa manera de entenderla.",
+        "c": "Las actividades que mantienen nuestro cuerpo con vida tienen que repetirse continuamente. El resultado de preparar una comida no satisface para siempre nuestra necesidad de alimentarnos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La política, se dice, es una necesidad ineludible para la vida humana, tanto individual como social. Puesto que el hombre no es autárquico, sino que depende en su existencia de otros, el cuidado de ésta debe concernir a todos, sin lo cual la convivencia sería imposible. La misión y el fin de la política es asegurar la vida en el sentido más amplio.",
+      "opciones": {
+        "a": "Arendt sostiene que cualquier organización de la convivencia constituye política. Basta con que las personas colaboren para cubrir sus necesidades y asegurar su supervivencia como grupo.",
+        "b": "Arendt presenta la idea tradicional de que necesitamos la política para vivir. Como dependemos de otras personas, esta concepción le atribuye la tarea de asegurar nuestra existencia.",
+        "c": "Una persona puede reflexionar sobre algo que ocurrió hace mucho tiempo. No necesita volver a encontrarse ante las personas o los objetos que estaban presentes entonces."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Aristóteles, para el que la palabra politikon era un adjetivo para la organización de la polis y no una caracterización arbitraria de la convivencia humana, no se refería de ninguna manera a que todos los hombres fueran políticos o a que en cualquier parte donde viviesen hombres hubiera política, o sea, polis. De su definición quedaban excluidos no sólo los esclavos sino también los bárbaros de reinos asiáticos regidos despóticamente, bárbaros de cuya humanidad no dudaba en absoluto.",
+      "opciones": {
+        "a": "Arendt acepta que para Aristóteles toda convivencia humana era política. Según ella, incluso la relación entre el amo y el esclavo pertenecía a ese ámbito común.",
+        "b": "Arendt aclara que Aristóteles no identificaba la política con cualquier convivencia. Su definición excluía a los esclavos y a quienes vivían bajo el dominio de un déspota.",
+        "c": "Pensar no es una capacidad reservada a los especialistas que estudian filosofía. Cualquier persona puede examinar sus propias opiniones, con independencia de los conocimientos que posea."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La política, por lo tanto, en el sentido de Aristóteles -y Aristóteles como en muchos otros puntos de sus escritos políticos no reproduce aquí tanto su propio parecer como la opinión compartida, si bien mayoritariamente no articulada, por todos los griegos de la época-, no es en absoluto una obviedad ni se encuentra dondequiera que los hombres convivan. Según los griegos, sólo hubo política en Grecia, e incluso allí por un espacio de tiempo relativamente corto.",
+      "opciones": {
+        "a": "La política, según Arendt, aparece necesariamente en todas las sociedades humanas. Los griegos fueron los primeros en reconocer una actividad que siempre había existido en todas partes.",
+        "b": "Para los griegos, no toda convivencia era política. Arendt señala que esa forma de vida se consideraba una experiencia histórica que había existido durante un tiempo limitado.",
+        "c": "No necesitamos estar viendo un objeto para reflexionar sobre él. Nuestra imaginación puede hacer que vuelva a estar presente en nuestra mente cuando ya no lo vemos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Lo que distinguía la convivencia humana en la polis de otras formas de convivencia humana que los griegos conocían muy bien era la libertad. Pero esto no significa que lo político o la política se entendiera como un medio para posibilitar la libertad humana, una vida libre.",
+      "opciones": {
+        "a": "La libertad política es una recompensa que se obtiene después de participar en la polis. Para Arendt, la política es únicamente el medio para conseguir esa recompensa.",
+        "b": "Lo característico de la polis era la libertad política. Los griegos no entendían la política como un instrumento para conseguirla, sino como la actividad en que se realizaba.",
+        "c": "Arendt distingue buscar conocimientos de examinar el sentido de las cosas. Podemos saber mucho acerca de un acontecimiento sin habernos preguntado todavía qué significa para nosotros."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Ser libre y vivir en una polis eran en cierto sentido uno y lo mismo. Pero sólo en cierto sentido; pues para poder vivir en una polis, el hombre ya debía ser libre en otro aspecto: como esclavo, no podía estar sometido a la coacción de ningún otro ni, como laborante, a la necesidad de ganarse el pan diario.",
+      "opciones": {
+        "a": "La libertad política nace de la obligación de ganarse el sustento. Los griegos consideraban que la labor y la obediencia eran las actividades propiamente políticas del ciudadano.",
+        "b": "La liberación prepolítica exigía estar libre de ciertas obligaciones. Los ciudadanos no podían estar sometidos al dominio de otros ni a la necesidad del sustento diario.",
+        "c": "El juicio permite decidir qué es correcto o incorrecto en una situación concreta. No consiste simplemente en aplicar de modo automático las reglas que hemos aprendido antes."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "A diferencia de toda forma de explotación capitalista, que persigue primeramente fines económicos y sirve al enriquecimiento, los Antiguos explotaban a los esclavos para liberar completamente a los señores de la labor [Arbeit], de manera que éstos pudieran entregarse a la libertad de lo político.",
+      "opciones": {
+        "a": "Arendt afirma que la esclavitud antigua y la explotación capitalista perseguían el mismo fin. Ambas buscaban principalmente aumentar las riquezas de quienes controlaban el trabajo ajeno.",
+        "b": "Arendt distingue la finalidad de ambas formas de explotación. En la Antigüedad, los amos obligaban a otros a realizar la labor para dedicarse a la vida política.",
+        "c": "La banalidad del mal no significa que los crímenes sean poco graves. Arendt señala que pueden ser cometidos por personas corrientes que no reflexionan sobre sus actos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "En ésta, el sentido de lo político, pero no su fin, era que los hombres se relacionaran entre ellos en libertad, más allá de la violencia, la coacción y el dominio, iguales con iguales, que mandaran y obedecieran sólo en momentos necesarios -en la guerra- y, si no, que regularan todos sus asuntos hablando y persuadiéndose entre sí.",
+      "opciones": {
+        "a": "En la polis, la libertad consistía en poder imponer órdenes a los demás. La coacción era la manera habitual de resolver los asuntos políticos entre los ciudadanos.",
+        "b": "En la polis, la libertad política consistía en relacionarse entre iguales sin violencia ni coacción. Lo habitual era resolver los asuntos comunes mediante la palabra y la persuasión.",
+        "c": "Para Arendt, saber muchas cosas no garantiza que una persona examine lo que está haciendo. El ejercicio de la reflexión no depende directamente de los conocimientos acumulados."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Sin los demás, que son mis iguales, no hay libertad. Por eso quien domina sobre los demás y es, pues, por principio distinto de ellos, puede que sea más feliz y digno de envidia que aquellos a los que domina, pero no más libre. También él se mueve en un espacio en que no hay libertad en absoluto.",
+      "opciones": {
+        "a": "Cuanto más poder tiene una persona sobre las demás, mayor es su libertad política. El gobernante absoluto es por eso más libre que cualquiera de sus súbditos.",
+        "b": "La libertad política requiere relacionarse con otras personas iguales. Alguien que domina a los demás puede tener más ventajas, pero no disfruta por eso de mayor libertad.",
+        "c": "El trabajo del homo faber tiene como resultado objetos relativamente estables. Una casa o una herramienta puede permanecer después de que su fabricante haya dejado de vivir."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero isonomía no significa que todos sean iguales ante la ley ni tampoco que la ley sea la misma para todos, sino simplemente que todos tienen el mismo derecho a la actividad política y esta actividad era en la polis preferentemente la de hablar los unos con los otros. Isonomia es por lo tanto libertad de palabra y, como tal, es lo mismo que iségoria; más tarde Polibio las llamará a ambas simplemente isologia.",
+      "opciones": {
+        "a": "La isonomía griega se refiere exclusivamente a que las leyes sean iguales para todos. El derecho a tomar la palabra en política no forma parte de ella.",
+        "b": "Arendt explica la isonomía como el derecho de todos los ciudadanos a participar en política. La identifica con la isegoría porque esa actividad consistía principalmente en hablar.",
+        "c": "El diálogo interior del pensamiento exige tomar distancia respecto a las actividades cotidianas. Nos permite reflexionar sobre personas o hechos que no están presentes ante los sentidos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Hablar en la forma de ordenar, y escuchar en la forma de obedecer no tenían el valor de los verdaderos hablar y escuchar; no eran libertad de palabra porque estaban vinculados a un proceso determinado no por el hablar sino por el hacer [tun] o el laborar.",
+      "opciones": {
+        "a": "La libertad de palabra consiste principalmente en poder dar órdenes a quienes deben obedecerlas. Para Arendt, esta relación entre superior y subordinado constituye la esencia de la acción política.",
+        "b": "Arendt distingue la libertad de palabra de las órdenes. En estas últimas, hablar y escuchar están al servicio de una actividad marcada por la necesidad o la coacción.",
+        "c": "Una persona puede sentir remordimientos por lo que ha hecho, aunque otras personas aprueben su conducta. No basta con seguir las costumbres para examinar los propios actos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por consiguiente, para la libertad no es necesaria una democracia igualitaria en el sentido moderno sino una esfera restringida, delimitada oligárquica o aristocráticamente, en la que al menos unos pocos o los mejores se relacionen los unos con los otros como iguales entre iguales. Naturalmente, esta igualdad no tiene nada que ver con la justicia.",
+      "opciones": {
+        "a": "Arendt considera que la igualdad política solo existió al aparecer la democracia moderna. Antes de ella, ninguna comunidad pudo establecer relaciones libres entre personas consideradas como iguales.",
+        "b": "La libertad política griega podía existir dentro de un grupo reducido de ciudadanos. La igualdad entre sus miembros no implicaba que toda la sociedad estuviera organizada justamente.",
+        "c": "La vida activa comprende labor, trabajo y acción, que son actividades distintas. Arendt no reduce lo que hacemos en el mundo a la producción de bienes materiales."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Lo decisivo de esta libertad política es su vínculo a un espacio. Quien abandona su polis o es desterrado pierde no sólo su hogar o su patria sino también el único espacio en que podía ser libre; pierde la compañía de los que eran sus iguales.",
+      "opciones": {
+        "a": "La libertad política es una facultad interior que conservamos en cualquier lugar. Perder la comunidad en la que participábamos no afecta a nuestra posibilidad de ser políticamente libres.",
+        "b": "La libertad política necesita un espacio compartido con otras personas iguales. El desterrado de la polis perdía el lugar donde podía ejercer esa libertad junto a sus conciudadanos.",
+        "c": "La conciencia moral es un efecto del pensamiento entendido como diálogo interior. No aparece necesariamente en las personas que poseen muchos conocimientos o una elevada capacidad intelectual."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Los griegos sabían por propia experiencia que un tirano razonable (lo que nosotros llamamos un déspota ilustrado) era una gran ventaja para la prosperidad de la ciudad y el florecimiento de las artes tanto materiales como intelectuales. Sólo que así se acababa con la libertad.",
+      "opciones": {
+        "a": "La prosperidad de una ciudad es suficiente para que exista libertad política. Un tirano que favorece las artes y mejora el bienestar garantiza también esa libertad.",
+        "b": "Un tirano podía favorecer la riqueza de la ciudad y el desarrollo de las artes. Pero esos beneficios no evitaban la desaparición de la libertad política.",
+        "c": "El juicio es una facultad distinta del pensamiento que permite valorar situaciones particulares. Se ejerce en el mundo compartido y puede beneficiarse de la reflexión realizada anteriormente."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Se expulsaba a los ciudadanos a sus hogares y el espacio en que se daba el trato libre entre iguales, el ágora, quedaba desierto. La libertad ya no tenía espacio y esto significaba que ya no había libertad política.",
+      "opciones": {
+        "a": "La desaparición de las reuniones en el ágora aumentaba la libertad política. Al permanecer en sus hogares, los ciudadanos podían participar mejor en los asuntos de la comunidad.",
+        "b": "El ágora era el lugar donde los ciudadanos se relacionaban libremente entre iguales. Al obligarlos a quedarse en sus casas, desaparecía el espacio de la libertad política.",
+        "c": "El totalitarismo emplea el terror para destruir los vínculos entre las personas. La atomización de los individuos dificulta que puedan organizarse y actuar libremente de manera conjunta."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Precisamente necesario -sea en el sentido de una exigencia ineludible de la naturaleza humana como el hambre o el amor, sea en el sentido de una organización indispensable de la convivencia humana- lo político no lo es, puesto que sólo empieza donde acaba el reino de las necesidades materiales y la violencia física.",
+      "opciones": {
+        "a": "La política es una necesidad biológica semejante al hambre. Su función principal consiste en organizar la supervivencia de los seres humanos mediante el uso de la fuerza.",
+        "b": "Arendt niega que la política sea una necesidad indispensable para vivir juntos. Solo comienza cuando las relaciones humanas dejan de estar dominadas por la necesidad y la violencia.",
+        "c": "La imaginación hace presente a la mente aquello que no percibimos directamente. Por eso podemos reflexionar sobre una persona incluso cuando no se encuentra a nuestro lado."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Tan poco ha existido siempre y por doquier lo político como tal que, desde un punto de vista histórico, solamente unas pocas grandes épocas lo han conocido y hecho realidad. Sin embargo, estos pocos grandes casos afortunados de la historia son decisivos; únicamente en ellos se pone de manifiesto el sentido de la política, tanto en lo que ésta tiene de salvación como de desgracia.",
+      "opciones": {
+        "a": "La política es una característica de todas las épocas de la historia. Por eso ningún momento histórico resulta especialmente importante para entender en qué consiste su sentido.",
+        "b": "Pocas épocas han conocido la política en el sentido que explica Arendt. Sin embargo, esas experiencias son decisivas porque permiten comprender lo que la política puede significar.",
+        "c": "Para pensar en una persona que tenemos delante debemos apartar nuestra atención de su presencia inmediata. La reflexión requiere cierta distancia respecto de aquello que percibimos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por este motivo son modélicos, no porque puedan copiarse sino porque ciertas ideas y conceptos que durante un breve período fueron plena realidad son determinantes también para las épocas a las que una plena experiencia de lo político les es negada.",
+      "opciones": {
+        "a": "Los casos históricos de libertad política deben copiarse exactamente para recuperarla. Arendt considera que las instituciones del pasado son válidas sin cambios para cualquier sociedad posterior.",
+        "b": "Esas experiencias históricas son modelos por las ideas que permiten comprender. Su valor no consiste en reproducir sus instituciones, sino en iluminar épocas que carecen de libertad política.",
+        "c": "El pensar sin barandillas expresa la necesidad de reflexionar sin garantías previas. En el juicio moral y político no disponemos de reglas que aseguren automáticamente decisiones correctas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Aquí se trata sólo de que una breve retrospectiva sobre aquello que en origen se vinculaba al concepto de lo político nos proteja del prejuicio moderno de que la política es una necesidad ineludible y de que la ha habido siempre y por doquier.",
+      "opciones": {
+        "a": "Arendt recurre a la historia griega para demostrar que la política ha existido desde siempre. Considera que ninguna convivencia humana puede mantenerse sin esa actividad política permanente.",
+        "b": "Arendt recuerda el significado original de la política para cuestionar una idea habitual. Quiere mostrar que no es una actividad necesaria que haya existido en todas las sociedades.",
+        "c": "No todas las actividades humanas producen resultados que permanecen en el tiempo. Hay tareas que debemos repetir cada día para atender las necesidades de nuestro propio cuerpo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "[…] la misma palabra con-ciencia , en cualquier caso, apunta en esta dirección, en la medida en que significa «conocer conmigo y por mí mismo», un tipo de conocimiento que se actualiza en cada proceso de pensamiento […]",
+      "opciones": {
+        "a": "La conciencia moral se identifica con las reglas que aprendemos de la sociedad. Una vez interiorizadas esas normas, no necesitamos volver a examinarlas mediante el pensamiento.",
+        "b": "La conciencia moral remite a un conocimiento que tenemos con nosotros mismos. Arendt lo vincula con el pensamiento porque al reflexionar mantenemos un diálogo interior.",
+        "c": "El espacio público es necesario para que se realice la libertad política. Esta libertad no consiste en la posibilidad de dominar a quienes comparten ese espacio con nosotros."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Si se quiere entender lo político en el sentido de la categoría medios-fines, entonces ello era, tanto en el sentido griego como en el de Aristóteles, ante todo un fin y no un medio. Y el fin no era la libertad tal como se hacía realidad en la polis, sino la liberación prepolítica para la libertad en la polis.",
+      "opciones": {
+        "a": "La liberación prepolítica equivale ya al ejercicio de la libertad política. Cuando alguien queda libre de sus necesidades materiales, participa automáticamente en la vida común entre iguales.",
+        "b": "Arendt distingue la liberación prepolítica y la libertad política. La primera es un fin que se alcanza mediante medios; la segunda se realiza en la polis.",
+        "c": "El juicio permite distinguir lo bueno de lo malo en casos concretos. No se limita a aplicar normas generales, porque el pensamiento puede poner esas normas en cuestión."
+      },
+      "respuesta": "b"
+    }
+  ]
+};
 
     let preguntas = data.preguntas;
     let preguntasElegidas = [];
@@ -534,23 +542,26 @@
     const restartButton = document.getElementById('restart-btn');
     const startButton = document.getElementById('start-btn');
     const infoContainer = document.getElementById('info-container');
-    const extraLinks = document.getElementById('extra-links');
 
+    // Mostrar información inicial y habilitar el botón de inicio
     infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas. Podrás elegir cuántas usar.</p>`;
     startButton.style.display = 'block';
 
     startButton.addEventListener('click', function() {
       let numPreguntas = prompt(`El test tiene ${preguntas.length} preguntas. ¿Cuántas deseas jugar?`, preguntas.length);
-      numPreguntas = parseInt(numPreguntas);
-      if (isNaN(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
+      if (numPreguntas === null) return;
+      numPreguntas = Number(numPreguntas);
+      if (!Number.isInteger(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
         alert('Número no válido. Se jugarán todas las preguntas.');
         numPreguntas = preguntas.length;
       }
+      // Seleccionar preguntas aleatorias
       preguntasElegidas = shuffle([...preguntas]).slice(0, numPreguntas);
       preguntaActual = 0;
       correctas = 0;
       startButton.style.display = 'none';
-      extraLinks.style.display = 'none';
+      // Ocultar los enlaces extra al comenzar el test
+      document.getElementById('extra-links').style.display = 'none';
       infoContainer.innerHTML = '';
       mostrarPregunta();
     });
@@ -558,6 +569,8 @@
     function mostrarPregunta() {
       if (preguntaActual < preguntasElegidas.length) {
         quizContainer.innerHTML = '';
+        quizContainer.classList.remove('finished');
+        // Actualizar el contador de preguntas
         document.getElementById('question-counter').textContent = `Pregunta ${preguntaActual + 1} de ${preguntasElegidas.length}`;
         quizContainer.style.display = 'block';
         nextButton.style.display = 'none';
@@ -567,12 +580,14 @@
         preguntaTitulo.textContent = pregunta.texto;
         quizContainer.appendChild(preguntaTitulo);
 
+        // Convertir las opciones en un array de objetos y mezclarlas con Fisher–Yates
         let opcionesArray = Object.entries(pregunta.opciones)
           .map(([key, texto]) => ({ key, texto }));
         opcionesArray = shuffle(opcionesArray);
 
         opcionesArray.forEach(opcionObj => {
-          let opcion = document.createElement('div');
+          let opcion = document.createElement('button');
+          opcion.type = 'button';
           opcion.classList.add('option');
           opcion.textContent = opcionObj.texto;
           opcion.dataset.valor = opcionObj.key;
@@ -582,15 +597,18 @@
           quizContainer.appendChild(opcion);
         });
       } else {
+        quizContainer.classList.add('finished');
+        document.getElementById('question-counter').textContent = '';
         quizContainer.innerHTML = `<h2>¡Test finalizado!</h2><p>Has acertado ${correctas} de ${preguntasElegidas.length} preguntas.</p>`;
         nextButton.style.display = 'none';
         restartButton.style.display = 'block';
       }
+      window.scrollTo(0, 0);
     }
 
     function validarRespuesta(elemento, respuestaCorrecta) {
       let opciones = document.querySelectorAll('.option');
-      opciones.forEach(op => op.style.pointerEvents = 'none');
+      opciones.forEach(op => op.disabled = true);
 
       if (elemento.dataset.valor === respuestaCorrecta) {
         elemento.classList.add('correct');
@@ -610,14 +628,18 @@
 
     restartButton.addEventListener('click', function() {
       this.style.display = 'none';
+      startButton.style.display = 'none';
       preguntaActual = 0;
       correctas = 0;
       infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas.</p>`;
       document.getElementById('question-counter').textContent = '';
       startButton.style.display = 'block';
-      extraLinks.style.display = 'block';
+      // Volver a mostrar los enlaces extra al reiniciar
+      document.getElementById('extra-links').style.display = 'block';
       quizContainer.innerHTML = '';
       quizContainer.style.display = 'none';
+      quizContainer.classList.remove('finished');
+      window.scrollTo(0, 0);
     });
   </script>
 </body>

@@ -3,123 +3,122 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <!-- tomcue@iesjuandelacierva.com -->
-  <title>Textos de Kant para la PAU. Andalucía 2026</title>
+  <title>Textos de Kant para la PAU. Andalucía 2027</title>
   <style>
+    * { box-sizing: border-box; }
     body {
       font-family: Arial, sans-serif;
-      margin: 20px;
+      margin: 0;
+      padding: 18px 16px 32px;
       text-align: center;
-      background-color: #f5f8ff; /* Fondo azul pastel */
+      background-color: #f5f8ff;
+      color: #202936;
+      line-height: 1.5;
     }
-    .question-container {
-      display: none;
-      padding: 20px;
-      border: 1px solid #ccc;
-      border-radius: 10px;
-      max-width: 600px;
-      margin: 20px auto;
-      background: #ffffff;
-      box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-    }
-    .option {
-      display: block;
-      padding: 10px;
-      margin: 10px 0;
-      border: 2px solid #ddd;
-      border-radius: 5px;
-      cursor: pointer;
-      transition: background 0.3s, transform 0.2s;
-    }
-    .option:hover {
-      background: #e0ebff;
-      transform: scale(1.05);
-    }
-    .correct {
-      background: #c8e6c9;
-      border-color: green;
-    }
-    .incorrect {
-      background: #ffcdd2;
-      border-color: red;
-    }
-    #start-btn, #restart-btn {
-      display: none;
-      margin-top: 20px;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-    }
-    #restart-btn {
-      background: #28a745;
-    }
-    /* Posiciona el botón "Siguiente" fijo a la derecha, en zona media/alta */
-    #next-btn {
-      position: fixed;
-      right: 20px;
-      top: 30%;
-      padding: 10px;
-      background: #007BFF;
-      color: white;
-      border: none;
-      cursor: pointer;
-      border-radius: 5px;
-      display: none;
-    }
-    /* Estilos para el contador de preguntas */
-    #question-counter {
-      position: fixed;
-      right: 20px;
-      top: 37%;
-      font-size: 1.2em;
-      font-weight: bold;
-      color: #333;
-    }
-    #info-container {
-      margin-top: 20px;
-      font-size: 1.2em;
-    }
-    /* Estilos para los enlaces extra */
+    main { max-width: 760px; margin: 0 auto; }
+    h1 { font-size: clamp(1.35rem, 3.5vw, 2rem); line-height: 1.25; margin: 16px 0 6px; }
+    .author { font-size: .78rem; color: #555; margin: 0 0 14px; }
     #extra-links {
       display: block;
-      position: absolute;
-      bottom: 10%;
-      left: 50%;
-      transform: translateX(-50%);
-      font-size: 0.9em;
-      color: #444;
-      text-align: center;
+      font-size: .78rem;
+      color: #555;
+      line-height: 1.4;
+      padding: 5px 0 12px;
+      border-bottom: 1px solid #dce3ed;
     }
-    #extra-links a {
-      color: #007BFF;
-      text-decoration: none;
+    #extra-links p { margin: 0 0 2px; }
+    .manual-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 14px; }
+    #extra-links a { color: #145da0; text-decoration: underline; text-underline-offset: 2px; padding: 8px 0; }
+    #info-container { margin-top: 40px; font-size: 1.05rem; }
+    #info-container:empty { display: none; }
+    #info-container p { margin: 0 0 18px; }
+    .question-container {
+      display: none;
+      padding: 24px;
+      border: 1px solid #d5deeb;
+      border-radius: 12px;
+      max-width: 700px;
+      margin: 12px auto 0;
+      background: #fff;
+      box-shadow: 0 3px 12px rgba(0,0,0,.07);
+      text-align: left;
+      overflow-wrap: break-word;
     }
-    #extra-links a:hover {
-      text-decoration: underline;
+    .question-container h2 { font-size: 1.13rem; line-height: 1.55; margin: 0 0 20px; font-weight: 600; }
+    .option {
+      display: block;
+      width: 100%;
+      padding: 14px 15px;
+      margin: 12px 0 0;
+      border: 2px solid #dbe1e9;
+      border-radius: 9px;
+      background: #fff;
+      color: inherit;
+      font: inherit;
+      font-size: 1rem;
+      line-height: 1.5;
+      text-align: left;
+      cursor: pointer;
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .option:not(:disabled):hover { background: #eaf1ff; border-color: #8eacd5; }
+      #start-btn:hover, #next-btn:hover { background: #0756ac; }
+      #restart-btn:hover { background: #176631; }
+    }
+    .option:disabled { cursor: default; opacity: 1; }
+    .option.correct { background: #c8e6c9; border-color: #287c36; }
+    .option.incorrect { background: #ffcdd2; border-color: #b4232d; }
+    button:focus-visible, a:focus-visible { outline: 3px solid #174b93; outline-offset: 3px; }
+    #start-btn, #restart-btn, #next-btn {
+      display: none;
+      margin: 18px auto 0;
+      padding: 13px 24px;
+      min-height: 48px;
+      background: #0867c6;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #start-btn { width: min(100%, 300px); font-size: 1.15rem; min-height: 56px; }
+    #restart-btn { background: #237b3e; }
+    #next-btn, #restart-btn { width: min(100%, 700px); }
+    #question-counter { margin: 18px auto 0; font-size: .95rem; font-weight: 700; color: #43536b; }
+    #question-counter:empty { display: none; }
+    .question-container.finished { text-align: center; }
+    @media (max-width: 600px) {
+      body { padding: 10px 12px 24px; padding-bottom: max(24px, env(safe-area-inset-bottom)); }
+      h1 { margin-top: 14px; }
+      #info-container { margin-top: 36px; }
+      .question-container { padding: 16px 12px; margin-top: 8px; }
+      .question-container h2 { font-size: 1.05rem; line-height: 1.5; margin-bottom: 16px; }
+      .option { padding: 12px; margin-top: 10px; font-size: 1rem; }
+      #next-btn, #restart-btn { width: 100%; margin-top: 12px; }
+      #question-counter { margin-top: 12px; }
     }
   </style>
 </head>
 <body>
-  <h1>Comprensión lectora: textos de Kant para la PAU. Andalucía 2026</h1>
-  <h2 style="font-size: 0.6em; color: #555;">Tomás Cuesta. IES Juan de la Cierva</h2>
-
-  <div id="info-container"></div>
-  <button id="start-btn">Comenzar</button>
-
-  <!-- Contenedor de enlaces extra para la pantalla inicial -->
-  <div id="extra-links">
-    <p><strong>Manuales para el alumnado (Amazon)</strong></p>
-    <p><a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank">Itinerario Ético-Político</a></p>
-    <p><a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank">Itinerario Ontológico-Epistemológico</a></p>
-  </div>
-
-  <div id="quiz-container" class="question-container"></div>
-  <button id="next-btn">Siguiente</button>
-  <div id="question-counter"></div>
-  <button id="restart-btn">Reiniciar</button>
+  <!-- tomcue@iesjuandelacierva.com -->
+  <main>
+    <div id="extra-links">
+      <p>Manuales para el alumnado (Amazon)</p>
+      <div class="manual-links">
+        <a href="https://www.amazon.es/dp/B0FWZZ7NVH" target="_blank" rel="noopener noreferrer">Itinerario Ético-Político</a>
+        <a href="https://www.amazon.es/dp/B0FXDPZ7S6" target="_blank" rel="noopener noreferrer">Itinerario Ontológico-Epistemológico</a>
+      </div>
+    </div>
+    <h1>Comprensión lectora: textos de Kant para la PAU. Andalucía 2027</h1>
+    <p class="author">Tomás Cuesta. IES Juan de la Cierva</p>
+    <div id="info-container"></div>
+    <button id="start-btn" type="button">Comenzar</button>
+    <div id="question-counter" aria-live="polite"></div>
+    <div id="quiz-container" class="question-container"></div>
+    <button id="next-btn" type="button">Siguiente</button>
+    <button id="restart-btn" type="button">Reiniciar</button>
+  </main>
 
   <script>
     // Función para barajar un array usando el algoritmo de Fisher–Yates
@@ -131,398 +130,389 @@
       return array;
     }
 
-    // JSON con las 46 preguntas sobre Kant
+    // JSON integrado con todas las preguntas de Kant
     const data = {
-      "preguntas": [
-        {
-          "texto": "Entendimiento, ingenio, Juicio, y como quiera que se llamen por lo demás los talentos del espíritu, o el coraje, la resolución, la perseverancia en lo que uno se propone, como propiedades del temperamento, son sin duda buenos y deseables en muchos respectos; pero también pueden llegar a ser extremadamente malos.",
-          "opciones": {
-            "a": "La inteligencia, la valentía y la perseverancia son cualidades siempre buenas, ya que nos ayudan a alcanzar nuestros objetivos sin importar el contexto.",
-            "b": "Cualidades como la inteligencia o el coraje pueden ser útiles y deseables, pero si no están guiadas por una buena voluntad, pueden ser moralmente malas y perjudiciales.",
-            "c": "Para Kant, la razón es la herramienta fundamental que nos guía en nuestras acciones, pues sin ella no podríamos distinguir entre lo bueno y lo malo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "El poder, la riqueza, la honra, incluso la salud, así como todo el bienestar y el contento con el propio estado, que reciben el nombre de felicidad, infunden coraje y por ello a menudo también arrogancia cuando en ellos no hay una voluntad que corrija y haga universalmente conformes a fin su influjo sobre el ánimo y con ello también todo el principio del obrar.",
-          "opciones": {
-            "a": "La felicidad, entendida como bienestar y éxito, es siempre una fuente de virtudes como el coraje y la confianza, sin que ello implique riesgos morales.",
-            "b": "La felicidad, cuando no está guiada por una buena voluntad, puede generar arrogancia y distorsionar la forma en que una persona actúa y se relaciona con los demás.",
-            "c": "Según Kant, la felicidad es el fin último de la razón, y todas nuestras acciones deben orientarse a alcanzarla mediante el uso de nuestras facultades racionales."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Un espectador racional e imparcial jamás podrá complacerse siquiera a la vista de la prosperidad ininterrumpida de un ser que no detente ningún rasgo de una voluntad pura y buena.",
-          "opciones": {
-            "a": "La felicidad y el éxito de una persona siempre son admirables, independientemente de su moralidad, ya que reflejan su capacidad para alcanzar sus objetivos.",
-            "b": "Para alguien que juzgue racionalmente, no es satisfactorio ver a una persona prosperar si carece de una voluntad moralmente buena, pues el verdadero valor no está en la prosperidad sino en la virtud.",
-            "c": "En la ética kantiana, la razón permite al ser humano comprender la diferencia entre el deber y el interés, asegurando que sus actos sean siempre racionalmente correctos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La moderación en los afectos y las pasiones, el dominio de sí mismo y la reflexión serena no solo son buenos para muchos propósitos, sino que parecen constituir incluso una parte del valor intrínseco de la persona; sin embargo, estas cualidades distan aún de ser declaradas buenas sin restricción (por más incondicionadamente que las hayan ensalzado los antiguos).",
-          "opciones": {
-            "a": "Cualidades como la moderación y el autocontrol son siempre buenas en cualquier circunstancia, ya que permiten a la persona actuar con prudencia y sensatez.",
-            "b": "Aunque la moderación, el autocontrol y la reflexión pueden ser valiosas, no son absolutamente buenas, ya que pueden usarse con malas intenciones si no están guiadas por una buena voluntad.",
-            "c": "Para Kant, la felicidad es un estado que se alcanza mediante el autocontrol y la moderación, elementos fundamentales para vivir conforme a la razón."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La buena voluntad no es buena por lo que efectúe o consiga, ni por su aptitud para alcanzar algún fin propuesto, sino solo por el querer.",
-          "opciones": {
-            "a": "La buena voluntad es valiosa porque produce buenos resultados y ayuda a alcanzar fines positivos en la sociedad.",
-            "b": "La buena voluntad no se valora por sus efectos o su eficacia para lograr ciertos fines, sino por el hecho mismo de querer hacer lo correcto.",
-            "c": "Según Kant, el valor moral de una acción se mide en función de sus consecuencias, ya que una buena intención no es suficiente si el resultado no es beneficioso."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Considerada en sí misma, ha de ser estimada incomparablemente mucho más que todo lo que pudiera llevarse a cabo en favor de algún deseo e incluso, si se quiere, de la suma de todos los deseos.",
-          "opciones": {
-            "a": "La buena voluntad es valiosa, pero debe equilibrarse con los deseos naturales del ser humano para lograr una vida plena y satisfactoria.",
-            "b": "La buena voluntad tiene un valor absoluto y superior a cualquier acción motivada por intereses o deseos, incluso si estos sean mayoritarios.",
-            "c": "Según Kant, la razón y los deseos deben complementarse para alcanzar la felicidad, ya que esta es el fin último de la vida moral."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Aun cuando a esta voluntad le faltase por completo la facultad de imponer su propósito, por un particular disfavor del destino o una parca dote por parte de una naturaleza madrastra.",
-          "opciones": {
-            "a": "La voluntad solo tiene valor moral si logra imponerse y producir efectos positivos en el mundo, ya que su bondad se mide por sus resultados.",
-            "b": "La buena voluntad sigue siendo valiosa en sí misma, incluso si no logra imponerse o alcanzar sus objetivos debido al destino o a limitaciones naturales que le dificultan actuar.",
-            "c": "Según Kant, el destino y las condiciones naturales determinan la moralidad de una persona, ya que estos factores influyen en su capacidad para actuar bien."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "En esta idea del valor absoluto de la mera voluntad, sin que en su estimación se tenga en cuenta ninguna utilidad, hay algo tan extraño que –a pesar de que se esté tan de acuerdo con ella, incluso por parte de la razón común– tiene que surgir la sospecha de que esta idea se funda secretamente solo en fantasías entusiastas.",
-          "opciones": {
-            "a": "La idea de que la voluntad tenga valor sin depender de su utilidad es aceptada sin cuestionamiento, ya que no genera dudas ni aparenta ser problemática.",
-            "b": "La noción de que la buena voluntad tiene un valor absoluto, sin basarse en su utilidad, puede parecer poco realista o difícil de justificar, aunque la razón común tienda a aceptarla.",
-            "c": "Para Kant, la razón humana es siempre práctica y útil, ya que su función es ayudarnos a actuar eficazmente en el mundo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "En las disposiciones naturales de un ser organizado, es decir, ordenado con arreglo a fines para la vida, asumimos como principio que no hallaremos en él ninguna herramienta para algún fin que no sea también la más conveniente y máximamente adecuada para este.",
-          "opciones": {
-            "a": "La naturaleza dota a los seres organizados de múltiples herramientas sin un propósito definido, lo que implica que sus capacidades pueden usarse de cualquier manera.",
-            "b": "En los seres organizados, la naturaleza no proporciona herramientas inadecuadas para sus fines, sino que cada facultad tiene un propósito que encaja con su función.",
-            "c": "Según Kant, la razón es la mejor herramienta para garantizar la felicidad humana, ya que su propósito es ayudarnos a alcanzar el bienestar y la satisfacción personal."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Ella no habría acertado en nada en sus arreglos para ello cuando eligió a la razón de la criatura como ejecutora de su propósito. Pues todas las acciones que esta criatura haya de poner en ejercicio con ese propósito, y la regla toda de su conducta, hubieran podido serle trazadas con mucha más precisión por instinto.",
-          "opciones": {
-            "a": "La razón es la facultad más eficaz para guiar la conducta del ser humano y garantizar su bienestar, ya que le permite tomar siempre las mejores decisiones.",
-            "b": "Si el propósito de la naturaleza fuera simplemente garantizar la felicidad del ser humano, habría sido más eficaz dotarlo de instintos en lugar de razón, ya que estos serían una guía más segura.",
-            "c": "Kant defiende que la moralidad debe estar basada en la razón, ya que sin ella no podríamos diferenciar entre el bien y el mal."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Y si por añadidura le hubiese sido otorgada la razón a tan aventajada criatura, solo le habría servido para plantear consideraciones acerca de la afortunada disposición de su naturaleza.",
-          "opciones": {
-            "a": "Si el ser humano tuviera razón además de instintos, su función principal sería la de mejorar su capacidad para alcanzar la felicidad con mayor eficacia.",
-            "b": "Si la naturaleza hubiera diseñado al ser humano para alcanzar la felicidad, estaría guiado por instintos, y la razón solo le serviría para reflexionar sobre lo bien adaptado que está a su entorno, no para intervenir en sus decisiones.",
-            "c": "Kant sostiene que la razón es el único medio por el cual el ser humano puede conocer el mundo y actuar correctamente, ya que sin ella estaría completamente desorientado."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "En resumen: la naturaleza habría tenido la precaución de que la razón no se hubiera desviado al uso práctico ni se hubiera atrevido a idear ella misma, con sus débiles intelecciones, el bosquejo de la felicidad.",
-          "opciones": {
-            "a": "La razón es el mejor instrumento para diseñar un plan de felicidad, ya que permite al ser humano calcular y alcanzar el bienestar de forma efectiva.",
-            "b": "Si nuestro fin fuera la felicidad, la naturaleza no habría dejado que la razón se dedique a ayudar a tomar decisiones prácticas y tampoco a que intente definir qué es la felicidad.",
-            "c": "Para Kant, la razón es el fundamento de la moralidad, y su principal tarea es establecer los principios universales que guían la conducta humana."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Cuanto más se emplea una razón cultivada con el propósito de gozar de la vida y de la felicidad, tanto más se aleja el ser humano del verdadero contento.",
-          "opciones": {
-            "a": "La razón es el mejor medio para alcanzar la felicidad, ya que nos permite planificar nuestra vida de forma eficiente y evitar el sufrimiento.",
-            "b": "Cuanto más se usa la razón para buscar la felicidad, más difícil se vuelve alcanzarla, porque la razón multiplica deseos, preocupaciones y dudas en lugar de proporcionar contento.",
-            "c": "Según Kant, la razón nos permite distinguir entre lo bueno y lo malo, asegurando que nuestras acciones sean siempre correctas."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Acaban envidiando más que menospreciando la casta común de la gente, más cercana a la guía del mero instinto natural y que no concede a su razón mucho influjo en lo que hacen o dejan de hacer.",
-          "opciones": {
-            "a": "La gente que usa la razón para buscar la felicidad termina comprendiendo que han hecho lo correcto, ya que el pensamiento racional es el mejor camino hacia una vida plena.",
-            "b": "Quienes han usado demasiado la razón para buscar la felicidad terminan envidiando a quienes viven de manera más instintiva y sin tantas reflexiones, porque parecen tener una vida más sencilla y contenta.",
-            "c": "Kant sostiene que la diferencia entre los seres humanos y los animales es el uso de la razón, que nos permite alejarnos de la dependencia de los instintos y actuar con autonomía."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "No es un juicio amargo u hostil con respecto a la bondad en el gobierno del mundo el de quienes moderan mucho y hasta reducen por debajo de cero los ufanos elogios al provecho que se supone que nos proporciona la razón en lo que respecta a la felicidad y el contento en la vida.",
-          "opciones": {
-            "a": "Cuestionar la utilidad de la razón para alcanzar la felicidad es una crítica injusta al orden del mundo, ya que la razón nos ha sido dada precisamente para guiarnos hacia una vida plena.",
-            "b": "No es irracional ni pesimista pensar que la razón no nos conduce a la felicidad, porque en realidad la razón sirve para otra cosa distinta y superior.",
-            "c": "Para Kant, la felicidad y la razón están intrínsecamente ligadas, ya que la razón nos permite identificar los mejores medios para alcanzarla y vivir en armonía con el mundo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Un propósito diferente y mucho más digno de su existencia, al que la razón está llamada mucho más propiamente que a la felicidad.",
-          "opciones": {
-            "a": "La razón tiene como principal función ayudar al ser humano a alcanzar la felicidad, ya que es el fin último de su existencia.",
-            "b": "La razón no está destinada a buscar la felicidad, sino a un propósito superior y más digno, que Kant dirá que es el cumplimiento del deber moral.",
-            "c": "Para Kant, el conocimiento racional nos permite entender mejor el mundo y adaptarnos a él, garantizando así una vida más plena y satisfactoria."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La razón no es lo suficientemente apta para guiar con seguridad a la voluntad en lo que respecta a los objetos de esta última y a la satisfacción de todas nuestras necesidades.",
-          "opciones": {
-            "a": "La razón es el mejor instrumento para satisfacer nuestras necesidades, ya que nos permite tomar decisiones calculadas y eficientes.",
-            "b": "La razón no es la herramienta adecuada para orientar a la voluntad en la satisfacción de necesidades y deseos.",
-            "c": "Según Kant, la razón tiene la capacidad de establecer principios morales universales, lo que le permite guiar a la voluntad con absoluta certeza."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La verdadera vocación de la razón tiene que ser el producir una voluntad buena, pero no a propósito de algo otro, como medio, sino una voluntad buena en sí misma.",
-          "opciones": {
-            "a": "La razón tiene como propósito principal lograr objetivos concretos y beneficiosos para el ser humano, sirviendo como un medio para alcanzar fines deseables.",
-            "b": "La razón no está destinada a buscar resultados externos, sino a formar una voluntad buena en sí misma, sin depender de un propósito ajeno a ella.",
-            "c": "Según Kant, la voluntad debe guiarse por el cálculo racional de los efectos de sus acciones, asegurando así los mejores resultados posibles."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Si se percibe que cultivar la razón –que es un requisito para el primer e incondicionado propósito– puede restringir de muchas maneras, al menos en esta vida, la consecución del segundo propósito, que siempre es condicionado, a saber, la felicidad.",
-          "opciones": {
-            "a": "Cultivar la razón facilita la felicidad, ya que nos permite tomar mejores decisiones y alcanzar nuestros objetivos de manera más efectiva.",
-            "b": "Desarrollar la razón es esencial para llegar a la buena voluntad en sí misma, categórica. Pero puede dificultar la felicidad, ya que esta es hipotética, dependiente de condiciones externas.",
-            "c": "Según Kant, la razón es el mejor medio para alcanzar la felicidad, ya que nos ayuda a maximizar el bienestar individual y colectivo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Contento según su propia especie, a saber, uno debido al cumplimiento de un fin que a su vez solo se determina por la razón, por más que esto haya de llevar aparejado un quebranto de los fines de la inclinación.",
-          "opciones": {
-            "a": "La satisfacción humana depende principalmente del cumplimiento de deseos y necesidades, ya que estos son los que verdaderamente proporcionan bienestar.",
-            "b": "Existe un tipo de felicidad propio de la razón, que surge del cumplimiento del deber moral, aunque esto implique renunciar a los deseos o incluso ir en contra de ellos.",
-            "c": "Según Kant, la felicidad es el resultado natural de actuar conforme a la razón, ya que esta permite alcanzar los fines que más benefician al individuo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Una voluntad que es en sí altamente estimable y buena sin ningún propósito ulterior, tal como ella cohabita ya en el sano entendimiento natural, y el cual no necesita tanto que se lo enseñe, sino más bien que se lo aclare.",
-          "opciones": {
-            "a": "La voluntad solo es buena si está dirigida hacia la consecución de ciertos fines beneficiosos, ya que sin un propósito concreto carecería de valor.",
-            "b": "La buena voluntad es valiosa en sí misma y la razón humana siempre la reconoce, aunque necesite ser aclarada.",
-            "c": "Para Kant, la moralidad debe ser enseñada a cada persona desde cero, ya que no existe en la razón sin una educación previa."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Paso por alto aquí todas las acciones que ya son reconocidas como contrarias al deber, por más que puedan ser útiles para algún propósito u otro.",
-          "opciones": {
-            "a": "Las acciones que son útiles para un propósito pueden considerarse morales si benefician a muchas personas.",
-            "b": "Kant está investigando qué acciones tienen valor moral y evidentemente estas no sirven para saberlo.",
-            "c": "Para Kant, la moralidad se basa en la felicidad, por lo que una acción debe considerarse buena si produce bienestar general."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Mucho más difícil es notar esta diferencia cuando la acción es conforme al deber y el sujeto tiene además una inclinación inmediata hacia ella.",
-          "opciones": {
-            "a": "Si una acción se realiza porque nos gusta hacerla, tiene un mayor valor moral que si se hace solo por deber.",
-            "b": "Cuando una acción concuerda con el deber y al mismo tiempo nos resulta agradable, es difícil saber si realmente se ha hecho por deber o por gusto.",
-            "c": "La inclinación personal es el criterio principal para determinar si una acción es moralmente correcta, ya que refleja la voluntad auténtica del sujeto."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Asegurarse la propia felicidad es un deber (al menos indirecto), pues la falta de contento con el propio estado podría convertirse fácilmente en una gran tentación de infringir los deberes.",
-          "opciones": {
-            "a": "La felicidad es el único deber moral, ya que sin ella no se pueden cumplir correctamente los demás principios éticos.",
-            "b": "La felicidad es un deber indirecto porque su ausencia puede llevarnos a violar otros deberes morales, pero no es un fin absoluto en sí misma.",
-            "c": "Para Kant, el ser humano debe perseguir la felicidad como su principal objetivo, ya que sin felicidad no hay moralidad."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Dejo de lado las acciones que son efectivamente conformes al deber, pero hacia las cuales los seres humanos no tienen inmediatamente inclinación, aunque las lleven a cabo por ser impelidos a ello a través de una inclinación diferente.",
-          "opciones": {
-            "a": "Cualquier acción que sea conforme al deber tiene valor moral, independientemente de la razón por la que se realice.",
-            "b": "Si alguien actúa conforme al deber, pero movido por un interés que no tiene nada que ver con esa acción y ese deber sino con otro interés, su acción no tiene valor moral.",
-            "c": "Para Kant, lo importante no es la motivación de una acción, sino que esta sea beneficiosa para la sociedad."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Una única inclinación, determinada en lo que respecta a lo que promete y al tiempo en el que puede obtenerse su satisfacción, puede primar sobre una idea vacilante.",
-          "opciones": {
-            "a": "A veces, un deseo inmediato y concreto puede dominar sobre la idea abstracta y difusa de la felicidad total.",
-            "b": "La felicidad es siempre el factor decisivo en la toma de decisiones, ya que es el bien supremo que guía todas las acciones humanas.",
-            "c": "Según Kant, las decisiones correctas se toman en función de lo que nos produce placer en el momento, sin considerar principios racionales."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "Si la inclinación universal a la felicidad no determinase su voluntad, si la salud, al menos para él, no entrase en este cálculo tan necesariamente, entonces aquí, como en todos los demás casos, queda aún una ley, a saber: la de promover su felicidad, no por inclinación, sino por deber, y solo entonces tiene su conducta un verdadero valor moral.",
-          "opciones": {
-            "a": "La felicidad debe buscarse solo cuando nos apetezca, ya que no tiene relación con la moralidad.",
-            "b": "La felicidad solo tiene valor moral cuando se busca desde el deber, no porque la persona la desee o la considere un beneficio personal.",
-            "c": "Kant sostiene que cualquier búsqueda de la felicidad es moralmente válida, independientemente de la razón que la motive."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Esto no es ni de lejos suficiente para creer que el vendedor ha procedido de esta manera por deber y por principios de la honradez: su provecho lo requería.",
-          "opciones": {
-            "a": "Siempre que una acción sea correcta y beneficiosa para los demás, debe considerarse moral, sin importar las razones que llevaron a hacerla.",
-            "b": "El hecho de que un comerciante actúe honradamente no significa que lo haga por deber, pues podría hacerlo simplemente porque le conviene, ya que así asegura una clientela fija.",
-            "c": "Para Kant, toda acción conforme al deber tiene valor moral, incluso si se realiza por interés propio, ya que lo importante es su efecto positivo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Pues el amor no puede mandarse como una inclinación, pero hacer el bien por el deber mismo –aun cuando no haya en absoluto una inclinación que nos impele a ello, e incluso si se le opone una natural e invencible aversión– es un amor práctico y no patológico.",
-          "opciones": {
-            "a": "El amor siempre es una emoción espontánea, por lo que solo puede existir si surge naturalmente y no cuando se impone por deber.",
-            "b": "No se puede ordenar sentir amor, pero se puede ordenar, racionalmente, a la voluntad, tratar a los demás con respeto y cuidado.",
-            "c": "Kant sostiene que el amor solo es válido cuando nace de la inclinación natural del ser humano y no cuando se actúa en contra de los propios sentimientos."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Una acción por deber tiene su valor no en el propósito que haya de cumplirse a través de ella, sino en la máxima de acuerdo con la que se decide.",
-          "opciones": {
-            "a": "Lo que determina el valor moral de una acción es la finalidad que persigue, ya que los resultados positivos hacen que la acción sea moralmente buena.",
-            "b": "El valor moral de una acción no depende de sus efectos, sino de si regla que regula su toma de decisiones busca resultados o principios a priori.",
-            "c": "Según Kant, la moralidad surge de la utilidad de una acción, ya que una decisión es ética si logra el mayor beneficio para el mayor número de personas."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Queda claro por lo anterior que los propósitos que podamos tener con las acciones, y sus efectos, como fines y motores de la voluntad, no pueden conferir ningún valor moral e incondicionado a las acciones.",
-          "opciones": {
-            "a": "La moralidad de una acción se mide por sus efectos, ya que los resultados determinan si una decisión ha sido buena o mala.",
-            "b": "Para Kant, la moralidad no puede depender de fines o consecuencias, sino que debe ser incondicionada, es decir, basada en el deber y no en resultados.",
-            "c": "Las acciones son moralmente correctas si generan felicidad y bienestar, ya que el propósito de la ética es maximizar el placer humano."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Por lo tanto, ¿dónde ha de residir este valor, si no ha de consistir en la voluntad por su referencia al efecto que se espera de tal acción?",
-          "opciones": {
-            "a": "La moralidad de una acción depende de su utilidad, ya que un acto es bueno si logra resultados beneficiosos.",
-            "b": "Kant se pregunta qué es lo que hace moral a una acción si no es conseguir buenos resultados.",
-            "c": "Para Kant, la razón nos permite calcular qué acciones tienen mejores consecuencias y, por tanto, son moralmente correctas."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "El deber es la necesidad de una acción por respeto por la ley. Por el objeto, como efecto de la acción que tengo intención de llevar a cabo, bien puedo tener inclinación, pero nunca respeto, justamente porque es meramente un efecto, y no la actividad de una voluntad.",
-          "opciones": {
-            "a": "El respeto surge de los resultados de nuestras acciones, ya que estos reflejan si hemos actuado correctamente o no.",
-            "b": "La voluntad racional reconoce la ley moral y considera que es necesario entonces cumplirla: eso es el deber. Puede ser que tenga interés o afecto por el resultado pero eso no tiene conexión con el valor moral.",
-            "c": "Para Kant, una acción es valiosa si genera respeto en los demás, ya que la moralidad se mide en función del impacto social positivo."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Solo puede ser un objeto de respeto y por lo tanto un mandato aquello que se encuentra en conexión con mi voluntad únicamente como fundamento, pero nunca como efecto.",
-          "opciones": {
-            "a": "Respetamos una acción por sus consecuencias, ya que los efectos son los que determinan su valor moral.",
-            "b": "La voluntad solo asume como absoluto aquello que reconoce como principio racional, es decir, lo que fundamenta moralmente la acción, y no lo que esta produce como resultado.",
-            "c": "Según Kant, el respeto depende de los deseos personales, ya que cada individuo decide qué principios quiere seguir."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Una acción por deber ha de dejar de lado completamente el influjo de la inclinación y con esta todo objeto de la voluntad; por lo tanto, a la voluntad no le queda nada que pueda determinarla más que, objetivamente, la ley y, subjetivamente, el puro respeto por esta ley práctica.",
-          "opciones": {
-            "a": "La voluntad debe actuar conforme a lo que siente, ya que las inclinaciones son parte esencial de la moralidad.",
-            "b": "La voluntad moralmente correcta actúa sin depender de intereses personales, solo aceptando cumplir lo que la razón le dice que es el deber.",
-            "c": "Para Kant, la moralidad depende de los sentimientos, ya que sin inclinación no hay auténtica motivación para actuar."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Pues todos estos efectos (el agrado del propio estado, y hasta la promoción de la felicidad ajena) también podrían haberse realizado por otras causas, por lo que para ello no se requeriría la voluntad de un ser racional.",
-          "opciones": {
-            "a": "La felicidad propia y la de los demás dependen exclusivamente de la voluntad racional, ya que sin ella no podrían alcanzarse.",
-            "b": "Todas las consecuencias positivas que pueden estar causadas por la acción correcta, podrían estar causadas por esa acción u otra sin que la motivación hubiera sido 'hacer lo racionalmente correcto'.",
-            "c": "Para Kant, solo los seres racionales pueden generar felicidad, ya que la razón es el único camino para lograr un bienestar verdadero."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Jamás debo proceder más que de tal modo que también pueda querer que mi máxima deba convertirse en una ley universal.",
-          "opciones": {
-            "a": "La moralidad de una acción depende de si la regla que la justifica puede ser una regla universal sin contradicciones.",
-            "b": "La única conducta moral es aquella que sigue principios que podrían ser un principio válido para todos sin contradicción.",
-            "c": "Para Kant, cada persona debe seguir sus propias reglas morales, sin necesidad de pensar en si podrían aplicarse a los demás."
-          },
-          "respuesta": "a"
-        },
-        {
-          "texto": "Nada más que la representación de la ley en sí misma –que por supuesto solo tiene lugar en el ser racional.",
-          "opciones": {
-            "a": "La ley moral puede ser comprendida y seguida por cualquier ser vivo, ya que es un principio universal de la naturaleza.",
-            "b": "Lo único verdaderamente bueno es la fusión inmediata con la ley moral y eso solo puede hacerlo nuestra capacidad racional.",
-            "c": "Para Kant, la moralidad no está relacionada con la razón, sino con la experiencia y el contexto cultural de cada sociedad."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Bien moral, el cual está presente ya en la persona misma que obra de acuerdo con la representación de la ley, pero que no puede esperarse en primer lugar del efecto.",
-          "opciones": {
-            "a": "La moralidad de una acción se juzga por sus consecuencias, ya que el bien moral solo se hace evidente a través de sus efectos en el mundo.",
-            "b": "El bien moral consiste en asumir la integración absoluta del mandato de la razón práctica en nuestra toma de decisiones en lugar del cálculo de las consecuencias.",
-            "c": "Para Kant, la moralidad surge de los sentimientos y del impacto emocional que las acciones generan en quienes las realizan y en los demás."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Como he despojado a la voluntad de todos los impulsos que podrían surgirle a ella por seguir alguna ley, no queda más que la universal conformidad como tal de las acciones a la ley.",
-          "opciones": {
-            "a": "Si eliminamos cualquier motivación externa, la voluntad queda vacía y sin ninguna guía para actuar.",
-            "b": "Al quitar del cálculo de 'qué hacer' las consecuencias de la ley, solo queda que hay que actuar aceptando la ley en sí misma.",
-            "c": "La moralidad depende de la utilidad de las acciones, ya que sin un objetivo concreto no tendría sentido hablar de principios universales."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Jamás debo proceder más que de tal modo que también pueda querer que mi máxima deba convertirse en una ley universal.",
-          "opciones": {
-            "a": "La moralidad de una acción depende de si sus efectos son positivos y beneficiosos para la mayoría de las personas.",
-            "b": "La única conducta moral es aquella que sigue principios que podrían ser un principio válido para todos sin contradicción.",
-            "c": "Para Kant, cada persona debe seguir sus propias reglas morales, sin necesidad de pensar en si podrían aplicarse a los demás."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "La mera conformidad a ley (sin que se funde en ninguna ley que se vea determinada en aras de ciertas acciones).",
-          "opciones": {
-            "a": "Seguir la ley moral significa obedecer normas específicas según el contexto y las acciones concretas que realizamos.",
-            "b": "Las reglas morales válidas no se basan en qué acciones consiguen ciertos resultados sino en aceptar los deberes correctos por sí mismos.",
-            "c": "Para Kant, la moralidad exige seguir leyes impuestas por la sociedad, ya que estas determinan qué acciones son correctas en cada situación."
-          },
-          "respuesta": "b"
-        },
-        {
-          "texto": "Con ello también concuerda perfectamente la razón humana común en su enjuiciamiento práctico, la cual siempre tiene a la vista dicho principio.",
-          "opciones": {
-            "a": "La moralidad es un concepto filosófico complejo que solo puede ser comprendido por quienes estudian ética y filosofía.",
-            "b": "La razón humana, incluso en su uso común, reconoce de forma natural que los principios morales deben ser universales y no depender de circunstancias individuales.",
-            "c": "Para Kant, la moralidad es relativa, y cada sociedad establece sus propios principios según sus valores y tradiciones."
-          },
-          "respuesta": "b"
-        }
-      ]
-    };
+  "preguntas": [
+    {
+      "texto": "No es posible pensar nada en el mundo, ni de hecho tampoco fuera de él, que pueda tenerse sin restricción por bueno, a no ser únicamente una buena voluntad.",
+      "opciones": {
+        "a": "La felicidad es el único bien incondicionado para Kant. La buena voluntad solo tiene valor moral cuando nos ayuda a conseguir una vida feliz y agradable.",
+        "b": "La buena voluntad es el único bien incondicionado, es decir, bueno por sí mismo. Los demás bienes pueden servir para hacer el mal si los usamos mal.",
+        "c": "Las personas pueden actuar de acuerdo con su deber por interés propio. En ese caso, su conducta es correcta, pero no tiene verdadero valor moral."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Entendimiento, ingenio, Juicio, y como quiera que se llamen por lo demás los talentos del espíritu, o el coraje, la resolución, la perseverancia en lo que uno se propone, como propiedades del temperamento, son sin duda buenos y deseables en muchos respectos; pero también pueden llegar a ser extremadamente malos moralmente y dañinos si no es buena la voluntad que ha de hacer uso de estos dones naturales y cuya peculiar constitución se llama por ello carácter.",
+      "opciones": {
+        "a": "La buena voluntad no es necesaria para que una persona sea moralmente buena. Basta con poseer cualidades como la inteligencia, la valentía y la perseverancia.",
+        "b": "La inteligencia, la valentía y otras cualidades pueden ser buenas o malas. Su valor moral depende de que una buena voluntad dirija el uso de esas cualidades.",
+        "c": "Un imperativo hipotético nos indica qué hacer para alcanzar un fin que deseamos. Si queremos aprender un idioma, por ejemplo, debemos buscar medios adecuados para aprenderlo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "El poder, la riqueza, la honra, incluso la salud, así como todo el bienestar y el contento con el propio estado, que reciben el nombre de felicidad, infunden coraje y por ello a menudo también arrogancia cuando en ellos no hay una voluntad que corrija y haga universalmente conformes a fin su influjo sobre el ánimo y, con ello, también todo el principio del obrar;",
+      "opciones": {
+        "a": "La felicidad tiene valor moral incondicionado para Kant. La riqueza, la salud y el poder hacen que una persona sea mejor, sean cuales sean sus intenciones.",
+        "b": "La riqueza, la salud y el poder pueden hacernos arrogantes. Necesitamos una buena voluntad que dirija el uso de esos bienes y corrija nuestra conducta.",
+        "c": "Una acción por deber se realiza por respeto a la ley moral. Su valor no depende de que produzca los resultados que la persona esperaba."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "un espectador racional e imparcial jamás podrá complacerse siquiera a la vista de la prosperidad ininterrumpida de un ser que no detente ningún rasgo de una voluntad pura y buena; y, de esta manera, la buena voluntad parece constituir incluso la condición indispensable que nos hace dignos de ser felices.",
+      "opciones": {
+        "a": "El éxito de una persona basta para hacerla digna de la felicidad. No es necesario que tenga una buena voluntad para merecer el bienestar que ha conseguido.",
+        "b": "Una persona que juzga de manera imparcial no admira el éxito de alguien malo. La buena voluntad es necesaria para que merezcamos ser felices.",
+        "c": "La autonomía moral consiste en obedecer una ley que nuestra propia razón reconoce como válida. No significa actuar según cualquier deseo que tengamos en un momento determinado."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La moderación en los afectos y las pasiones, el dominio de sí mismo y la reflexión serena no solo son buenos para muchos propósitos, sino que parecen constituir incluso una parte del valor intrínseco de la persona; sin embargo, estas cualidades distan aún de ser declaradas buenas sin restricción (por más incondicionadamente que las hayan ensalzado los antiguos). Pues sin los principios de una buena voluntad pueden convertirse en extremadamente malas, y la sangre fría de un malvado no solo lo hace mucho más peligroso, sino también aún más despreciable inmediatamente ante nuestros ojos de lo que lo sería sin ella.",
+      "opciones": {
+        "a": "La moderación y el autocontrol son bienes incondicionados para Kant. Hasta una persona malvada se vuelve moralmente buena si aprende a controlar sus emociones y deseos.",
+        "b": "La moderación y el autocontrol no son buenos en todas las circunstancias. Una persona malvada puede usar esas cualidades para hacer daño con mayor eficacia.",
+        "c": "El imperativo categórico obliga sin depender de un objetivo que deseemos alcanzar. Su mandato sigue siendo válido aunque cumplirlo no nos proporcione ninguna ventaja de tipo personal."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La buena voluntad no es buena por lo que efectúe o consiga, ni por su aptitud para alcanzar algún fin propuesto, sino solo por el querer, es decir, es buena en sí misma;",
+      "opciones": {
+        "a": "La ética formal de Kant juzga la buena voluntad por los resultados que consigue. Si una persona no alcanza su objetivo, su voluntad pierde todo valor moral.",
+        "b": "La buena voluntad no recibe su valor de los resultados que obtiene. Es buena por lo que quiere hacer, aunque no consiga el fin que busca.",
+        "c": "El deber de cuidar nuestra felicidad es indirecto. Las necesidades que no conseguimos satisfacer pueden llevarnos a actuar de una manera contraria a la ley moral."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "considerada en sí misma, ha de ser estimada incomparablemente mucho más que todo lo que pudiera llevarse a cabo en favor de alguna inclinación e incluso, si se quiere, de la suma de todas las inclinaciones.",
+      "opciones": {
+        "a": "La buena voluntad tiene menos valor que la satisfacción de nuestras inclinaciones. Lo más importante para la moral es conseguir una vida feliz que satisfaga todos nuestros deseos.",
+        "b": "La buena voluntad tiene más valor que satisfacer nuestras inclinaciones, es decir, nuestros deseos. Ni siquiera la satisfacción de todos esos deseos podría igualar su valor moral.",
+        "c": "Las cualidades de una persona, como la inteligencia y la valentía, pueden ser peligrosas. Esto ocurre cuando no están dirigidas por una voluntad moralmente buena."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Aun cuando a esta voluntad le faltase por completo la facultad de imponer su propósito, por un particular disfavor del destino o una parca dote por parte de una naturaleza madrastra, aun cuando ella trabajara en balde a pesar del mayor de los esfuerzos y, al final, solo quedase la buena voluntad (por supuesto, no como un mero anhelo, sino como el llamamiento de todos los medios que obren en nuestro poder), entonces, no por ello dejaría de brillar por sí misma, cual una joya, como algo que posee en sí mismo todo su valor. Ni la utilidad ni la esterilidad pueden añadirle ni quitarle nada a este valor.",
+      "opciones": {
+        "a": "Si una persona se esfuerza por actuar bien pero no consigue nada, su voluntad no tiene valor moral. Solo merece reconocimiento cuando alcanza su objetivo.",
+        "b": "La buena voluntad conserva su valor aunque todos nuestros esfuerzos fracasen. No basta con desear hacer el bien, pero tampoco es necesario conseguirlo para actuar moralmente.",
+        "c": "Kant llama máxima a la regla personal que seguimos cuando decidimos actuar. Una máxima no es necesariamente una ley moral válida para todos los seres racionales."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Sin embargo, en esta idea del valor absoluto de la mera voluntad, sin que en su estimación se tenga en cuenta ninguna utilidad, hay algo tan extraño que –a pesar de que se esté tan de acuerdo con ella, incluso por parte de la razón común– tiene que surgir la sospecha de que esta idea se funda secretamente solo en fantasías entusiastas y de que pudiera haberse malinterpretado el propósito con el que la naturaleza le ha asignado a la razón que sea la gobernadora de la voluntad. Por eso vamos a examinar esta idea desde este punto de vista.",
+      "opciones": {
+        "a": "Kant considera que la buena voluntad es una fantasía sin fundamento. Por eso abandona esa idea y busca una moral basada en la utilidad de las acciones.",
+        "b": "Aunque la razón común reconoce el valor de la buena voluntad, este puede parecer extraño. Kant se propone examinar qué función tiene la razón en nuestra voluntad.",
+        "c": "En las éticas heterónomas, la voluntad se guía por deseos, intereses o mandatos externos. Por ejemplo, alguien puede actuar honradamente solo para conseguir una recompensa."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "En las disposiciones naturales de un ser organizado, es decir, ordenado con arreglo a fines para la vida, asumimos como principio que no hallaremos en él ninguna herramienta para algún fin que no sea también la más conveniente y máximamente adecuada para este.",
+      "opciones": {
+        "a": "La naturaleza reparte las capacidades de los seres vivos sin ninguna finalidad. Por eso no hay relación entre las facultades de un ser y sus necesidades.",
+        "b": "Kant parte de la idea de que las facultades naturales sirven para algún fin. Cada ser recibe las capacidades más adecuadas para alcanzar los fines de su vida.",
+        "c": "La libertad es uno de los postulados de la razón práctica. La responsabilidad moral solo tiene sentido si podemos elegir nuestras acciones y no estamos totalmente determinados."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues bien, si en un ser que tiene razón y voluntad, el fin de la naturaleza fuese propiamente su conservación, su prosperidad, en una palabra, su felicidad, entonces ella no habría acertado en nada en sus arreglos para ello cuando eligió a la razón de la criatura como ejecutora de su propósito. Pues todas las acciones que esta criatura haya de poner en ejercicio con ese propósito, y la regla toda de su conducta, hubieran podido serle trazadas con mucha más precisión por instinto, y de este modo hubiese podido alcanzarse aquel fin con mucha más seguridad de como jamás puede ocurrir a través de la razón;",
+      "opciones": {
+        "a": "La razón práctica es la mejor guía para satisfacer nuestras necesidades. Si el fin natural del ser humano fuese la felicidad, el instinto sería una guía menos segura.",
+        "b": "Si el fin de la naturaleza fuera nuestra felicidad, el instinto sería una guía mejor que la razón. Nos permitiría alcanzar ese objetivo con mayor seguridad.",
+        "c": "La riqueza y el poder pueden aumentar la arrogancia de las personas. Es necesario que una buena voluntad dirija el uso que hacen de esos bienes."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "y si por añadidura le hubiese sido otorgada la razón a tan aventajada criatura, solo le habría servido para plantear consideraciones acerca de la afortunada disposición de su naturaleza, admirarse de esta, deleitarse con ella y estar por eso agradecida a su benéfica causa; pero no para someter su facultad de desear a esa débil y engañosa dirección, y entrometerse en el propósito de la naturaleza;",
+      "opciones": {
+        "a": "Si el instinto garantizara nuestra felicidad, la razón tendría que dirigirlo continuamente. Su tarea principal sería corregir las decisiones que el instinto toma para nuestro bienestar.",
+        "b": "Si el instinto asegurara nuestra felicidad, la razón podría servir para admirar esa ventaja. No tendría que dirigir nuestros deseos ni intervenir para conseguir ese bienestar.",
+        "c": "La dignidad de las personas no depende del dinero ni de su utilidad. Según la fórmula de la humanidad como fin, nunca debemos tratarlas únicamente como medios."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "cuanto más se emplea una razón cultivada con el propósito de gozar de la vida y de la felicidad, tanto más se aleja el ser humano del verdadero contento; por lo que surge en muchos –a saber, en los más experimentados en el uso de la razón, con tal de que sean lo suficientemente francos– cierto grado de misología, es decir, de odio a la razón,",
+      "opciones": {
+        "a": "La misología es el rechazo de la razón que Kant considera necesario para actuar moralmente. Según él, debemos abandonar la razón para orientar correctamente nuestra conducta.",
+        "b": "Buscar la felicidad mediante la razón puede alejarnos de ella. Esa decepción puede provocar la misología, es decir, el odio a la razón por no hacernos felices.",
+        "c": "Un imperativo categórico exige actuar de una manera determinada sin poner condiciones. No es un consejo que podamos ignorar si dejamos de desear un fin concreto."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "descubren no obstante que, en lugar de haber ganado en felicidad, en realidad solo se han echado más penurias sobre las espaldas; y es por eso que acaban envidiando más que menospreciando la casta común de la gente, más cercana a la guía del mero instinto natural y que no concede a su razón mucho influjo en lo que hacen o dejan de hacer.",
+      "opciones": {
+        "a": "Quienes han cultivado su razón siempre viven mejor que las personas guiadas por el instinto. Por eso consideran que estas últimas son incapaces de ser felices.",
+        "b": "Quienes usan mucho la razón pueden descubrir que han aumentado sus preocupaciones en vez de su felicidad. Entonces llegan a envidiar a quienes viven de manera más instintiva.",
+        "c": "Kant admite la inmortalidad del alma como postulado de la razón práctica. La perfección moral exige pensar un progreso que no termina con nuestra vida terrenal."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "no es un juicio amargo u hostil con respecto a la bondad en el gobierno del mundo el de quienes moderan mucho y hasta reducen por debajo de cero los ufanos elogios al provecho que se supone que nos proporciona la razón en lo que respecta a la felicidad y el contento en la vida; más bien, estos juicios se fundan secretamente en la idea de un propósito diferente y mucho más digno de su existencia, al que la razón está llamada mucho más propiamente que a la felicidad, y con respecto al cual, por tanto, como condición suprema, el propósito privado del ser humano tiene que ocupar en gran medida un lugar secundario.",
+      "opciones": {
+        "a": "Criticar la utilidad de la razón para alcanzar la felicidad significa negar el valor de la razón. Su única función consiste en mejorar nuestro bienestar personal.",
+        "b": "Reconocer que la razón no garantiza la felicidad no significa despreciarla. La razón tiene una finalidad más importante, ante la cual nuestro bienestar ocupa un lugar secundario.",
+        "c": "La existencia de Dios es un postulado de la razón práctica. Kant la admite para pensar que la felicidad puede llegar a corresponder a nuestra virtud."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues, como la razón no es lo suficientemente apta para guiar con seguridad a la voluntad en lo que respecta a los objetos de esta última y a la satisfacción de todas nuestras necesidades (que en parte la razón misma multiplica) –un fin al que un instinto natural implantado habría conducido con mucha mayor certeza–, pero aun así se nos ha concedido la razón como facultad práctica, es decir, como una facultad que ha de tener influjo sobre la voluntad, entonces la verdadera vocación de la razón tiene que ser el producir una voluntad buena, pero no a propósito de algo otro, como medio, sino una voluntad buena en sí misma, para lo cual la razón era absolutamente necesaria si es que la naturaleza, en la distribución de sus disposiciones, se ha empleado por doquier con arreglo a fines.",
+      "opciones": {
+        "a": "La razón práctica tiene como fin principal satisfacer nuestras inclinaciones. Una voluntad es buena cuando encuentra los medios más eficaces para conseguir todo lo que deseamos.",
+        "b": "La razón práctica no garantiza que podamos satisfacer nuestras necesidades. Su tarea principal es formar una buena voluntad, que tiene valor por sí misma y no como medio.",
+        "c": "La universalización de una máxima exige preguntarnos si podríamos querer que todos siguieran esa regla. No basta con que nos convenga a nosotros en un caso particular."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por lo tanto, esta voluntad no tiene por qué ser ni el único bien, ni todo el bien, pero en efecto sí tiene que ser el bien supremo y la condición para todo lo demás, incluso para toda aspiración a la felicidad;",
+      "opciones": {
+        "a": "La felicidad y la buena voluntad son dos bienes supremos con el mismo valor moral. Si entran en conflicto, podemos elegir cualquiera de ellos sin perder valor moral.",
+        "b": "Aquí la buena voluntad es el bien supremo, aunque no sea el único bien. Es la condición que debe cumplir cualquier aspiración humana a la felicidad.",
+        "c": "Cuando actuamos por deber, seguimos una máxima por respeto a la ley moral. No necesitamos que cumplir esa ley nos produzca placer ni nos aporte algún beneficio."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "si se percibe que cultivar la razón –que es un requisito para el primer e incondicionado propósito– puede restringir de muchas maneras, al menos en esta vida, la consecución del segundo propósito, que siempre es condicionado, a saber, la felicidad, pudiendo reducirlo incluso a menos que nada, sin que la naturaleza esté dejando de proceder aquí con arreglo a fines;",
+      "opciones": {
+        "a": "Una ética formal garantiza que actuar por deber nos hará siempre más felices. Si el cumplimiento del deber nos hace sufrir, nuestra voluntad no puede ser buena.",
+        "b": "Desarrollar la razón es necesario para formar una buena voluntad. Sin embargo, esto puede reducir nuestra felicidad, sin que la razón deje de cumplir su finalidad propia.",
+        "c": "La ética de Kant es formal porque exige que nuestras máximas puedan valer universalmente. No establece la felicidad como fin del que dependan todos los deberes morales."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "porque la razón, que reconoce en la fundación de una buena voluntad su suprema vocación práctica, al conseguir su propósito solo es capaz de un contento según su propia especie, a saber, uno debido al cumplimiento de un fin que a su vez solo se determina por la razón, por más que esto haya de llevar aparejado un quebranto de los fines de la inclinación.",
+      "opciones": {
+        "a": "La razón solo puede sentir satisfacción cuando conseguimos satisfacer nuestras inclinaciones. Cumplir un deber que vaya en contra de nuestros deseos nunca puede producirnos ninguna satisfacción propia.",
+        "b": "La razón encuentra una satisfacción propia cuando cumple su finalidad moral. Esa satisfacción es distinta del placer de satisfacer nuestros deseos y puede exigir renunciar a ellos.",
+        "c": "En la Crítica de la razón práctica, el bien supremo reúne virtud y felicidad. La felicidad debería corresponder a la virtud de cada persona, aunque esto no ocurra siempre."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero con el objeto de desarrollar el concepto de una voluntad que es en sí altamente estimable y buena sin ningún propósito ulterior, tal como ella cohabita ya en el sano entendimiento natural, y el cual no necesita tanto que se lo enseñe, sino más bien que se lo aclare; para desarrollar, digo, este concepto que siempre figura al frente de la estimación de todo el valor de nuestras acciones y que constituye la condición de todo lo demás, vamos a inspeccionar el concepto de deber, que contiene el de una buena voluntad, si bien bajo ciertas restricciones y obstáculos de tipo subjetivo, los cuales, sin embargo, lejos de ocultarla o hacerla irreconocible, más bien hacen que ella resalte por el contraste y que brille con tanta más claridad.",
+      "opciones": {
+        "a": "La buena voluntad es un concepto que solo pueden comprender los filósofos. Las personas corrientes necesitan aprender una teoría moral antes de reconocer qué acciones son buenas.",
+        "b": "El entendimiento común ya reconoce el valor de la buena voluntad, aunque necesite aclarar esa idea. Para hacerlo, Kant estudia el deber y los obstáculos que dificultan cumplirlo.",
+        "c": "Un imperativo hipotético depende del fin que deseamos alcanzar con nuestra acción. Por eso deja de obligarnos si abandonamos ese fin, a diferencia del imperativo categórico."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Paso por alto aquí todas las acciones que ya son reconocidas como contrarias al deber, por más que puedan ser útiles para algún propósito u otro; pues en relación con estas no se plantea en absoluto la pregunta de si podrían haber ocurrido por deber, dado que más bien incluso están en conflicto con él.",
+      "opciones": {
+        "a": "Una acción contraria al deber puede tener valor moral cuando resulta útil para un objetivo importante. El beneficio que produce permite justificar que se incumpla la ley.",
+        "b": "Kant deja fuera de su análisis las acciones contrarias al deber, aunque sean útiles. No pueden ser ejemplos de acciones hechas por deber porque se oponen a él.",
+        "c": "La libertad moral permite que la voluntad actúe según la ley que reconoce la razón. No consiste simplemente en seguir los deseos que sentimos con mayor fuerza."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "También dejo de lado las acciones que son efectivamente conformes al deber, pero hacia las cuales los seres humanos no tienen inmediatamente inclinación, aunque las lleven a cabo por ser impelidos a ello a través de una inclinación diferente. Pues entonces es fácil diferenciar si la acción conforme al deber ha ocurrido por deber o a partir de un propósito egoísta.",
+      "opciones": {
+        "a": "Una acción conforme al deber posee siempre valor moral, aunque nazca de la inclinación. No importa que quien la realiza actúe para conseguir algún beneficio personal distinto.",
+        "b": "Kant distingue actuar por deber de actuar conforme al deber por otro interés. En estos casos es fácil reconocer que la conducta nace del deseo de obtener algo.",
+        "c": "La autonomía de la razón permite reconocer leyes morales sin recibirlas de otra persona. El sujeto acepta esas leyes por sí mismo, no por miedo al castigo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Mucho más difícil es notar esta diferencia cuando la acción es conforme al deber y el sujeto tiene además una inclinación inmediata hacia ella.",
+      "opciones": {
+        "a": "Una acción conforme al deber tiene más valor moral si nace de una inclinación agradable. El gusto por realizarla demuestra que hemos actuado realmente por respeto a la ley.",
+        "b": "Cuando una acción es conforme al deber y también nos agrada, cuesta reconocer su motivo. Podemos actuar por deber o simplemente por inclinación, es decir, porque nos gusta.",
+        "c": "La buena voluntad es necesaria para merecer la felicidad. El éxito de una persona que carece de una voluntad moralmente buena no merece la aprobación de un observador imparcial."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por lo tanto, uno es servido honradamente, pero esto no es ni de lejos suficiente para creer que el vendedor ha procedido de esta manera por deber y por principios de la honradez: su provecho lo requería; pero aquí no es posible asumir que él había de tener además una inclinación inmediata hacia los compradores, para, como por amor, no darle preferencia a ninguno frente a otro en lo que respecta al precio. Por consiguiente, la acción no ocurrió ni por deber, ni por una inclinación inmediata, sino más bien por un propósito debido al propio interés",
+      "opciones": {
+        "a": "El comerciante que cobra precios justos actúa por deber aunque solo busque ganar dinero. Una acción conforme al deber tiene valor moral por el mero hecho de ser correcta.",
+        "b": "El comerciante actúa conforme al deber cuando cobra un precio justo. Pero si solo lo hace para mantener su negocio, no actúa por deber, sino por interés.",
+        "c": "La razón tiene la tarea de formar una buena voluntad. Esta es buena por sí misma y no porque sirva para obtener otros bienes o satisfacer deseos."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Asegurarse la propia felicidad es un deber (al menos indirecto), pues la falta de contento con el propio estado, cuando uno se ve en apuros por muchas preocupaciones, en medio de necesidades insatisfechas, podría convertirse fácilmente en una gran tentación de infringir los deberes.",
+      "opciones": {
+        "a": "Buscar nuestra propia felicidad es el deber moral más importante de todos. Si somos felices, nuestras acciones serán moralmente buenas aunque no respetemos ningún otro deber.",
+        "b": "Cuidar nuestra felicidad es un deber indirecto, porque las dificultades pueden tentarnos a incumplir otros deberes. El bienestar puede ayudarnos a actuar bien, pero no es el motivo moral.",
+        "c": "Según el imperativo categórico, debemos tratar a las personas siempre también como fines. No podemos utilizarlas únicamente como medios para lograr algún objetivo que nos interese."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero incluso sin tener en consideración el deber, todos los seres humanos tienen ya de suyo la inclinación más poderosa e íntima a la felicidad, porque es precisamente en esta idea que todas las inclinaciones se unifican en una suma.",
+      "opciones": {
+        "a": "La inclinación hacia la felicidad solo aparece cuando conocemos la ley moral. Si no existiera un deber de buscar la felicidad, las personas no desearían ser felices.",
+        "b": "Todos sentimos una inclinación natural hacia la felicidad, aunque no pensemos en el deber. La felicidad reúne en una sola idea la satisfacción de todos nuestros deseos.",
+        "c": "La buena voluntad no tiene que lograr los resultados que pretende para conservar su valor. Lo importante es que se esfuerce por actuar de manera moral."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Sin embargo, la prescripción de la felicidad suele estar constituida de tal manera que inflige un gran quebranto sobre algunas inclinaciones, y aun así el ser humano no puede formarse, bajo el nombre de «felicidad», un concepto determinado y fiable de la suma de la satisfacción de todas ellas; por eso, no hay que sorprenderse de que una única inclinación, determinada en lo que respecta a lo que promete y al tiempo en el que puede obtenerse su satisfacción, pueda primar sobre una idea vacilante, y que el ser humano, por ejemplo un enfermo de gota, pueda elegir comer lo que le gusta y sufrir como pueda porque, según su cálculo, al menos no se priva de gozar el instante presente en aras de las expectativas, acaso infundadas, de una fortuna que habría de hallarse en la salud.",
+      "opciones": {
+        "a": "Cada persona sabe perfectamente qué necesita para ser feliz durante toda su vida. Por eso siempre elige su bienestar futuro antes que cualquier placer del momento presente.",
+        "b": "No sabemos con seguridad qué nos hará felices en conjunto. Por eso podemos preferir un placer inmediato, como comer algo que nos gusta, aunque perjudique nuestra salud.",
+        "c": "El uso teórico de la razón intenta conocer cómo es la realidad. El uso práctico se ocupa de cómo debemos actuar y de encontrar normas morales universales."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero también en este caso, si la inclinación universal a la felicidad no determinase su voluntad, si la salud, al menos para él, no entrase en este cálculo tan necesariamente, entonces aquí, como en todos los demás casos, queda aún una ley, a saber: la de promover su felicidad, no por inclinación, sino por deber, y solo entonces tiene su conducta un verdadero valor moral.",
+      "opciones": {
+        "a": "Actuar por inclinación tiene siempre el mismo valor moral que actuar por deber. Basta con que cuidar nuestra salud nos resulte agradable para que esa conducta sea moral.",
+        "b": "Si una persona cuida su felicidad por deber y no por inclinación, su conducta tiene valor moral. No es suficiente que lo haga porque le apetece ser feliz.",
+        "c": "Las cualidades como el dominio de uno mismo pueden ayudar a realizar buenas acciones. Pero una persona malvada también puede utilizarlas para llevar a cabo sus planes."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues el amor no puede mandarse como una inclinación, pero hacer el bien por el deber mismo –aun cuando no haya en absoluto una inclinación que nos impele a ello, e incluso si se le opone una natural e invencible aversión– es un amor práctico y no patológico, que reside en la voluntad y no en la propensión de la sensación, en principios de la acción y no en una dulce implicación; pero solo el primero puede mandarse.",
+      "opciones": {
+        "a": "El amor patológico puede imponerse por mandato de la razón, aunque no sintamos afecto. Sin ese sentimiento, hacer el bien por deber no tiene verdadero valor moral.",
+        "b": "El amor patológico, entendido como afecto, no puede ordenarse. En cambio, el amor práctico consiste en hacer el bien por deber, aunque no sintamos cariño por alguien.",
+        "c": "Una persona puede desear su felicidad sin pensar en la moral. Este deseo reúne diferentes inclinaciones, aunque no sepamos exactamente cómo llegar a satisfacer todas ellas."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La segunda proposición es: una acción por deber tiene su valor no en el propósito que haya de cumplirse a través de ella, sino en la máxima de acuerdo con la que se la decide, por lo que no depende de la realidad efectiva del objeto de la acción, sino meramente del principio del querer según el cual –sin que se tenga en cuenta ningún objeto de la facultad de desear– ocurre la acción.",
+      "opciones": {
+        "a": "El valor moral de una acción depende del fin que consigue, no de su máxima. Si logramos un resultado útil, la regla que seguimos al decidir no importa.",
+        "b": "Una acción por deber vale por la máxima, es decir, por la regla que guía nuestra decisión. Su valor moral no depende del objetivo que lleguemos a alcanzar.",
+        "c": "Un vendedor que cobra precios justos para atraer clientes actúa conforme al deber. Si solo lo mueve su interés, no actúa por respeto a la ley moral."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Queda claro por lo anterior que los propósitos que podamos tener con las acciones, y sus efectos, como fines y motores de la voluntad, no pueden conferir ningún valor moral e incondicionado a las acciones. Por lo tanto, ¿dónde ha de residir este valor, si no ha de consistir en la voluntad por su referencia al efecto que se espera de tal acción?",
+      "opciones": {
+        "a": "Una ética material que busque la felicidad puede dar valor moral incondicionado a nuestras acciones. Basta con que nuestros objetivos sean útiles para que la voluntad sea buena.",
+        "b": "Los fines y resultados de las acciones no pueden darles valor moral incondicionado. Por eso la ética formal de Kant no basa el deber en las consecuencias esperadas.",
+        "c": "La formulación de la humanidad como fin exige respetar la dignidad de cada persona. Engañar a alguien para obtener una ventaja significa tratarlo únicamente como un medio."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "No puede residir más que en el principio de la voluntad, sin que se tengan en consideración los fines que puedan efectuarse a través de tal acción; pues la voluntad se encuentra como en una encrucijada, a medio camino entre su principio a priori, que es formal, y su motor a posteriori, que es material; y como en efecto ella ha de estar determinada por algo, entonces, cuando una acción ocurre por deber, la voluntad tendrá que determinarse por el principio formal del querer como tal, dado que a ella se le ha sustraído todo principio material.",
+      "opciones": {
+        "a": "El principio moral debe ser material y a posteriori, basado en los deseos que conocemos por experiencia. Las reglas morales deben cambiar según los fines que queremos conseguir.",
+        "b": "La voluntad moral se guía por un principio formal a priori, independiente de la experiencia. No puede basarse en principios materiales a posteriori, ligados a nuestros deseos y fines.",
+        "c": "Los postulados de la razón práctica no son conocimientos que podamos demostrar científicamente. Kant admite la libertad, la inmortalidad del alma y Dios como supuestos de la moral."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "La tercera proposición, como conclusión a partir de las dos anteriores, la expresaría así: el deber es la necesidad de una acción por respeto por la ley. Por el objeto, como efecto de la acción que tengo intención de llevar a cabo, bien puedo tener inclinación, pero nunca respeto, justamente porque es meramente un efecto, y no la actividad de una voluntad.",
+      "opciones": {
+        "a": "El deber nace de una inclinación hacia los resultados agradables de nuestras acciones. El respeto a la ley moral solo tiene valor si esperamos obtener algún beneficio personal.",
+        "b": "El deber consiste en actuar por respeto a la ley moral. Podemos desear el resultado de una acción, pero ese deseo no es lo mismo que respetar la ley.",
+        "c": "Las éticas materiales establecen primero un fin que debemos alcanzar y después las normas para conseguirlo. Sus mandatos tienen la forma de imperativos hipotéticos, dependientes de ese fin."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Tampoco puedo tener respeto por la inclinación como tal, ya sea la mía o la de otro; a lo sumo puedo, en el primer caso, aprobarla y, en el segundo, a veces, incluso amarla, es decir, considerarla como favorable para lo que me es de provecho.",
+      "opciones": {
+        "a": "La inclinación merece respeto moral por el simple hecho de formar parte de nuestra naturaleza. Cuanto más intenso sea un deseo, mayor es nuestra obligación de satisfacerlo.",
+        "b": "Podemos aprobar una inclinación propia o apreciar una ajena cuando resulta útil. Pero ese deseo no es por sí mismo un objeto de respeto en sentido moral.",
+        "c": "La ley moral puede exigir que tratemos bien a alguien aunque no nos caiga bien. Kant distingue así el amor práctico de un sentimiento que no podemos ordenar."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "solo puede ser un objeto de respeto y, por lo tanto, un mandato aquello que se encuentra en conexión con mi voluntad únicamente como fundamento, pero nunca como efecto; por lo tanto, lo que no está al servicio de mi inclinación, sino que prima sobre ella o al menos la excluye enteramente del cálculo en la elección; por lo tanto, solo la mera ley por sí misma.",
+      "opciones": {
+        "a": "Solo merecen respeto moral los resultados que esperamos de nuestras acciones. La ley debe obedecerse porque sirve para cumplir los deseos que tenemos en cada momento.",
+        "b": "La ley moral merece respeto porque guía nuestra voluntad y no porque produzca un resultado. Puede imponerse sobre nuestros deseos cuando estos se oponen a lo que debemos hacer.",
+        "c": "Kant llama misología al odio a la razón que puede surgir cuando buscamos la felicidad mediante ella. La reflexión no siempre consigue aumentar nuestro bienestar personal."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues bien, una acción por deber ha de dejar de lado completamente el influjo de la inclinación y, con esta, todo objeto de la voluntad; por lo tanto, a la voluntad no le queda nada que pueda determinarla más que, objetivamente, la ley y, subjetivamente, el puro respeto por esta ley práctica; por lo tanto: la máxima de obedecer tal ley, incluso con el quebranto de todas mis inclinaciones.",
+      "opciones": {
+        "a": "La autonomía moral consiste en obedecer nuestras inclinaciones más intensas. La ley moral solo nos obliga cuando coincide con lo que tenemos ganas de hacer en ese momento.",
+        "b": "En una acción por deber, la ley moral guía la voluntad y el respeto a ella es nuestro motivo. Esta autonomía excluye que las inclinaciones decidan nuestra conducta.",
+        "c": "El éxito, la riqueza y la salud son bienes que podemos disfrutar. Sin una buena voluntad, esos bienes pueden llevar a una persona a comportarse con arrogancia."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues todos estos efectos (el agrado del propio estado, y hasta la promoción de la felicidad ajena) también podrían haberse realizado por otras causas, por lo que para ello no se requeriría la voluntad de un ser racional; sin embargo, solo en esto puede hallarse el bien supremo e incondicionado.",
+      "opciones": {
+        "a": "La dignidad moral de una acción depende de que produzca felicidad para alguien. Basta observar sus consecuencias beneficiosas para saber si nació de una voluntad moralmente buena.",
+        "b": "El bienestar propio y ajeno puede surgir por causas distintas de una voluntad racional. Por tanto, esos efectos no bastan para demostrar que hemos actuado de manera moral.",
+        "c": "Cada persona puede preguntarse si querría que todos siguieran la máxima de su acción. La moral exige que esa regla pueda valer como ley universal, no solo para ella."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Por eso, nada más que la representación de la ley en sí misma –que por supuesto solo tiene lugar en el ser racional–, en tanto que ella, y no el efecto esperado, es el motivo de la voluntad, puede constituir ese bien tan preeminente que llamamos bien moral, el cual está presente ya en la persona misma que obra de acuerdo con la representación de la ley, pero que no puede esperarse en primer lugar del efecto […].",
+      "opciones": {
+        "a": "La heteronomía moral es necesaria para que una acción tenga valor moral. La voluntad debe guiarse por los resultados que espera y no por respeto a la ley.",
+        "b": "Solo un ser racional puede reconocer la ley moral y tomarla como motivo de su voluntad. El bien moral nace de esa decisión, no del resultado esperado.",
+        "c": "La búsqueda de la felicidad puede entrar en conflicto con el cumplimiento del deber. Una persona puede tener que renunciar a ciertos deseos para actuar de manera correcta."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pero ¿qué tipo de ley puede ser esa –cuya representación tiene que determinar a la voluntad incluso sin tomar en consideración el efecto esperado– para que pueda llamarse absolutamente buena y sin restricción?",
+      "opciones": {
+        "a": "Kant busca un imperativo hipotético que haga buena a la voluntad sin condiciones. Esa ley debe determinar cómo conseguir los mejores resultados para todas nuestras acciones.",
+        "b": "Kant se pregunta qué clase de ley puede guiar a la voluntad sin depender de los resultados. Busca una ley que permita considerar esa voluntad buena sin condiciones.",
+        "c": "La razón teórica solo puede conocer los fenómenos, es decir, las cosas tal como aparecen a nuestra experiencia. No puede conocer la realidad en sí misma, el noúmeno."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Como he despojado a la voluntad de todos los impulsos que podrían surgirle a ella por seguir alguna ley, no queda más que la universal conformidad como tal de las acciones a la ley, solo la cual ha de servir de principio a la voluntad, es decir: jamás debo proceder más que de tal modo que también pueda querer que mi máxima deba convertirse en una ley universal.",
+      "opciones": {
+        "a": "El imperativo categórico exige seguir cualquier máxima que nos resulte útil personalmente. No hace falta preguntarnos si podríamos querer que todos actuaran según esa misma regla.",
+        "b": "El imperativo categórico exige que podamos querer que nuestra máxima se convierta en ley universal. Debemos preguntarnos si podríamos querer que todos siguieran esa misma regla.",
+        "c": "La heteronomía aparece cuando la voluntad recibe su principio de un fin deseado. Actuar para obtener una recompensa no equivale a hacerlo por respeto a la ley."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "Pues bien, aquí es la mera conformidad a ley (sin que se funde en ninguna ley que se vea determinada en aras de ciertas acciones) lo que sirve como tal de principio a la voluntad, y es también lo que tiene que servirle si es que el deber ha de ser, dondequiera que miremos, algo más que un vano delirio y un concepto quimérico;",
+      "opciones": {
+        "a": "La ética formal establece como criterio moral los fines que queremos conseguir. Las leyes son válidas cuando nos indican los medios más eficaces para satisfacer nuestros deseos.",
+        "b": "La ética formal exige que nuestras máximas tengan validez universal, con independencia de los fines que busquemos. El deber no depende de la utilidad de la acción.",
+        "c": "La buena voluntad tiene valor incluso si una persona fracasa después de emplear todos los medios a su alcance. Su valor no depende del éxito de su esfuerzo."
+      },
+      "respuesta": "b"
+    },
+    {
+      "texto": "y con ello también concuerda perfectamente la razón humana común en su enjuiciamiento práctico, la cual siempre tiene a la vista dicho principio.",
+      "opciones": {
+        "a": "La universalización de las máximas es una tarea reservada a los filósofos. Las personas sin estudios no pueden reconocer si una regla de conducta es moralmente válida.",
+        "b": "La razón común ya tiene en cuenta la universalización de las máximas al juzgar nuestras acciones. No es necesario estudiar filosofía para reconocer ese principio de la moral.",
+        "c": "El amor entendido como sentimiento no se puede imponer mediante una orden. En cambio, podemos tener el deber de hacer el bien incluso a quien no queremos."
+      },
+      "respuesta": "b"
+    }
+  ]
+};
 
     let preguntas = data.preguntas;
     let preguntasElegidas = [];
@@ -535,13 +525,15 @@
     const startButton = document.getElementById('start-btn');
     const infoContainer = document.getElementById('info-container');
 
+    // Mostrar información inicial y habilitar el botón de inicio
     infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas. Podrás elegir cuántas usar.</p>`;
     startButton.style.display = 'block';
 
     startButton.addEventListener('click', function() {
       let numPreguntas = prompt(`El test tiene ${preguntas.length} preguntas. ¿Cuántas deseas jugar?`, preguntas.length);
-      numPreguntas = parseInt(numPreguntas);
-      if (isNaN(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
+      if (numPreguntas === null) return;
+      numPreguntas = Number(numPreguntas);
+      if (!Number.isInteger(numPreguntas) || numPreguntas < 1 || numPreguntas > preguntas.length) {
         alert('Número no válido. Se jugarán todas las preguntas.');
         numPreguntas = preguntas.length;
       }
@@ -559,6 +551,7 @@
     function mostrarPregunta() {
       if (preguntaActual < preguntasElegidas.length) {
         quizContainer.innerHTML = '';
+        quizContainer.classList.remove('finished');
         // Actualizar el contador de preguntas
         document.getElementById('question-counter').textContent = `Pregunta ${preguntaActual + 1} de ${preguntasElegidas.length}`;
         quizContainer.style.display = 'block';
@@ -569,13 +562,14 @@
         preguntaTitulo.textContent = pregunta.texto;
         quizContainer.appendChild(preguntaTitulo);
 
-        // Mezclar las opciones
+        // Convertir las opciones en un array de objetos y mezclarlas con Fisher–Yates
         let opcionesArray = Object.entries(pregunta.opciones)
           .map(([key, texto]) => ({ key, texto }));
         opcionesArray = shuffle(opcionesArray);
 
         opcionesArray.forEach(opcionObj => {
-          let opcion = document.createElement('div');
+          let opcion = document.createElement('button');
+          opcion.type = 'button';
           opcion.classList.add('option');
           opcion.textContent = opcionObj.texto;
           opcion.dataset.valor = opcionObj.key;
@@ -585,15 +579,18 @@
           quizContainer.appendChild(opcion);
         });
       } else {
+        quizContainer.classList.add('finished');
+        document.getElementById('question-counter').textContent = '';
         quizContainer.innerHTML = `<h2>¡Test finalizado!</h2><p>Has acertado ${correctas} de ${preguntasElegidas.length} preguntas.</p>`;
         nextButton.style.display = 'none';
         restartButton.style.display = 'block';
       }
+      window.scrollTo(0, 0);
     }
 
     function validarRespuesta(elemento, respuestaCorrecta) {
       let opciones = document.querySelectorAll('.option');
-      opciones.forEach(op => op.style.pointerEvents = 'none');
+      opciones.forEach(op => op.disabled = true);
 
       if (elemento.dataset.valor === respuestaCorrecta) {
         elemento.classList.add('correct');
@@ -619,9 +616,12 @@
       infoContainer.innerHTML = `<p>El test contiene <strong>${preguntas.length}</strong> preguntas.</p>`;
       document.getElementById('question-counter').textContent = '';
       startButton.style.display = 'block';
+      // Volver a mostrar los enlaces extra al reiniciar
       document.getElementById('extra-links').style.display = 'block';
       quizContainer.innerHTML = '';
       quizContainer.style.display = 'none';
+      quizContainer.classList.remove('finished');
+      window.scrollTo(0, 0);
     });
   </script>
 </body>
